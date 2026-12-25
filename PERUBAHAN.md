@@ -1,5 +1,3 @@
-- Fokus: isi menitnya bebas, atau pakai "Sampai berhenti" yang bekerja seperti stopwatch. Kapsul waktunya bisa digeser ke mana saja dan tidak lagi terpencet.
-- Penjaga: jadwal blokir sendiri, catur 5 menit di chess.com sebelum YouTube, dan jatah hiburan yang bertambah kalau kamu fokus. Semuanya bisa diubah di halaman Fokus.
-- Halaman baru di rel kiri: Waktu, Bidang, Salat dan kalender, Musik, Papan ide, dan Catatan tempel.
-- Cari aplikasi, tugas, catatan, dan lagu dengan Ctrl + K. OCTAMind juga muncul di pencarian Windows.
-- Tautan web dibuka di Chrome. Nada, gambar, dan lama tunda alarm bisa diatur.
+- Bidang, waktu, papan ide, dan lokasi salat sekarang ikut tersinkron ke halaman web Octa lewat database Catatan Octa di Notion.
+- Layar "Catur dulu" dan "Jatah hiburan habis" tertutup sendiri begitu syaratnya terpenuhi. Catatan tempel tidak lagi menutupi layar tahan dan alarm.
+- Poin dihitung sama dengan halaman Sistem: 1 jam produktif menjadi 1 poin.

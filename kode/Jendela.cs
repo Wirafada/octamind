@@ -49,7 +49,7 @@ namespace Octa {
     protected override void OnKeyDown(KeyEventArgs e) { if (e.Control && e.KeyCode == Keys.N) { e.SuppressKeyPress = true; minta("baru", this); } else if (e.Control && e.KeyCode == Keys.A) { e.SuppressKeyPress = true; t.SelectAll(); } base.OnKeyDown(e); }
     // Tepi bisa ditarik untuk mengubah ukuran.
     protected override void WndProc(ref Message m) { base.WndProc(ref m); if (m.Msg == 0x84 && !Lipat && (int)m.Result == 1) { var p = PointToClient(new Point((short)((long)m.LParam & 0xFFFF), (short)(((long)m.LParam >> 16) & 0xFFFF))); int q = (int)(12 * z); bool ka = p.X >= Width - q, ba = p.Y >= Height - q; if (ka && ba) m.Result = (IntPtr)17; else if (ka) m.Result = (IntPtr)11; else if (ba) m.Result = (IntPtr)15; } else if (m.Msg == 0x232) Ingat(); }
-    protected override CreateParams CreateParams { get { var c = base.CreateParams; c.ExStyle |= 0x80; return c; } }
+    protected override CreateParams CreateParams { get { var c = base.CreateParams; c.ExStyle |= 0x80; return c; } } protected override bool ShowWithoutActivation { get { return true; } }
     protected override void OnFormClosed(FormClosedEventArgs e) { if (tunda.Enabled) { tunda.Stop(); simpan(); } base.OnFormClosed(e); }
   }
   // Nada alarm: empat buatan sendiri, atau berkas musik milik pengguna.

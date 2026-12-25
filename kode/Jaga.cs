@@ -21,6 +21,7 @@ namespace Octa {
     public static bool Catur(string exe, string judul) { var j = (judul ?? "").ToLowerInvariant(); if (Inti.Browser(exe)) return (j.Contains("chess") || j.Contains("catur")) && !j.Contains("youtube"); return (exe ?? "").ToLowerInvariant().Contains("chess"); }
     // Mengembalikan true saat syaratnya baru saja terpenuhi.
     public static bool Bermain(D s, double detik, long kini) { Pakai(s, "catur", detik, kini); var y = Anak(s, "syarat"); if (!Aktif(y)) return false; var c = Anak(s, "catur"); if (c == null) s["catur"] = c = new D(); if (Inti.N(c, "buka") > kini) return false; double n = Angka(c, "detik") + detik; if (n < Atau(y, "menit", 5) * 60) { c["detik"] = Math.Round(n, 1); return false; } c["detik"] = 0; c["buka"] = kini + Atau(y, "jatah", 60) * 60000; return true; }
+    public static bool Terbuka(D s, long kini) { return Inti.N(Anak(s, "catur"), "buka") > kini; }
     static bool Jendela(D j, long kini, out long akhir) { akhir = 0; var t = Inti.Lokal(kini); foreach (var g in new[] { 0, -1 }) { DateTime a, b; if (Inti.Jendela(j, t.Date.AddDays(g), out a, out b) && a <= t && t < b) { akhir = Inti.Ms(b); return true; } } return false; }
     public static bool Berjalan(D b, long kini) { long z; return Inti.B(b, "aktif") && Jendela(b, kini, out z); }
     // Hiburan: situs dan aplikasi di daftar tahan.
