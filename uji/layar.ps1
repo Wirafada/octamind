@@ -23,7 +23,7 @@ Halaman 'catatan' 'Catatan kuliah - Google Docs'; Start-Sleep 9; Potret '3-boleh
 Halaman 'video' '(3) Video lucu - YouTube'; Start-Sleep 9; Potret '4-ditahan'; Jendela | ForEach-Object { "  jendela: $($_.j)" }; Cek 'YouTube di Edge dikecilkan' ((Kecil 'YouTube.*Edge') -eq $true)
 Start-Sleep 14; Potret '5-alarm'; Get-Process msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | Stop-Process -Force; Tutup
 # 3. buka otomatis saat login: alamat di daftar mulai Windows ikut diperbarui
-$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Set-ItemProperty $run OCTAMind '"C:\lama\OCTAMind.exe"'; Start-Process $app; Start-Sleep 8; Cek 'alamat buka otomatis benar' ((Get-ItemProperty $run).OCTAMind -eq "`"$app`""); Tutup
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; if (-not (Test-Path $run)) { New-Item $run -Force | Out-Null }; Set-ItemProperty $run OCTAMind '"C:\lama\OCTAMind.exe"'; Start-Process $app; Start-Sleep 8; Cek 'alamat buka otomatis benar' ((Get-ItemProperty $run).OCTAMind -eq "`"$app`""); Tutup
 # 4. pembaruan sungguhan: versi 9.9.9 disiapkan, lalu aplikasi dibuka
 & { . .\susun.ps1 -Versi '9.9.9' | Out-Null }; Move-Item hasil\OCTAMind hasil\baru -Force; .\susun.ps1 | Out-Null
 Remove-Item $data -Recurse -Force; New-Item -ItemType Directory "$data\pembaruan" | Out-Null; Move-Item hasil\baru "$data\pembaruan\siap"; '{"siap":"9.9.9"}' | Set-Content "$data\pembaruan\tanda.json" -Encoding utf8NoBOM; Set-Content hasil\OCTAMind\web\latar.jpg 'foto'
