@@ -1,2 +1,3 @@
-- Octa di laptop bisa disambungkan ke halaman Octa di claude.ai lewat Atur layar, Sambungan. Tidak perlu kunci API.
-- Pertanyaan bebas disalin dan dilanjutkan di halaman itu. Perintah singkat tetap dijalankan di laptop.
+- Halaman Octa bisa dibuka lengkap di dalam aplikasi, dengan tombol untuk pindah ke browser. Ada tombol Brief dan Sistem di layar utama.
+- Brief bisa tampil sendiri sekali tiap pagi. Nyalakan di Atur layar, Sambungan.
+- Halaman itu terpisah dari data laptop: tidak bisa menyentuh tugas, uang, atau kunci di aplikasi.
