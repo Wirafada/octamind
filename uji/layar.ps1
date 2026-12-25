@@ -7,17 +7,27 @@ function Cek($n, $ok) { if ($ok) { "LULUS $n" } else { "GAGAL $n"; $script:gagal
 function Tutup { Get-Process OCTAMind -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 $data = "$PWD\hasil\data"; $env:OCTA_DATA = $data; Remove-Item $data -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory $data | Out-Null
 $app = "$PWD\hasil\OCTAMind\OCTAMind.exe"; $ms = { [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() }
+Add-Type -Namespace U -Name W -MemberDefinition '[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); public delegate bool F(IntPtr h, IntPtr l); [DllImport("user32.dll")] public static extern bool EnumWindows(F f, IntPtr l); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);'
+function Jendela { $r = [Collections.ArrayList]::new(); [void][U.W]::EnumWindows({ param($h, $l) if ([U.W]::IsWindowVisible($h)) { $b = [Text.StringBuilder]::new(512); [void][U.W]::GetWindowText($h, $b, 512); if ($b.Length) { [void]$r.Add([pscustomobject]@{ h = $h; j = $b.ToString() }) } }; $true }, [IntPtr]::Zero); $r }
+# Kecilkan jendela milik mesin uji supaya layarnya terlihat.
+Jendela | Where-Object { $_.j -notmatch 'Program Manager' } | ForEach-Object { [void][U.W]::ShowWindow($_.h, 6) }
+$edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"; $E = '--no-first-run', '--no-default-browser-check', "--user-data-dir=$PWD\hasil\edge"
+function Halaman($n, $judul) { $f = "$PWD\hasil\$n.html"; "<!doctype html><title>$judul</title><h1>$judul</h1>" | Set-Content $f -Encoding utf8; Start-Process $edge ($E + '--new-window' + "file:///$($f -replace '\\', '/')") }
+function Kecil($pola) { $w = @(Jendela | Where-Object { $_.j -match $pola }); if (-not $w.Count) { "tidak ada jendela $pola"; return $null }; -not (@($w | Where-Object { -not [U.W]::IsIconic($_.h) }).Count) }
 # 1. tampilan utama
 Start-Process $app; Start-Sleep 20; Potret '1-utama'; Cek 'aplikasi berjalan' (@(Get-Process OCTAMind -ErrorAction SilentlyContinue).Count -ge 1); Cek 'mesin tampilan berjalan' (Test-Path "$data\mesin\EBWebView"); Tutup
 # 2. jam kerja, penahan, dan alarm
-$s = Get-Content web\awal.json -Raw | ConvertFrom-Json; $s.jadwal[0].aktif = $true; $s.jadwal[0].mulai = '00:00'; $s.jadwal[0].selesai = '23:59'; $s.app = @('umpan'); $t = & $ms; $s.pengingat = @([pscustomobject]@{ id = 'z'; judul = 'Contoh alarm'; jam = '00:00'; tanggal = '2099-01-01'; hari = @(); cara = 'penuh'; catatan = 'Uji'; aktif = $true; sejak = $t; tunda = $t + 45000 }); $s | ConvertTo-Json -Depth 9 | Set-Content "$data\data.json" -Encoding utf8NoBOM
-Copy-Item "$env:WINDIR\System32\charmap.exe" hasil\umpan.exe -ErrorAction SilentlyContinue
-Start-Process $app; Start-Sleep 15; Potret '2-jam-kerja'; $u = Start-Process hasil\umpan.exe -PassThru; Start-Sleep 7; Potret '3-ditahan'; Start-Sleep 28; Potret '4-alarm'; $u | Stop-Process -Force -ErrorAction SilentlyContinue; Tutup
-# 3. buka otomatis saat login
+$s = Get-Content web\awal.json -Raw | ConvertFrom-Json; $s.jadwal[0].aktif = $true; $s.jadwal[0].mulai = '00:00'; $s.jadwal[0].selesai = '23:59'; $t = & $ms; $s.pengingat = @([pscustomobject]@{ id = 'z'; judul = 'Contoh alarm'; jam = '00:00'; tanggal = '2099-01-01'; hari = @(); cara = 'penuh'; catatan = 'Uji'; aktif = $true; sejak = $t; tunda = $t + 40000 }); $s | ConvertTo-Json -Depth 9 | Set-Content "$data\data.json" -Encoding utf8NoBOM
+Start-Process $app; Start-Sleep 12; Potret '2-jam-kerja'
+Halaman 'catatan' 'Catatan kuliah - Google Docs'; Start-Sleep 9; Potret '3-boleh'; Cek 'halaman biasa tidak ditahan' ((Kecil 'Google Docs') -eq $false)
+Halaman 'video' '(3) Video lucu - YouTube'; Start-Sleep 9; Potret '4-ditahan'; Jendela | ForEach-Object { "  jendela: $($_.j)" }; Cek 'YouTube di Edge dikecilkan' ((Kecil 'YouTube.*Edge') -eq $true)
+Start-Sleep 14; Potret '5-alarm'; Get-Process msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | Stop-Process -Force; Tutup
+# 3. buka otomatis saat login: alamat di daftar mulai Windows ikut diperbarui
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Set-ItemProperty $run OCTAMind '"C:\lama\OCTAMind.exe"'; Start-Process $app; Start-Sleep 8; Cek 'alamat buka otomatis benar' ((Get-ItemProperty $run).OCTAMind -eq "`"$app`""); Tutup
 # 4. pembaruan sungguhan: versi 9.9.9 disiapkan, lalu aplikasi dibuka
 & { . .\susun.ps1 -Versi '9.9.9' | Out-Null }; Move-Item hasil\OCTAMind hasil\baru -Force; .\susun.ps1 | Out-Null
 Remove-Item $data -Recurse -Force; New-Item -ItemType Directory "$data\pembaruan" | Out-Null; Move-Item hasil\baru "$data\pembaruan\siap"; '{"siap":"9.9.9"}' | Set-Content "$data\pembaruan\tanda.json" -Encoding utf8NoBOM; Set-Content hasil\OCTAMind\web\latar.jpg 'foto'
-Start-Process $app; Start-Sleep 30; Potret '5-diperbarui'; $v = [Diagnostics.FileVersionInfo]::GetVersionInfo($app).FileVersion
+Start-Process $app; Start-Sleep 30; Potret '6-diperbarui'; $v = [Diagnostics.FileVersionInfo]::GetVersionInfo($app).FileVersion
 Cek "versi berganti ($v)" ($v -eq '9.9.9.0'); Cek 'berjalan lagi sendiri' (@(Get-Process OCTAMind -ErrorAction SilentlyContinue).Count -eq 1); Cek 'ditandai sehat' (-not ((Get-Content "$data\pembaruan\tanda.json" -Raw) -match '"ke"')); Cek 'foto tetap ada' (Test-Path hasil\OCTAMind\web\latar.jpg); Tutup
 if (Test-Path "$data\catatan-galat.txt") { Get-Content "$data\catatan-galat.txt" }
 .\susun.ps1 | Out-Null
