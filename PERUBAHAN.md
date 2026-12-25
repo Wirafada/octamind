@@ -1,3 +1,3 @@
-- Halaman Octa bisa dibuka lengkap di dalam aplikasi, dengan tombol untuk pindah ke browser. Ada tombol Brief dan Sistem di layar utama.
-- Brief bisa tampil sendiri sekali tiap pagi. Nyalakan di Atur layar, Sambungan.
-- Halaman itu terpisah dari data laptop: tidak bisa menyentuh tugas, uang, atau kunci di aplikasi.
+- Catatan di laptop bisa diselaraskan dengan Notion, dan lewat Notion dengan halaman Octa. Nyalakan di Atur layar, Sambungan, "Hubungkan catatan".
+- Kalau satu catatan diubah di dua tempat sekaligus, kedua versinya disimpan. Catatan yang dihapus hanya diarsipkan di Notion.
+- Catatan yang tampak berisi kata sandi atau kunci tidak dikirim.
