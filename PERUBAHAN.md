@@ -1,3 +1,1 @@
-- Bidang, waktu, papan ide, dan lokasi salat sekarang ikut tersinkron ke halaman web Octa lewat database Catatan Octa di Notion.
-- Layar "Catur dulu" dan "Jatah hiburan habis" tertutup sendiri begitu syaratnya terpenuhi. Catatan tempel tidak lagi menutupi layar tahan dan alarm.
-- Poin dihitung sama dengan halaman Sistem: 1 jam produktif menjadi 1 poin.
+- Perbaikan kecil: data sinkron tidak pernah ikut masuk sebagai catatan.
