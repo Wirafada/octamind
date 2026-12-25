@@ -3,7 +3,7 @@ let buka = '', jawab = '', nyala = '', nyalaSampai = 0, gerak = 0, bingkai = 0;
 const OK = () => s && s.gaya === 'octa', JARAK = 42;
 const catatHal = (i) => i.split('\n')[0].slice(0, 40), tglSingkat = (p) => (p.hari.length === 7 ? 'tiap hari' : p.hari.length ? p.hari.map((h) => H[h]).join(', ') : p.tanggal.slice(8) + '/' + p.tanggal.slice(5, 7));
 function cabang() { const n = Date.now(), isiAwal = (t) => () => { $('io').value = t; $('io').focus(); }; return { ki: [
-  ['tugas', 'Tugas', [...s.tugas].sort((a, b) => a.ok - b.ok).map((x) => ({ n: x.n, ok: x.ok, tekan: !!x.ok, on: () => { x.ok = !x.ok; sorot('tugas'); simpan(); } })), isiAwal('tugas ')],
+  ['tugas', 'Tugas', [...s.tugas].sort((a, b) => a.ok - b.ok).map((x) => ({ n: x.n, ok: x.ok, k: x.d && !x.ok ? Number(x.d.slice(8, 10)) + ' ' + BL[Number(x.d.slice(5, 7)) - 1].slice(0, 3) : '', tekan: !!x.ok, on: () => { x.ok = !x.ok; sorot('tugas'); simpan(); } })), isiAwal('tugas ')],
   ['proyek', 'Proyek', s.proyek.map((p) => ({ n: p.n, k: p.t, on: () => (p.u ? kirim('buka', { apa: p.u }) : kabar('Tautan ' + p.n + ' belum diisi.')) })), isiAwal('proyek ')],
   ['catatan', 'Catatan', s.catatan.map((c) => ({ n: catatHal(c.i), on: () => kertas(c) })), () => kertas({ id: id(), i: '' })],
   ...(ada('kalender') && setAI().kalender ? [['kalender', 'Kalender', acaraHari.map((e) => ({ n: (e.seharian ? '' : jamTitik(e.mulai) + '  ') + e.judul, k: e.seharian ? 'seharian' : '' })), () => kirim('buka', { apa: 'https://calendar.google.com' })]] : [])], ka: [

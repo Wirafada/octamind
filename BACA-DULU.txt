@@ -45,7 +45,8 @@ BATASNYA
 - Hanya menutupi layar utama.
 - Masih bisa ditutup lewat Task Manager.
 - Belum tersambung ke HP atau ekstensi Penjaga.
-- Notion dan Google Calendar hanya dibaca, belum bisa diubah dari sini.
+- Google Calendar hanya dibaca. Di Notion, OCTAMind hanya bisa menambah
+  tugas dan mengganti statusnya, itu pun kalau penyelarasan dinyalakan.
 
 PEMBARUAN
 - OCTAMind mengunduh versi baru sendiri dari GitHub dan memasangnya saat

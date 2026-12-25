@@ -1,6 +1,4 @@
-- Octa bisa disambungkan ke AI (Google Gemini, Claude, atau OpenAI) dengan kuncimu sendiri. Tanpa AI, perintah singkat tetap jalan.
-- Octa bisa membaca Notion dan Google Calendar. Keduanya hanya dibaca, tidak diubah.
-- Setelah membaca Notion atau kalender, Octa meminta izin dulu sebelum mengubah apa pun. Perubahannya bisa diurungkan.
-- Keuangan: dompet, transaksi, anggaran, tabungan, tagihan rutin, grafik, dan ekspor untuk Excel. Uang pribadi dan OCTAGON dipisah.
-- Kunci sambungan dan data uang dienkripsi di laptop. Keuangan bisa dikunci PIN.
-- Mencatat uang cukup menulis "makan siang 25rb" ke Octa.
+- Tugas di laptop bisa diselaraskan dengan satu database Notion. Centang di satu tempat, ikut berubah di tempat lain.
+- OCTAMind hanya bisa menambah tugas dan mengganti statusnya di Notion. Menghapus dan mengubah isi halaman ditolak oleh aplikasinya.
+- Tenggat tugas terlihat di daftar.
+- Keterangan jatah API Claude sudah dilengkapi.
