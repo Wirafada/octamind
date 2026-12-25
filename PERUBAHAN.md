@@ -1,3 +1,2 @@
-- Catatan di laptop bisa diselaraskan dengan Notion, dan lewat Notion dengan halaman Octa. Nyalakan di Atur layar, Sambungan, "Hubungkan catatan".
-- Kalau satu catatan diubah di dua tempat sekaligus, kedua versinya disimpan. Catatan yang dihapus hanya diarsipkan di Notion.
-- Catatan yang tampak berisi kata sandi atau kunci tidak dikirim.
+- Transaksi keuangan bisa disimpan juga di Notion, dan yang kamu catat dari HP masuk ke laptop. Nyalakan di Keuangan, Setelan, "Hubungkan ke Notion".
+- Penyelarasan hanya jalan selama Keuangan terbuka. Di Notion angkanya terbaca tanpa PIN, jadi ini mati sampai kamu menyalakannya.

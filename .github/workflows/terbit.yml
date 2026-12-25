@@ -26,6 +26,7 @@ jobs:
           node uji/dana.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/selaras.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/catat.test.js; if ($LASTEXITCODE) { exit 1 }
+          node uji/uangselaras.test.js; if ($LASTEXITCODE) { exit 1 }
       - name: Uji di layar
         shell: pwsh
         run: ./uji/layar.ps1 *>&1 | Tee-Object hasil/layar.txt
