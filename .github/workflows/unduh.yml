@@ -1,0 +1,22 @@
+name: Uji unduhan
+on:
+  push:
+    branches: [uji-unduh]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Wirafada/octamind/releases/download/v0.3.0/octamind-laptop.zip -OutFile a.zip
+          Expand-Archive a.zip x; $exe = (Get-ChildItem x -Recurse -Filter OCTAMind.exe).FullName; $env:OCTA_DATA = "$PWD\data"; Set-Content "$(Split-Path $exe)\web\latar.jpg" 'foto'
+          function V { [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion }
+          "awal $(V)"; Start-Process $exe
+          for ($i = 0; $i -lt 24 -and -not (Test-Path data\pembaruan\siap\OCTAMind.exe); $i++) { Start-Sleep 5 }; Start-Sleep 5
+          "terunduh $(Test-Path data\pembaruan\siap\OCTAMind.exe)"; Get-Process OCTAMind | Stop-Process -Force; Start-Sleep 3
+          Start-Process $exe; Start-Sleep 30; "akhir $(V), berjalan $(@(Get-Process OCTAMind -ErrorAction SilentlyContinue).Count), foto $(Test-Path "$(Split-Path $exe)\web\latar.jpg")"
+          if (Test-Path data\catatan-galat.txt) { Get-Content data\catatan-galat.txt }
+          if ((V) -ne '0.4.0.0') { exit 1 }
