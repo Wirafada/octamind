@@ -1,4 +1,6 @@
-- Dua versi layar: Wallpaper dan Octa. Datanya sama, dan bisa diganti kapan saja.
-- Versi Octa: tugas, proyek, catatan, fokus, pengingat, dan aplikasi tersambung ke Hiperkubus di tengah.
-- Octa memahami perintah singkat tanpa internet, misalnya "ingatkan rapat besok jam 8 malam" atau "fokus 25".
-- Catatan tempel, bisa dibuka dari kedua versi.
+- Octa bisa disambungkan ke AI (Google Gemini, Claude, atau OpenAI) dengan kuncimu sendiri. Tanpa AI, perintah singkat tetap jalan.
+- Octa bisa membaca Notion dan Google Calendar. Keduanya hanya dibaca, tidak diubah.
+- Setelah membaca Notion atau kalender, Octa meminta izin dulu sebelum mengubah apa pun. Perubahannya bisa diurungkan.
+- Keuangan: dompet, transaksi, anggaran, tabungan, tagihan rutin, grafik, dan ekspor untuk Excel. Uang pribadi dan OCTAGON dipisah.
+- Kunci sambungan dan data uang dienkripsi di laptop. Keuangan bisa dikunci PIN.
+- Mencatat uang cukup menulis "makan siang 25rb" ke Octa.

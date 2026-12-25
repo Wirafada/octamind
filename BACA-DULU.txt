@@ -19,7 +19,11 @@ MEMAKAI
     fokus 25
     catat ide poster
     buka notion
-  Octa di sini belum AI. Ia hanya paham perintah singkat, tanpa internet.
+    makan siang 25rb
+  Perintah singkat jalan tanpa internet. Supaya Octa bisa menjawab bebas,
+  buka Atur layar, lalu Sambungan, dan pasang kunci AI-mu sendiri.
+- Keuangan dikunci PIN dan hanya ada di laptop ini. Buat cadangan lewat
+  Setelan di layar Keuangan, terutama sebelum memasang ulang Windows.
 - Ctrl + Alt + O memunculkan OCTAMind dari aplikasi mana pun.
 - Saat jam kerja, tab YouTube dan situs lain di daftar langsung
   dikecilkan dan diganti layar "ditahan", di browser apa pun.
@@ -40,7 +44,8 @@ BATASNYA
   tidak ditutup, tetapi ditahan begitu dibuka.
 - Hanya menutupi layar utama.
 - Masih bisa ditutup lewat Task Manager.
-- Belum tersambung ke HP, Notion, atau ekstensi Penjaga.
+- Belum tersambung ke HP atau ekstensi Penjaga.
+- Notion dan Google Calendar hanya dibaca, belum bisa diubah dari sini.
 
 PEMBARUAN
 - OCTAMind mengunduh versi baru sendiri dari GitHub dan memasangnya saat

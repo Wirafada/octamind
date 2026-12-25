@@ -16,6 +16,11 @@ function Halaman($n, $judul) { $f = "$PWD\hasil\$n.html"; "<!doctype html><title
 function Kecil($pola) { $w = @(Jendela | Where-Object { $_.j -match $pola }); if (-not $w.Count) { "tidak ada jendela $pola"; return $null }; -not (@($w | Where-Object { -not [U.W]::IsIconic($_.h) }).Count) }
 # 1. tampilan utama
 Start-Process $app; Start-Sleep 20; Potret '1-utama'; Cek 'aplikasi berjalan' (@(Get-Process OCTAMind -ErrorAction SilentlyContinue).Count -ge 1); Cek 'mesin tampilan berjalan' (Test-Path "$data\mesin\EBWebView"); Tutup
+# 1b. sambungan dan keuangan, dengan layanan tiruan di komputer ini
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9333'; $env:OCTA_NET = 'http://127.0.0.1:18766/'
+foreach ($n in 1, 2) { Start-Process $app; node uji/jembatan.js 9333 $n; if ($LASTEXITCODE) { $script:gagal++ }; Start-Sleep 2; Potret "1-uang-$n"; Tutup }
+$isi = (Get-ChildItem $data -File | ForEach-Object { [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($_.FullName)) }) -join ' '; Cek 'kunci dan data uang tidak terbaca di berkas' ((Test-Path "$data\kunci.dat") -and (Test-Path "$data\uang.dat") -and $isi -notmatch 'kunci-uji|ntn_uji|private-1|25000')
+Remove-Item Env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS, Env:OCTA_NET
 # 2. jam kerja, penahan, dan alarm
 $s = Get-Content web\awal.json -Raw | ConvertFrom-Json; $s.jadwal[0].aktif = $true; $s.jadwal[0].mulai = '00:00'; $s.jadwal[0].selesai = '23:59'; $s | Add-Member gaya 'octa' -Force; $s | Add-Member catatan @([pscustomobject]@{ id = 'c'; i = 'Catatan contoh' }) -Force; $s.tugas = @([pscustomobject]@{ id = 't'; n = 'Tugas contoh'; ok = $false }); $t = & $ms; $s.pengingat = @([pscustomobject]@{ id = 'z'; judul = 'Contoh alarm'; jam = '00:00'; tanggal = '2099-01-01'; hari = @(); cara = 'penuh'; catatan = 'Uji'; aktif = $true; sejak = $t; tunda = $t + 40000 }); $s | ConvertTo-Json -Depth 9 | Set-Content "$data\data.json" -Encoding utf8NoBOM
 Start-Process $app; Start-Sleep 12; Potret '2-jam-kerja'
