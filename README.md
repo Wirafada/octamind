@@ -21,4 +21,4 @@ Menerbitkan versi baru: naikkan nomor di `kode/Versi.cs`, tulis isinya di `PERUB
 | `uji` | Uji aturan dan uji layar |
 | `lib` | WebView2 milik Microsoft |
 
-Data pengguna tersimpan di `%LocalAppData%\OCTAMind` dan tidak pernah masuk ke repositori ini. Huruf Geist memakai lisensi SIL Open Font License.
+Data pengguna tersimpan di `%LocalAppData%\OCTAMind` dan tidak pernah masuk ke repositori ini. Huruf Geist memakai lisensi SIL Open Font License. Pembuat kode QR (`web/qr.js`) oleh Kazuhiko Arase, lisensi MIT.

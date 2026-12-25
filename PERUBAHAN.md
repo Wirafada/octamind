@@ -1,2 +1,2 @@
-- Transaksi keuangan bisa disimpan juga di Notion, dan yang kamu catat dari HP masuk ke laptop. Nyalakan di Keuangan, Setelan, "Hubungkan ke Notion".
-- Penyelarasan hanya jalan selama Keuangan terbuka. Di Notion angkanya terbaca tanpa PIN, jadi ini mati sampai kamu menyalakannya.
+- Keuangan bisa dikunci dengan PIN atau kata sandi, dan ditambah kode OTP dari aplikasi autentikator di HP. Pasang di Keuangan, Setelan.
+- Lima kali salah akan ditahan sebentar, termasuk untuk kode OTP. Setiap kode OTP hanya berlaku sekali.
