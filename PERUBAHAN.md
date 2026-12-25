@@ -1,4 +1,2 @@
-- Tugas di laptop bisa diselaraskan dengan satu database Notion. Centang di satu tempat, ikut berubah di tempat lain.
-- OCTAMind hanya bisa menambah tugas dan mengganti statusnya di Notion. Menghapus dan mengubah isi halaman ditolak oleh aplikasinya.
-- Tenggat tugas terlihat di daftar.
-- Keterangan jatah API Claude sudah dilengkapi.
+- Octa di laptop bisa disambungkan ke halaman Octa di claude.ai lewat Atur layar, Sambungan. Tidak perlu kunci API.
+- Pertanyaan bebas disalin dan dilanjutkan di halaman itu. Perintah singkat tetap dijalankan di laptop.
