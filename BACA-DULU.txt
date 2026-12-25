@@ -11,6 +11,15 @@ MEMASANG
 MEMAKAI
 - OCTAMind menggantikan tampilan desktop. Taskbar, tombol Windows, dan
   semua aplikasi tetap seperti biasa, dan terbuka di atasnya.
+- Ada dua versi layar: Wallpaper dan Octa. Tugas, catatan, pengingat,
+  dan jam kerjanya sama di keduanya.
+- Di versi Octa kamu bisa menulis perintah, misalnya:
+    tugas kerjakan limit
+    ingatkan rapat besok jam 8 malam
+    fokus 25
+    catat ide poster
+    buka notion
+  Octa di sini belum AI. Ia hanya paham perintah singkat, tanpa internet.
 - Ctrl + Alt + O memunculkan OCTAMind dari aplikasi mana pun.
 - Saat jam kerja, tab YouTube dan situs lain di daftar langsung
   dikecilkan dan diganti layar "ditahan", di browser apa pun.

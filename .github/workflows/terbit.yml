@@ -17,6 +17,11 @@ jobs:
       - name: Susun dan uji aturan
         shell: pwsh
         run: ./susun.ps1
+      - name: Uji perintah Octa
+        shell: pwsh
+        env:
+          TZ: Asia/Jakarta
+        run: node uji/perintah.test.js
       - name: Uji di layar
         shell: pwsh
         run: ./uji/layar.ps1 *>&1 | Tee-Object hasil/layar.txt

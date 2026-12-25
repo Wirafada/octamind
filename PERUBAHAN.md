@@ -1,3 +1,4 @@
-- Tombol "Atur layar" tidak lagi tertutup pita sisa waktu.
-- OCTAMind mengunduh versi baru sendiri dan memasangnya saat dibuka lagi. Kalau gagal terbuka, versi lama dikembalikan.
-- Proyek bisa ditambah dan dihapus di "Atur layar".
+- Dua versi layar: Wallpaper dan Octa. Datanya sama, dan bisa diganti kapan saja.
+- Versi Octa: tugas, proyek, catatan, fokus, pengingat, dan aplikasi tersambung ke Hiperkubus di tengah.
+- Octa memahami perintah singkat tanpa internet, misalnya "ingatkan rapat besok jam 8 malam" atau "fokus 25".
+- Catatan tempel, bisa dibuka dari kedua versi.
