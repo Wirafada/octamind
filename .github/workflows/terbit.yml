@@ -1,0 +1,49 @@
+# Setiap perubahan di main diuji di Windows. Kalau nomor di kode/Versi.cs baru, versinya diterbitkan.
+name: Uji dan terbitkan
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: write
+concurrency:
+  group: terbit-${{ github.ref }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Susun dan uji aturan
+        shell: pwsh
+        run: ./susun.ps1
+      - name: Uji di layar
+        shell: pwsh
+        run: ./uji/layar.ps1 *>&1 | Tee-Object hasil/layar.txt
+      - name: Simpan gambar uji
+        if: always() && github.event_name == 'push'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory hasil/kirim -Force | Out-Null
+          Copy-Item hasil/gambar/*.png, hasil/layar.txt hasil/kirim -ErrorAction SilentlyContinue
+          Set-Location hasil/kirim
+          git init -q -b hasil-uji
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -q -m "Hasil uji ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hasil-uji
+      - name: Terbitkan kalau versinya baru
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = [regex]::Match((Get-Content kode/Versi.cs -Raw), 'Kini = "([^"]+)"').Groups[1].Value
+          gh release view "v$v" *> $null
+          if ($LASTEXITCODE -eq 0) { "Versi $v sudah terbit."; exit 0 }
+          Compress-Archive hasil/OCTAMind hasil/octamind-laptop.zip -Force
+          $h = (Get-FileHash hasil/octamind-laptop.zip -Algorithm SHA256).Hash.ToLower()
+          @{ versi = $v; sha256 = $h } | ConvertTo-Json | Set-Content hasil/versi.json -Encoding utf8NoBOM
+          gh release create "v$v" hasil/octamind-laptop.zip hasil/versi.json --target $env:GITHUB_SHA --title "OCTAMind $v" --notes-file PERUBAHAN.md
+          if ($LASTEXITCODE) { exit 1 }

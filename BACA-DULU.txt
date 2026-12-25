@@ -1,0 +1,42 @@
+OCTAMIND UNTUK LAPTOP (Windows 10 dan 11, 64 bit)
+
+MEMASANG
+1. Ekstrak zip ini ke folder tetap, misalnya Dokumen\OCTAMind.
+2. Buka OCTAMind.exe. Kalau Windows memberi peringatan, tekan
+   "Info selengkapnya" lalu "Tetap jalankan". Peringatan muncul karena
+   aplikasi ini belum punya tanda tangan pengembang.
+3. Tekan "Atur layar", lalu centang "Buka otomatis saat laptop menyala".
+4. Di "Jam kerja", periksa jamnya lalu centang "Nyalakan otomatis".
+
+MEMAKAI
+- OCTAMind menggantikan tampilan desktop. Taskbar, tombol Windows, dan
+  semua aplikasi tetap seperti biasa, dan terbuka di atasnya.
+- Ctrl + Alt + O memunculkan OCTAMind dari aplikasi mana pun.
+- Saat jam kerja, tab YouTube dan situs lain di daftar langsung
+  dikecilkan dan diganti layar "ditahan", di browser apa pun.
+- Yang dibaca hanya judul jendela, dan tidak dikirim ke mana pun.
+
+KEMBALI KE WINDOWS BIASA
+- "Atur layar", lalu "Kembali ke Windows". Saat jam kerja, akhiri dulu
+  dengan alasan dan tunggu 5 menit.
+- Keadaan darurat: Ctrl + Shift + Esc, pilih OCTAMind, "Akhiri tugas".
+  Desktop aslimu ada di belakangnya dan tidak diubah.
+- Menghapus: matikan "Buka otomatis", tutup aplikasinya, hapus foldernya.
+  Datamu ada di %LocalAppData%\OCTAMind.
+
+BATASNYA
+- Setelah login, desktop asli terlihat beberapa detik sebelum OCTAMind
+  terbuka.
+- Situs dikenali dari judul tab. Tab YouTube yang tidak sedang dibuka
+  tidak ditutup, tetapi ditahan begitu dibuka.
+- Hanya menutupi layar utama.
+- Masih bisa ditutup lewat Task Manager.
+- Belum tersambung ke HP, Notion, atau ekstensi Penjaga.
+
+PEMBARUAN
+- OCTAMind mengunduh versi baru sendiri dari GitHub dan memasangnya saat
+  dibuka lagi. Data dan fotomu tidak ikut berubah.
+- Bisa dimatikan di "Atur layar", bagian "Versi".
+- Kode sumber: https://github.com/Wirafada/octamind
+
+Komponen WebView2 milik Microsoft, huruf Geist (lisensi OFL).

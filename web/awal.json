@@ -1,0 +1,96 @@
+{
+ "v": 1,
+ "nama": "",
+ "jadwal": [
+  {
+   "id": "kerja",
+   "nama": "Jam kerja",
+   "hari": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "mulai": "04:00",
+   "selesai": "18:00",
+   "aktif": false
+  }
+ ],
+ "situs": [
+  "YouTube",
+  "Instagram*",
+  "TikTok*",
+  "bilibili*",
+  "Shopee*",
+  "Facebook",
+  "X"
+ ],
+ "app": [],
+ "boleh": [],
+ "izin": [],
+ "lewat": {},
+ "sesi": null,
+ "akhiri": 0,
+ "riwayat": [],
+ "pita": true,
+ "latar": "",
+ "tanggal": "serif",
+ "pengingat": [
+  {
+   "id": "p1",
+   "judul": "Brief pagi",
+   "jam": "05:43",
+   "tanggal": "",
+   "hari": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cara": "penuh",
+   "catatan": "",
+   "aktif": true
+  },
+  {
+   "id": "p3",
+   "judul": "Waktunya tidur",
+   "jam": "22:30",
+   "tanggal": "",
+   "hari": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cara": "penuh",
+   "catatan": "Hanya mengingatkan, tidak mengunci",
+   "aktif": true
+  }
+ ],
+ "tugas": [],
+ "proyek": [],
+ "dock": [
+  {
+   "n": "Browser",
+   "u": "https://www.google.com"
+  },
+  {
+   "n": "Berkas",
+   "u": "explorer.exe"
+  },
+  {
+   "n": "Setelan Windows",
+   "u": "ms-settings:"
+  }
+ ],
+ "perbarui": true
+}
