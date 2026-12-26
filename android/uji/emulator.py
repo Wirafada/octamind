@@ -235,16 +235,17 @@ def utama():
     adb('am start -a android.settings.SETTINGS')
     time.sleep(5)
     cek('setelan tidak tertahan', 'LayarTahan' not in depan())
-    # Health Connect: tanpa izin ditolak baik-baik, dengan izin mengembalikan daftar
+    # Health Connect: lari contoh dimasukkan versi uji, lalu dibaca dan dicatat aplikasi
+    adb(f'am start -n {P}/.UjiSehat')
+    time.sleep(5)
     buka()
-    js("minta('sehat').then(h=>window.HS1=h)")
-    cek('olahraga tanpa izin', tunggu(lambda: js('!!window.HS1&&!HS1.daftar&&!!HS1.galat')))
-    catat('  sehat:', js('JSON.stringify([HS1,INANG.izinHp.sehat])'))
-    for z in ('READ_EXERCISE', 'READ_DISTANCE'):
-        catat('  izin:', adb(f'pm grant {P} android.permission.health.{z}'))
+    catat('  sehat:', adb('logcat -d -s octa-uji octa-sehat')[-500:])
+    js("bukaDariHp('olah');bacaSehat(true)")
+    cek('lari dari Health Connect masuk', tunggu(lambda: js("olahL().some(x=>x.n==='Lari uji'&&x.menit===31&&Math.abs(x.km-5.02)<0.02)&&s.waktu.some(x=>x.t==='Olahraga: Lari uji')"), 40))
     js("minta('sehat').then(h=>window.HS2=h)")
-    tunggu(lambda: js('!!window.HS2'), 40)
+    tunggu(lambda: js('!!window.HS2'), 30)
     catat('  sehat:', js('JSON.stringify(window.HS2||null)'))
+    gambar('4b-olahraga')
     js("s.platform=[{id:'pf1',n:'Contoh',a:'https://example.com',kata:'Contoh',k:[],u:Date.now()}];simpan()")
     time.sleep(1)
     # situs di browser

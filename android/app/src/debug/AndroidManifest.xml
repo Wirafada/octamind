@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hanya untuk versi uji di emulator. Versi yang dipasang pengguna tidak punya izin menulis ini. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+  <uses-permission android:name="android.permission.health.WRITE_DISTANCE" />
+  <application>
+    <activity android:name=".UjiSehat" android:exported="true" android:permission="android.permission.DUMP" />
+  </application>
+</manifest>
