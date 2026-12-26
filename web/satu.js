@@ -5,7 +5,7 @@
   const alir = async (b, S) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(S)).arrayBuffer());
   async function kemas(o) { const a = await alir(new TextEncoder().encode(rapat(o)), new CompressionStream('gzip')); let t = ''; for (let i = 0; i < a.length; i += 8192) t += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(t); }
   async function buka(t) { try { const b = atob(String(t || '').replace(/[^A-Za-z0-9+/=]/g, '')), a = Uint8Array.from(b, (c) => c.charCodeAt(0)), o = JSON.parse(new TextDecoder().decode(await alir(a, new DecompressionStream('gzip')))); return o && o.v === 1 ? o : null; } catch { return null; } }
-  const gabung = (a, b) => { const M = new Map(); for (const x of [...(a || []), ...(b || [])]) { if (!x || !x.id) continue; const y = M.get(x.id); if (!y || (x.u || 0) > (y.u || 0) || ((x.u || 0) === (y.u || 0) && rapat(x) > rapat(y))) M.set(x.id, x); } return [...M.values()].sort((x, y) => (x.id < y.id ? -1 : 1)); };
+  const gabung = (a, b) => { const M = new Map(); for (const x of [...(a || []), ...(b || [])]) { if (!x || !x.id) continue; const y = M.get(x.id); if (!y || (Number(x.u) || 0) > (Number(y.u) || 0) || ((Number(x.u) || 0) === (Number(y.u) || 0) && rapat(x) > rapat(y))) M.set(x.id, x); } return [...M.values()].sort((x, y) => (x.id < y.id ? -1 : 1)); };
   const urut = (L) => gabung(L, []), pasSalat = (x) => { const { bulan, u, ...o } = x || {}; return o; };
   // Setelan salat diberi waktu ubah sendiri, supaya yang terbaru menang.
   function cap(s, kini) { const j = rapat(pasSalat(s.salat)); if (!s.salat || s.salat.lat === undefined) return 0; if (s.salatJ !== j) { s.salatJ = j; s.salatU = kini; } return s.salatU || 0; }
