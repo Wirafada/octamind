@@ -138,6 +138,7 @@ def utama():
     # catur: hitung mundur melayang, lalu tombol buka
     adb(f'am force-stop com.android.chrome')
     js("s.syarat={aktif:true,menit:1,jatah:60,untuk:['YouTube']};s.tahanHp.situs=['YouTube'];simpan()")
+    time.sleep(2)
     adb(f'am force-stop {P}')
     adb('settings put secure enabled_accessibility_services null')
     adb(f"run-as {P} sh -c 'ls files'")
