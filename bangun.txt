@@ -1,0 +1,279 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :app:javaPreCompileDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugUnitTestJavaRes NO-SOURCE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compressDebugAssets
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processDebugResources
+> Task :app:mergeDebugJavaResource
+> Task :app:validateSigningDebug
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugLintReportModel
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:testDebugUnitTest
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeProjectDexDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:mergeReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:processReleaseResources
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeDexRelease
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseArtProfile
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseJavaResource
+> Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/octamind/octamind/android/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+/home/runner/work/octamind/octamind/android/app/src/main/AndroidManifest.xml:33: Warning: Attribute showWhenLocked is only used in API level 27 and higher (current min is 26) [UnusedAttribute]
+    <activity android:name=".LayarAlarm" android:exported="false" android:launchMode="singleInstance" android:excludeFromRecents="true" android:taskAffinity="" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@style/Hitam" />
+                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/AndroidManifest.xml:33: Warning: Attribute turnScreenOn is only used in API level 27 and higher (current min is 26) [UnusedAttribute]
+    <activity android:name=".LayarAlarm" android:exported="false" android:launchMode="singleInstance" android:excludeFromRecents="true" android:taskAffinity="" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@style/Hitam" />
+                                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Sehat.java:34: Warning: Use @RequiresApi(34) instead of @TargetApi` to propagate the requirement to callers of isi [UseRequiresApi]
+  @TargetApi(34) private static <T> OutcomeReceiver<T, HealthConnectException> isi(CompletableFuture<T> f) { return new OutcomeReceiver<T, HealthConnectException>() { @Override public void onResult(T r) { f.complete(r); } @Override public void onError(HealthConnectException e) { f.completeExceptionally(e); } }; }
+  ~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Sehat.java:35: Warning: Use @RequiresApi(34) instead of @TargetApi` to propagate the requirement to callers of jenis [UseRequiresApi]
+  @TargetApi(34) private static String jenis(int t) { switch (t) { case ExerciseSessionType.EXERCISE_SESSION_TYPE_RUNNING: case ExerciseSessionType.EXERCISE_SESSION_TYPE_RUNNING_TREADMILL: return "Lari"; case ExerciseSessionType.EXERCISE_SESSION_TYPE_WALKING: return "Jalan kaki"; case ExerciseSessionType.EXERCISE_SESSION_TYPE_BIKING: case ExerciseSessionType.EXERCISE_SESSION_TYPE_BIKING_STATIONARY: return "Bersepeda"; case ExerciseSessionType.EXERCISE_SESSION_TYPE_HIKING: return "Mendaki"; case ExerciseSessionType.EXERCISE_SESSION_TYPE_SWIMMING_POOL: case ExerciseSessionType.EXERCISE_SESSION_TYPE_SWIMMING_OPEN_WATER: return "Renang"; default: return "Olahraga"; } }
+  ~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Sehat.java:38: Warning: Use @RequiresApi(34) instead of @TargetApi` to propagate the requirement to callers of baca [UseRequiresApi]
+  @TargetApi(34) static JSONObject baca(Context c, long kini) {
+  ~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/debug/java/id/octagon/octamind/UjiSehat.java:20: Warning: Use @RequiresApi(34) instead of @TargetApi` to propagate the requirement to users of UjiSehat [UseRequiresApi]
+@TargetApi(34) public class UjiSehat extends Activity {
+~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseRequiresApi":
+   The @TargetApi annotation only suppresses API warnings locally.
+   @RequiresApi on the other hand will propagate the requirement out to any
+   callers of this API, making sure that they either perform API level checks
+   (using for example SDK_INT), or defining @RequiresApi annotations
+   themselves.
+
+   (The @TargetApi annotation predates @RequiresApi, and was introduced as an
+   early way to suppress lint API warnings for a particular API level.
+   Accidentally using @TargetApi can lead to crashes since there is no check
+   that other calls to this method actually check that the call is safe.)
+
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Nyala.java:8: Warning: This broadcast receiver declares an intent-filter for a protected broadcast action string, which can only be sent by the system, not third-party applications. However, the receiver's onReceive method does not appear to call getAction to ensure that the received Intent's action string matches the expected value, potentially making it possible for another actor to send a spoofed intent with no action string or a different action string and cause undesired behavior. [UnsafeProtectedBroadcastReceiver]
+public class Nyala extends BroadcastReceiver { @Override public void onReceive(Context c, Intent i) { Fokus.saluran(c); if (!Fokus.tutup(c, false)) Fokus.pasang(c); Pengingat.pasang(c); } }
+                                                                     ~~~~~~~~~
+
+   Explanation for issues of type "UnsafeProtectedBroadcastReceiver":
+   `BroadcastReceiver`s that declare an intent-filter for a
+   protected-broadcast action string must check that the received intent's
+   action string matches the expected value, otherwise it is possible for
+   malicious actors to spoof intents.
+
+   https://goo.gle/UnsafeProtectedBroadcastReceiver
+
+/home/runner/work/octamind/octamind/android/app/src/main/AndroidManifest.xml:25: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+  <application android:label="OCTAMind" android:icon="@mipmap/ikon" android:theme="@style/Hitam" android:allowBackup="false" android:supportsRtl="false" android:usesCleartextTraffic="false">
+                                                                                                                      ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/octamind/octamind/android/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Catur.java:17: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+  static volatile long n; static volatile boolean siap, main; static volatile String hibur = ""; private static TextView v; private static String isi = ""; private static long lalu;
+                                                                                                         ~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Tempelan.java:48: Warning: Custom view `EditText` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+      p = new WindowManager.LayoutParams(Tampilan.dp(c, 270), WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.START; p.x = Tampilan.dp(c, 24 + K.size() * 18); p.y = Tampilan.dp(c, 90 + K.size() * 34); judul.setOnTouchListener(this); e.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_DOWN) fokus(true); return false; }); l.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_OUTSIDE) fokus(false); return false; });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Tempelan.java:48: Warning: Custom view `LinearLayout` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+      p = new WindowManager.LayoutParams(Tampilan.dp(c, 270), WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.START; p.x = Tampilan.dp(c, 24 + K.size() * 18); p.y = Tampilan.dp(c, 90 + K.size() * 34); judul.setOnTouchListener(this); e.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_DOWN) fokus(true); return false; }); l.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_OUTSIDE) fokus(false); return false; });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Tempelan.java:48: Warning: Custom view `TextView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+      p = new WindowManager.LayoutParams(Tampilan.dp(c, 270), WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.START; p.x = Tampilan.dp(c, 24 + K.size() * 18); p.y = Tampilan.dp(c, 90 + K.size() * 34); judul.setOnTouchListener(this); e.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_DOWN) fokus(true); return false; }); l.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_OUTSIDE) fokus(false); return false; });
+                                                                                                                                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Tempelan.java:48: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+      p = new WindowManager.LayoutParams(Tampilan.dp(c, 270), WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.START; p.x = Tampilan.dp(c, 24 + K.size() * 18); p.y = Tampilan.dp(c, 90 + K.size() * 34); judul.setOnTouchListener(this); e.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_DOWN) fokus(true); return false; }); l.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_OUTSIDE) fokus(false); return false; });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Tempelan.java:48: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+      p = new WindowManager.LayoutParams(Tampilan.dp(c, 270), WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, PixelFormat.TRANSLUCENT); p.gravity = Gravity.TOP | Gravity.START; p.x = Tampilan.dp(c, 24 + K.size() * 18); p.y = Tampilan.dp(c, 90 + K.size() * 34); judul.setOnTouchListener(this); e.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_DOWN) fokus(true); return false; }); l.setOnTouchListener((v, m) -> { if (m.getAction() == MotionEvent.ACTION_OUTSIDE) fokus(false); return false; });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+/home/runner/work/octamind/octamind/android/app/src/main/java/id/octagon/octamind/Tempelan.java:53: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+    private void pasang() { int w = gelap ? Color.WHITE : Color.BLACK; l.setBackground(Tampilan.kotak(Tempelan.this, gelap ? 0xFF111111 : Color.WHITE, 0xFF8A8A8A, 10)); LinearLayout a = (LinearLayout) l.getChildAt(0); for (int i = 0; i < a.getChildCount(); i++) ((TextView) a.getChildAt(i)).setTextColor(a.getChildAt(i) == n ? 0xFF777777 : w); e.setTextColor(w); e.setHint(Bahasa.t(Tempelan.this, "Tulis di sini")); e.setHintTextColor(0xFF777777); muatan = true; if (!e.getText().toString().equals(isi.optString(hal))) e.setText(isi.optString(hal)); muatan = false; e.setVisibility(lipat ? View.GONE : View.VISIBLE); n.setText(hal + 1 + "/" + isi.length()); String j = isi.optString(hal).trim().split("\n")[0]; judul.setText(lipat && !j.isEmpty() ? j : "Catatan"); }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 16 warnings
+
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798304785660.json
+[Incubating] Problems report is available at: file:///home/runner/work/octamind/octamind/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 29s
+88 actionable tasks: 88 executed

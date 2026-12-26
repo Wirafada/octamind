@@ -1,0 +1,65 @@
+Performing Streamed Install
+Success
+  coba lagi: RemoteDisconnected Remote end closed connection without response
+  coba lagi: RemoteDisconnected Remote end closed connection without response
+  coba lagi: RemoteDisconnected Remote end closed connection without response
+  JS: {"exceptionId": 1, "text": "Uncaught", "lineNumber": 0, "columnNumber": 0, "scriptId": "3", "exception": {"type": "object", "subtype": "error", "className": "ReferenceError", "description": "ReferenceError: halKini is not defined\n    at <anonymous>:1:1", "objectId": "3049150063592012235.1.2"}}
+ok    halaman terbuka
+ok    izin terbaca
+ok    daftar aplikasi
+aplikasi: [{"p":"com.android.camera2","n":"Camera"},{"p":"com.android.chrome","n":"Chrome"},{"p":"com.android.settings","n":"Settings"},{"p":"com.android.stk","n":"TMoble"},{"p":"com.google.android.apps.docs","n":"Drive"},{"p":"com.google.android.apps.maps","n":"Maps"},{"p":"com.google.android.apps.messaging","n":"Messages"},{"p":"com.google.android.apps.photos","n":"Photos"},{"p":"com.google.android.apps.youtube.music","n":"YT Music"},{"p":"com.google.android.calendar","n":"Calendar"},{"p":"com.google.android.contacts","n":"Contacts"},{"p":"com.google.android.deskclock","n":"Clock"},{"p":"com.google.android.dialer","n":"Phone"},{"p":"com.google.android.documentsui","n":"Files"},{"p":"com.google.android.gm","n":"Gmail"},{"p":"com.google.android.googlequicksearchbox","n":"Google"},{"p":"com.google.android.youtube","n":"YouTube"}]
+sasaran: com.google.android.youtube
+ok    keuangan terbuka
+ok    keuangan terkunci
+ok    isi keuangan terenkripsi
+ok    penahan menyala
+ok    catur tidak bisa dimatikan langsung
+ok    penahan menyala lagi
+ok    PIN salah ditolak
+ok    keuangan awet
+ok    pilihan menit tampil
+ok    youtube terbuka
+ok    waktu hiburan berjalan
+ok    bar waktu tampil
+ok    hitung mundur di halaman fokus
+ok    terkunci lagi setelah selesai
+ok    kapsul catur tampil
+  pelayanan: Bound services:{Service[label=Penahan OCTAMind, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=300, requestA11yBtn=false]}
+     Enabled services:{{id.octagon.octamind/id.octagon.octamind.Penjaga}}
+     Binding 
+ok    halaman hitung mundur
+ok    catur selesai
+ok    tombol buka tampil
+ok    rekap catur
+ok    jeda tampil
+ok    jeda batal saat ditinggal
+ok    jeda selesai kalau ditunggu
+ok    fokus mulai
+ok    kapsul catur tampil saat fokus
+ok    aplikasi ditahan
+depan: id.octagon.octamind/.LayarTahan
+ok    setelan tidak tertahan
+  sehat: --------- beginning of main
+12-26 17:13:09.036  4780  5085 I octa-uji: masuk 2
+ok    lari dari Health Connect masuk
+  sehat: {"daftar":[{"id":"hc1a67a886-ab58-4b77-9f2c-613acc925919","m":1798299728550,"menit":31,"n":"Lari uji","j":"Lari","asal":"id.octagon.octamind","km":5.02}],"balas":8}
+ok    situs biasa terbuka
+ok    waktu platform tercatat
+ok    halaman berbahasa Inggris
+ok    situs youtube ditahan
+ok    layar tahan berbahasa Inggris
+ok    kembali ke bahasa Indonesia
+ok    jeda akhiri
+ok    halaman sinkron
+pemutar: {"siap":true,"main":false,"t":0,"judul":"Google I/O 2011: Enterprise Workflow with Apps Script","n":1,"pesan":"Belum berjalan. Tekan tombol putar. Kalau pemutarnya menampilkan pesan, YouTube sedang menolak memutar di sini."}
+ok    alarm terpasang
+ok    alarm muncul
+ok    layanan melayang
+ok    lagu terbaca
+ok    lagu berjalan
+ok    tetap berbunyi di belakang
+  JS: {"exceptionId": 1, "text": "Uncaught", "lineNumber": 0, "columnNumber": 0, "scriptId": "5", "exception": {"type": "object", "subtype": "error", "className": "ReferenceError", "description": "ReferenceError: s is not defined\n    at <anonymous>:1:1", "objectId": "-8726254179171741330.2.2"}}
+ok    data awet
+
+ok    tidak ada galat
+lulus 46 gagal 0
