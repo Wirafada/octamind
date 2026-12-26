@@ -41,10 +41,13 @@ namespace Octa {
     public static D Simpan(D lama, D baru, long kini) {
       var h = new D(baru); foreach (var k in Milik) { object v; if (lama.TryGetValue(k, out v)) h[k] = v; else h.Remove(k); } h["waktu"] = Gabung(LD(lama, "waktu"), LD(baru, "waktu"));
       var bk = LD(lama, "blokir").Where(b => Jaga.Berjalan(b, kini)).ToList(); if (bk.Count > 0) h["blokir"] = bk.Cast<object>().Concat(LD(baru, "blokir").Where(b => !bk.Any(q => T(q, "id") == T(b, "id")))).ToList();
+      if (Jaga.Longgar(Jaga.Syarat(lama), Jaga.Syarat(h))) { object v; if (lama.TryGetValue("syarat", out v)) h["syarat"] = v; else h.Remove("syarat"); }
       if (Sekarang(lama, kini) == null) return h;
       h["jadwal"] = L(lama, "jadwal"); foreach (var k in new[] { "syarat", "penalti" }) { object v; if (lama.TryGetValue(k, out v)) h[k] = v; else h.Remove(k); } foreach (var k in new[] { "situs", "app" }) h[k] = LS(lama, k).Union(LS(baru, k)).ToList();
       var bl = LS(lama, "boleh"); h["boleh"] = LS(baru, "boleh").Where(x => bl.Contains(x)).ToList(); return h; }
     public static string Izin(D s, string apa, string alasan, long kini, long tunggu = 300000, long lama = 300000) { if ((alasan ?? "").Trim().Length < 5) return "Tulis alasannya dulu."; if (LD(s, "izin").Any(i => T(i, "apa") == apa && N(i, "tutup") > kini)) return null; var I = LD(s, "izin").Where(i => N(i, "tutup") > kini - 864e5).Cast<object>().ToList(); I.Add(new D { { "apa", apa }, { "alasan", alasan.Trim() }, { "buka", kini + tunggu }, { "tutup", kini + tunggu + lama } }); s["izin"] = I; return null; }
+    // Menunggu catur dilewati hanya sah selama layarnya tidak ditinggalkan.
+    public static bool BatalIzin(D s, string apa, long kini) { var L = LD(s, "izin"); var B = L.Where(i => !(T(i, "apa") == apa && N(i, "buka") > kini)).ToList(); if (B.Count == L.Count) return false; s["izin"] = B.Cast<object>().ToList(); return true; }
     public static long IzinBuka(D s, string apa, long kini) { return LD(s, "izin").Where(i => T(i, "apa") == apa && N(i, "buka") > kini).Select(i => N(i, "buka")).DefaultIfEmpty(0).Min(); }
     public static string Tambah(D s, int menit, long kini) { object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; if (x == null || N(x, "akhir") <= kini) return "Tidak ada fokus yang berjalan."; if (B(x, "henti")) return null; if (menit < 1 || N(x, "akhir") + menit * 60000L - N(x, "mulai") > 720 * 60000L) return "Paling lama 12 jam."; x["akhir"] = N(x, "akhir") + menit * 60000L; return null; }
     // menit = 0 berarti sampai dihentikan, seperti stopwatch. Batasnya 12 jam supaya tidak lupa dimatikan.

@@ -19,8 +19,16 @@ namespace Octa {
     public static bool Kena(D s, long kini) { var k = Tgl(kini, -1); return Hari(s, k) != null && Fokus(s, k) < Atau(Anak(s, "penalti"), "target", 60); }
     // ---- catur
     public static bool Catur(string exe, string judul) { var j = (judul ?? "").ToLowerInvariant(); if (Inti.Browser(exe)) return (j.Contains("chess") || j.Contains("catur")) && !j.Contains("youtube"); return (exe ?? "").ToLowerInvariant().Contains("chess"); }
+    // Saat giliranmu, judul halaman catur berganti dan nama situsnya bisa hilang.
+    public static bool Giliran(string judul) { var j = (judul ?? "").ToLowerInvariant(); return !j.Contains("youtube") && new[] { "your move", "your turn", "giliran" }.Any(j.Contains); }
     // Mengembalikan true saat syaratnya baru saja terpenuhi.
     public static bool Bermain(D s, double detik, long kini) { Pakai(s, "catur", detik, kini); var y = Anak(s, "syarat"); if (!Aktif(y)) return false; var c = Anak(s, "catur"); if (c == null) s["catur"] = c = new D(); if (Inti.N(c, "buka") > kini) return false; double n = Angka(c, "detik") + detik; if (n < Atau(y, "menit", 5) * 60) { c["detik"] = Math.Round(n, 1); return false; } c["detik"] = 0; c["buka"] = kini + Atau(y, "jatah", 60) * 60000; return true; }
+    // Melonggarkan tantangan catur: mematikan, mempersingkat, atau mengurangi daftarnya. Ini harus lewat jeda dulu.
+    static List<string> Untuk(D y) { return (y == null || !y.ContainsKey("untuk") ? new List<string> { "YouTube" } : Inti.LS(y, "untuk")).Select(x => x.Trim().TrimEnd('*').ToLowerInvariant()).Where(x => x != "").ToList(); }
+    public static bool Longgar(D lama, D baru) { if (!Aktif(lama)) return false; if (!Aktif(baru)) return true; var b = Untuk(baru); return Atau(baru, "menit", 5) < Atau(lama, "menit", 5) || Atau(baru, "jatah", 60) > Atau(lama, "jatah", 60) || Tunda(baru) < Tunda(lama) || Untuk(lama).Any(x => !b.Contains(x)); }
+    public static int Tunda(D y) { return Atau(y, "tunda", 5) == 1 ? 1 : 5; }
+    public static D Syarat(D s) { return Anak(s, "syarat"); }
+    public static D SyaratBaru(D m) { var o = new D { { "aktif", Aktif(m) }, { "menit", Math.Max(1, Math.Min(60, Atau(m, "menit", 5))) }, { "jatah", Math.Max(5, Math.Min(300, Atau(m, "jatah", 60))) }, { "tunda", Tunda(m) } }; o["untuk"] = m == null || !m.ContainsKey("untuk") ? new List<object> { "YouTube" } : Inti.LS(m, "untuk").Where(x => x.Trim() != "").Take(30).Cast<object>().ToList(); return o; }
     // Sisa detik main catur sebelum situsnya terbuka, dan alamat situs yang menunggu.
     public static double SisaCatur(D s) { return Math.Max(0, Atau(Anak(s, "syarat"), "menit", 5) * 60 - Angka(Anak(s, "catur"), "detik")); }
     public static bool SyaratCatur(D s) { return Aktif(Anak(s, "syarat")); }

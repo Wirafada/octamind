@@ -61,6 +61,12 @@ public class Utama extends Activity {
   }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String h = i.getStringExtra("hal"); if (h != null) js("bukaDariHp(" + JSONObject.quote(h) + ")"); }
   @Override protected void onResume() { super.onResume(); Fokus.tutup(this, false); negara(); js("window.kembaliHp&&kembaliHp()"); }
+  // Melonggarkan tantangan catur: tunggu 1 atau 5 menit tanpa meninggalkan aplikasi.
+  private JSONObject lepas; private long lepasN; private final Runnable lepasTik = this::urusLepas;
+  private void mulaiLepas(JSONObject b) { Data d = Data.ambil(this); if (b == null) return; synchronized (d) { if (d.m.optJSONObject("sesi") != null) { js("kabar('Selesaikan fokus dulu, lalu ubah aturan ini.')"); return; } if (!Aturan.longgar(Aturan.anak(d.s, "syarat"), b)) { d.syarat(b); return; } } lepas = b; lepasN = android.os.SystemClock.elapsedRealtime(); getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); urusLepas(); }
+  private void akhirLepas(String hasil) { if (lepas == null) return; H.removeCallbacks(lepasTik); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); JSONObject b = lepas; lepas = null; if (hasil.equals("selesai")) { Data.ambil(this).syarat(b); js("s.syarat=" + aman(b.toString()) + ";kabar('Aturan catur sudah diubah.')"); } js("lepasMasuk({jalan:false,hasil:'" + hasil + "'})"); }
+  private void urusLepas() { if (lepas == null) return; Data d = Data.ambil(this); long penuh; synchronized (d) { penuh = Aturan.tunda(Aturan.anak(d.s, "syarat")) * 60000L; } long sisa = penuh - (android.os.SystemClock.elapsedRealtime() - lepasN); if (sisa <= 0) { akhirLepas("selesai"); return; } js("lepasMasuk({jalan:true,sisa:" + sisa + ",penuh:" + penuh + "})"); H.postDelayed(lepasTik, 500); }
+  @Override protected void onPause() { super.onPause(); akhirLepas("batal"); }
   private void kembali() { w.evaluateJavascript("window.mundurHp?mundurHp():false", v -> { if (!"true".equals(v)) moveTaskToBack(true); }); }
   @SuppressWarnings("deprecation") @Override public void onBackPressed() { kembali(); }
   @Override protected void onDestroy() { if (satu == this) satu = null; if (ucap != null) ucap.shutdown(); kerja.shutdown(); w.destroy(); super.onDestroy(); }
@@ -83,6 +89,7 @@ public class Utama extends Activity {
       case "mulai": g = Fokus.mulai(this, m.optInt("menit"), m.optString("bidang"), m.optString("nama")); break; case "tambah": g = Fokus.tambah(this, m.optInt("menit")); break; case "akhiri": g = Fokus.akhiri(this, m.optString("alasan")); break;
       case "terima": d.terima(m.optString("kunci"), Aturan.larik(m, "L")); return; case "alarm": Pengingat.simpan(this, Aturan.larik(m, "L")); return; case "beritahu": Fokus.beritahu(this, m.optString("judul"), m.optString("isi"), "layar"); return; case "coba": Pengingat.tampil(this, m.optString("judul", "Contoh alarm"), m.optString("catatan", "Begini tampilannya")); return;
       case "buka": { String u = m.optString("apa"); if (u.startsWith("https://") || u.startsWith("http://")) buka(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); else js("kabar('Berkas ini hanya ada di laptop.')"); return; }
+      case "lepas": if (m.optString("a").equals("mulai")) mulaiLepas(m.optJSONObject("syarat")); else akhirLepas("batal"); return;
       case "catur": switch (m.optString("a")) { case "main": Catur.mulai(this); break; case "buka": Catur.buka(this); break; default: Catur.tutup(); negara(); } return;
       case "melayang": if (!Tempelan.boleh(this)) { buka(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); return; } Tempelan.tampil(this, m.optString("apa", "*")); return;
       case "musik": Pemutar.perintah(this, m); return; case "ucap": ucapkan(m.optString("teks"), m.optString("bahasa")); return;
