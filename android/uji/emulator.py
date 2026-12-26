@@ -138,8 +138,14 @@ def utama():
         adb(f'settings put secure enabled_accessibility_services {P}/{P}.Penjaga')
         adb('settings put secure accessibility_enabled 1')
         time.sleep(3)
-    cek('penahan menyala lagi', tunggu(sambung, 60))
-    time.sleep(3)
+    # harus tetap tersambung 15 detik berturut-turut, karena pencabutannya bisa datang terlambat
+    def stabil():
+        for _ in range(5):
+            if not sambung():
+                return False
+            time.sleep(3)
+        return True
+    cek('penahan menyala lagi', tunggu(stabil, 120))
     # aplikasi tadi dipaksa berhenti: keuangan harus terkunci dan isinya awet
     js("location.hash='uang'")
     time.sleep(1)
