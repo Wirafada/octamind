@@ -1,4 +1,4 @@
-- Halaman Prodigy: total waktu main catur, hari ini, minggu ini, dan per bulan, digabung dengan latihan lain yang kamu pilih.
-- Hiburan berwaktu: setiap membuka YouTube atau situs lain di daftar, pilih dulu berapa menit. Setelah catur, pilihannya 30 atau 60 menit.
-- Bar hitung mundur melayang selama YouTube terbuka. Setelah waktunya habis, tabnya ditutup dan YouTube terkunci sampai catur berikutnya.
-- Laptop yang sama tidak lagi tercatat dua kali di Sinkron.
+- Galeri dan bidang sekarang saling terhubung. Kartu yang belum punya bidang dihubungkan sendiri dari namanya, dan bisa diganti dengan satu tekan.
+- Halaman bidang menampilkan semua kartu galeri miliknya. Kartu lain bisa dihubungkan dari sana.
+- Waktu fokus dari kartu masuk ke bidangnya, termasuk yang sudah tercatat sebelumnya.
+- Galeri bisa disaring menurut bidang.
