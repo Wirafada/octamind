@@ -1,4 +1,4 @@
-- Galeri dan bidang sekarang saling terhubung. Kartu yang belum punya bidang dihubungkan sendiri dari namanya, dan bisa diganti dengan satu tekan.
-- Halaman bidang menampilkan semua kartu galeri miliknya. Kartu lain bisa dihubungkan dari sana.
-- Waktu fokus dari kartu masuk ke bidangnya, termasuk yang sudah tercatat sebelumnya.
-- Galeri bisa disaring menurut bidang.
+- Menit membuka YouTube sekarang bebas: ketik sendiri atau pilih 10, 15, 30, 45, atau 60. Tebusannya langsung terlihat sebelum dibuka.
+- Tebusan menggantikan aturan catur dulu. 30 menit ditebus catur 15 menit, atau terkunci 1 jam. 1 jam ditebus catur 30 menit, atau terkunci 2 jam.
+- Berhenti lebih awal berarti tebusannya lebih kecil, karena yang dihitung hanya menit yang dipakai.
+- Halaman Fokus menampilkan sisa tebusan dalam poin dan jam terbukanya.
