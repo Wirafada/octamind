@@ -117,10 +117,18 @@ def utama():
     adb('chmod 644 /data/local/tmp/data-uji.json')
     adb(f'run-as {P} cp /data/local/tmp/data-uji.json files/data.json')
     buka()
-    adb(f'settings put secure enabled_accessibility_services null')
-    adb(f'settings put secure enabled_accessibility_services {P}/{P}.Penjaga')
-    adb('settings put secure accessibility_enabled 1')
-    cek('penahan menyala lagi', tunggu(lambda: js('INANG.izinHp.penjaga===true&&s.syarat.menit===1')))
+    # Android menghapus izin ini beberapa saat setelah aplikasi dipaksa berhenti, jadi dipasang sampai layanannya benar-benar tersambung.
+    time.sleep(4)
+
+    def sambung():
+        if 'label=Penahan' in adb('dumpsys accessibility'):
+            return js('INANG.izinHp.penjaga===true&&s.syarat.menit===1')
+        adb('settings put secure enabled_accessibility_services null')
+        time.sleep(1)
+        adb(f'settings put secure enabled_accessibility_services {P}/{P}.Penjaga')
+        adb('settings put secure accessibility_enabled 1')
+        time.sleep(3)
+    cek('penahan menyala lagi', tunggu(sambung, 60))
     time.sleep(3)
     adb('am start -a android.intent.action.VIEW -d https://lichess.org com.android.chrome')
     time.sleep(8)
