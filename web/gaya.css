@@ -77,3 +77,5 @@ details summary{min-height:44px;display:flex;align-items:center;color:#a3a3a3;fo
 @media(max-width:1080px){.pbh{grid-template-columns:minmax(0,1fr) minmax(300px,1fr)}.pbd{grid-column:1/-1;border-left:0;border-top:1px solid #262626;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.pbd h3,.pbd .m{grid-column:1/-1}}@media(max-width:680px){.pbh{grid-template-columns:minmax(0,1fr);border-radius:22px}.pbk,.pbc,.pbd{padding:18px}.pbd{display:block}#hal .pyk{padding:18px 16px}.pyg{gap:12px}.fk3>div{padding:12px}.fk3 b{font-size:18px}}
 
 #hal>.pbh{flex:none}#hal .pbk h3{font-size:30px;font-weight:300}.map .b>span{min-width:0}#hal .gdt{align-items:start}#hal .gdt .gbs{position:relative;min-height:0;aspect-ratio:21/8;border-radius:28px}@media(max-width:680px){#hal .gdt .gbs{aspect-ratio:2/1}#hal .pbk h3{font-size:26px}}
+
+#hal .pil>button{display:block;line-height:42px}#hal .ktr{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
