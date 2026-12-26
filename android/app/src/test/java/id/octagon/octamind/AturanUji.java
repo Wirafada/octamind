@@ -8,9 +8,9 @@ final class AturanUji {
   static int lulus, gagal;
   static void c(String n, boolean v) { if (v) lulus++; else { gagal++; System.out.println("GAGAL " + n); } }
   static long t(int hari, int jam, int menit) { Calendar k = Calendar.getInstance(); k.clear(); k.set(2026, 11, hari, jam, menit); return k.getTimeInMillis(); }
-  static JSONObject j(String t) { return new JSONObject(t.replace('\'', '"')); }
+  static JSONObject j(String t) throws Exception { return new JSONObject(t.replace('\'', '"')); }
   static String jenis(Aturan.Tahan a) { return a == null ? "" : a.jenis; }
-  static int jalan() {
+  static int jalan() throws Exception {
     c("host", Aturan.host("https://www.youtube.com/watch?v=1").equals("youtube.com") && Aturan.host("m.youtube.com/x").equals("youtube.com") && Aturan.host("cari youtube").isEmpty());
     c("situs", Aturan.situs("YouTube", "youtube.com") && Aturan.situs("YouTube", "youtu.be") && Aturan.situs("X", "x.com") && !Aturan.situs("X", "netflix.com") && Aturan.situs("TikTok*", "vt.tiktok.com") && !Aturan.situs("YouTube", "com.contoh.id") && Aturan.situs("shopee.co.id", "shopee.co.id") && !Aturan.situs("YouTube", "bukanyoutube.com"));
     String T = "'tahanHp':{'situs':['YouTube','Instagram*'],'app':['com.instagram.android','com.google.android.youtube']}"; long n = t(26, 10, 0);
@@ -29,5 +29,5 @@ final class AturanUji {
     c("notion ditolak", !Aturan.sahNotion("DELETE", p, "{}", ds) && !Aturan.sahNotion("PATCH", p, "{\"archived\":true}", ds) && !Aturan.sahNotion("PATCH", p, "{\"properties\":{\"Isi\":{}},\"in_trash\":true}", ds) && !Aturan.sahNotion("PATCH", p, "{\"properties\":{\"Status\":{}}}", ds) && !Aturan.sahNotion("POST", "../users", "{}", ds) && !Aturan.sahNotion("POST", "pages", "{\"parent\":{\"data_source_id\":\"lain\"},\"properties\":{}}", ds) && !Aturan.sahNotion("POST", "pages", "{\"parent\":{\"data_source_id\":\"\"},\"properties\":{}}", ""));
     System.out.println("Aturan HP: " + lulus + " lulus, " + gagal + " gagal"); return gagal;
   }
-  public static void main(String[] a) { if (jalan() > 0) System.exit(1); }
+  public static void main(String[] a) throws Exception { if (jalan() > 0) System.exit(1); }
 }
