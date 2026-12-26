@@ -138,7 +138,7 @@ def utama():
     # catatan melayang
     adb(f'appops set {P} SYSTEM_ALERT_WINDOW allow')
     buka()
-    js("s.sticky.push({id:'uji1',teks:'Catatan dari emulator',u:Date.now()});simpan()")
+    js("s.sticky.push({id:'uji1',isi:['Catatan dari emulator'],u:Date.now()});simpan()")
     time.sleep(1)
     js("kirim('melayang',{apa:'*'})")
     time.sleep(2)
