@@ -1,3 +1,4 @@
-- Halaman Sinkron: sambungkan laptop, HP, dan web lewat Notion, lihat perangkat yang terhubung, dan kirim perubahan kapan saja dengan satu tombol.
-- Perubahan juga tersimpan dan terkirim sendiri dalam hitungan detik. Bisa dimatikan kalau ingin mengirim sendiri.
-- Tugas, pengingat, dan proyek sekarang ikut tersinkron.
+- Keuangan ikut tersinkron: transaksi, dompet, tabungan, anggaran, dan tagihan sama di laptop dan HP, lewat tabel Transaksi di Notion.
+- Keuangan tersambung sendiri saat pertama dibuka, kalau tabel Transaksi sudah dibagikan ke koneksi Notion-mu. Bisa diputuskan lewat Setelan.
+- Dompet dengan nama yang sama digabung, dan perubahan dari dua perangkat tidak saling menimpa.
+- Halaman Sinkron menampilkan keadaan Keuangan.

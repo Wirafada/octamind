@@ -90,9 +90,13 @@ final class Aturan {
   static long habis(JSONObject m) { JSONObject k = m.optJSONObject("sesi"); if (k == null) return 0; long a = m.optLong("akhiri"); return a > 0 ? Math.min(a, k.optLong("akhir")) : k.optLong("akhir"); }
 
   /** Permintaan Notion yang boleh dikirim dari halaman: mencari, membaca, menambah baris, dan mengubah isi. */
-  static boolean sahNotion(String cara, String jalur, String badan, String ds) {
-    if (jalur == null || jalur.length() > 120) return false; String i = "[0-9a-fA-F-]{32,36}"; if (cara.equals("POST") && jalur.equals("search")) return true; if (cara.equals("POST") && jalur.matches("data_sources/" + i + "/query")) return true;
-    try { JSONObject b = new JSONObject(badan); JSONObject P = b.optJSONObject("properties"); if (P == null) return false; if (cara.equals("POST") && jalur.equals("pages")) return b.length() == 2 && P.length() <= 9 && !ds.isEmpty() && rata(anak(b, "parent").optString("data_source_id")).equals(rata(ds)); if (cara.equals("PATCH") && jalur.matches("pages/" + i)) return b.length() == 1 && P.length() == 1 && P.has("Isi"); } catch (org.json.JSONException e) { return false; } return false;
+  static boolean sahNotion(String cara, String jalur, String badan, String ds) { return sahNotion(cara, jalur, badan, ds, ""); }
+  private static final java.util.Set<String> KOLOM = new java.util.HashSet<>(java.util.Arrays.asList("Keterangan", "Tanggal", "Jenis", "Jumlah", "Kategori", "Dompet", "Ke dompet", "Buku", "Kode", "Arsip"));
+  private static boolean kolomUang(JSONObject P) { if (P.length() == 0) return false; for (java.util.Iterator<String> i = P.keys(); i.hasNext();) if (!KOLOM.contains(i.next())) return false; return true; }
+  /** uds: tabel Transaksi, kalau Keuangan disinkronkan. */
+  static boolean sahNotion(String cara, String jalur, String badan, String ds, String uds) {
+    if (jalur == null || jalur.length() > 120) return false; String i = "[0-9a-fA-F-]{32,36}"; if (cara.equals("POST") && jalur.equals("search")) return true; if (cara.equals("GET")) return !uds.isEmpty() && jalur.matches("pages/" + i); if (cara.equals("POST") && jalur.matches("data_sources/" + i + "/query")) return true;
+    try { JSONObject b = new JSONObject(badan); JSONObject P = b.optJSONObject("properties"); if (P == null) return false; if (!uds.isEmpty() && kolomUang(P) && ((cara.equals("POST") && jalur.equals("pages") && b.length() == 2 && rata(anak(b, "parent").optString("data_source_id")).equals(rata(uds))) || (cara.equals("PATCH") && jalur.matches("pages/" + i) && b.length() == 1))) return true; if (cara.equals("POST") && jalur.equals("pages")) return b.length() == 2 && P.length() <= 9 && !ds.isEmpty() && rata(anak(b, "parent").optString("data_source_id")).equals(rata(ds)); if (cara.equals("PATCH") && jalur.matches("pages/" + i)) return b.length() == 1 && P.length() == 1 && P.has("Isi"); } catch (org.json.JSONException e) { return false; } return false;
   }
   static String rata(String t) { return t.replace("-", "").toLowerCase(Locale.ROOT); }
 }

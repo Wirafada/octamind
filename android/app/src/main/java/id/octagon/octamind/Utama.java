@@ -60,13 +60,13 @@ public class Utama extends Activity {
     w.addJavascriptInterface(new Jembatan(), "OctaHp"); w.setWebViewClient(new Klien()); w.setWebChromeClient(new Krom()); w.loadUrl(ASAL + "hp.html"); if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::kembali);
   }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String h = i.getStringExtra("hal"); if (h != null) js("bukaDariHp(" + JSONObject.quote(h) + ")"); }
-  @Override protected void onResume() { super.onResume(); Fokus.tutup(this, false); negara(); js("window.kembaliHp&&kembaliHp()"); }
+  @Override protected void onResume() { super.onResume(); if (pergi > 0 && android.os.SystemClock.elapsedRealtime() - pergi > 60000 && Brankas.ambil(this).kunci()) js("window.kunciHp&&kunciHp()"); Fokus.tutup(this, false); negara(); js("window.kembaliHp&&kembaliHp()"); }
   // Melonggarkan tantangan catur: tunggu 1 atau 5 menit tanpa meninggalkan aplikasi.
   private JSONObject lepas; private long lepasN; private final Runnable lepasTik = this::urusLepas;
   private void mulaiLepas(JSONObject b) { Data d = Data.ambil(this); if (b == null) return; synchronized (d) { if (d.m.optJSONObject("sesi") != null) { js("kabar('Selesaikan fokus dulu, lalu ubah aturan ini.')"); return; } if (!Aturan.longgar(Aturan.anak(d.s, "syarat"), b)) { d.syarat(b); return; } } lepas = b; lepasN = android.os.SystemClock.elapsedRealtime(); getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); urusLepas(); }
   private void akhirLepas(String hasil) { if (lepas == null) return; H.removeCallbacks(lepasTik); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); JSONObject b = lepas; lepas = null; if (hasil.equals("selesai")) { Data.ambil(this).syarat(b); js("s.syarat=" + aman(b.toString()) + ";kabar('Aturan catur sudah diubah.')"); } js("lepasMasuk({jalan:false,hasil:'" + hasil + "'})"); }
   private void urusLepas() { if (lepas == null) return; Data d = Data.ambil(this); long penuh; synchronized (d) { penuh = Aturan.tunda(Aturan.anak(d.s, "syarat")) * 60000L; } long sisa = penuh - (android.os.SystemClock.elapsedRealtime() - lepasN); if (sisa <= 0) { akhirLepas("selesai"); return; } js("lepasMasuk({jalan:true,sisa:" + sisa + ",penuh:" + penuh + "})"); H.postDelayed(lepasTik, 500); }
-  @Override protected void onPause() { super.onPause(); akhirLepas("batal"); }
+  private long pergi; @Override protected void onPause() { super.onPause(); pergi = android.os.SystemClock.elapsedRealtime(); akhirLepas("batal"); }
   private void kembali() { w.evaluateJavascript("window.mundurHp?mundurHp():false", v -> { if (!"true".equals(v)) moveTaskToBack(true); }); }
   @SuppressWarnings("deprecation") @Override public void onBackPressed() { kembali(); }
   @Override protected void onDestroy() { if (satu == this) satu = null; if (ucap != null) ucap.shutdown(); kerja.shutdown(); w.destroy(); super.onDestroy(); }
@@ -97,7 +97,8 @@ public class Utama extends Activity {
       case "aplikasi": kerja.execute(() -> { JSONObject o = new JSONObject(); Aturan.isi(o, "daftar", aplikasi()); balas(m, o); }); return;
       case "musikDaftar": if (!punya(audio())) { tungguMusik = m; requestPermissions(new String[] {audio()}, 2); return; } kerja.execute(() -> { JSONObject o = new JSONObject(); Aturan.isi(o, "daftar", lagu()); balas(m, o); }); return;
       case "kunci": kerja.execute(() -> { JSONObject o = new JSONObject(); try { Kunci.simpan(this, m.optString("nilai").trim()); Aturan.isi(o, "ok", true); } catch (Exception e) { Log.w("octa", "kunci", e); } balas(m, o); kabari(); }); return;
-      case "panggil": { String ds = Aturan.anak(d.s, "ntc").optString("ds"); kerja.execute(() -> balas(m, Kunci.notion(this, m.optString("cara"), m.optString("jalur"), m.optString("badan"), ds))); return; } default: return; }
+      case "uang": kerja.execute(() -> balas(m, Brankas.ambil(this).pesan(m, System.currentTimeMillis()))); return;
+      case "panggil": { String ds = Aturan.anak(d.s, "ntc").optString("ds"), uds = d.s.optString("uds"); kerja.execute(() -> balas(m, Kunci.notion(this, m.optString("cara"), m.optString("jalur"), m.optString("badan"), ds, uds))); return; } default: return; }
     if (g != null) js("kabar(" + JSONObject.quote(g) + ")"); negara();
   }
   private JSONArray aplikasi() { PackageManager p = getPackageManager(); List<ResolveInfo> L = p.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0); Map<String, String> M = new TreeMap<>(); for (ResolveInfo r : L) if (!r.activityInfo.packageName.equals(getPackageName())) M.put(r.activityInfo.packageName, r.loadLabel(p).toString()); JSONArray A = new JSONArray(); for (Map.Entry<String, String> e : M.entrySet()) { JSONObject o = new JSONObject(); Aturan.isi(o, "p", e.getKey()); Aturan.isi(o, "n", e.getValue()); A.put(o); } return A; }
