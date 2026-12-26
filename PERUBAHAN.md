@@ -1,3 +1,4 @@
-- Isinya sama dengan 0.25.0. Versi ini hanya merapikan riwayat kode.
-- Dari 0.25.0: halaman Tugas dan jendela tugas (Ctrl + Alt + T), Goals di Keuangan, Poin dan Sistem, serta Kalender.
-- Dari 0.25.0: memotret layar tidak lagi menutup OCTAMind, dan angka jatah hiburan tidak kembali sendiri.
+- Museum menjadi ruang segi delapan yang bisa dilihat 360 derajat: ke samping, ke atas, dan ke bawah. Seret, pakai panah, atau roda mouse.
+- Judul dan isi di dinding tidak lagi bertumpuk. Satu dinding untuk satu karya.
+- Tulisan panjang mengecil dan dibagi menjadi beberapa kolom. Yang masih terlalu panjang dipotong rapi, lalu bisa dibuka penuh lewat Lanjut membaca.
+- Di HP, tinggi ruang museum pas dengan layar sehingga tombolnya tidak tertutup menu bawah.

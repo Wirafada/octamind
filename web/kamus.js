@@ -2316,6 +2316,12 @@ const KAMUS = {
 "Ringkasan": "Overview",
 "Melihat tugas": "Reading tasks",
 "Menambah goal": "Adding a goal",
-"Menambah goal: {0}": "Add goal: {0}"
+"Menambah goal: {0}": "Add goal: {0}",
+"Ruang 360": "360 room",
+"Kembali ke museum": "Back to museum",
+"Lurus": "Straighten",
+"Berputar sendiri": "Turn by itself",
+"Seret untuk melihat sekeliling, ke atas, dan ke bawah.": "Drag to look around, up, and down.",
+"Ruang museum. Panah kiri dan kanan untuk pindah karya, panah atas dan bawah untuk melihat ke atas dan ke bawah.": "Museum room. Left and right arrows change the work, up and down arrows look up and down."
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;
