@@ -1,8 +1,3 @@
-- Halaman Tugas baru: Hari ini, Penting, Terencana, Dari proyek, dan daftar buatanmu. Setiap tugas bisa punya langkah, tenggat, pengingat, ulangan, catatan, dan berkas.
-- Rekomendasi tugas hari ini dan Saran dari kemarin, nanti, dan yang baru ditambah.
-- Jendela tugas yang bisa tetap di atas aplikasi lain, dikecilkan ke taskbar, atau dilebarkan penuh. Pintasannya Ctrl + Alt + T.
-- Goals di Keuangan: gambar, harga, uang terkumpul, jatah per bulan, dan perkiraan selesainya.
-- Halaman Poin dan Sistem, dan halaman Kalender.
-- Tugas dan goals tersambung dua arah dengan Notion.
-- Perbaikan: memotret layar tidak lagi menutup OCTAMind.
-- Perbaikan: angka jatah hiburan tidak kembali sendiri. Sekarang ada tombol Simpan dan Urungkan.
+- Isinya sama dengan 0.25.0. Versi ini hanya merapikan riwayat kode.
+- Dari 0.25.0: halaman Tugas dan jendela tugas (Ctrl + Alt + T), Goals di Keuangan, Poin dan Sistem, serta Kalender.
+- Dari 0.25.0: memotret layar tidak lagi menutup OCTAMind, dan angka jatah hiburan tidak kembali sendiri.
