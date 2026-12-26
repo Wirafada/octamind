@@ -9,7 +9,9 @@
   // Hari berturut-turut dengan fokus minimal 25 menit. Hari ini belum memutus.
   function beruntun(waktu, kini) { const S = new Map(); for (const w of hidup(waktu)) S.set(tgl(w.m), (S.get(tgl(w.m)) || 0) + (Number(w.n) || 0)); let t = tgl(kini), n = 0; if ((S.get(t) || 0) < 25) t = tambah(t, -1); while ((S.get(t) || 0) >= 25) { n++; t = tambah(t, -1); } return n; }
   const lama = (m) => { m = Math.round(m); return m >= 60 ? Math.floor(m / 60) + 'j' + (m % 60 ? ' ' + m % 60 + 'm' : '') : m + 'm'; };
+  // Program Prodigy: catur dari penghitung, latihan lain dari catatan waktu di bidang yang dipilih.
+  function prodigi({ caturHari, waktu, bidang }) { const H = new Map(), P = new Set(bidang || []), isi = (t, k, n) => { const x = H.get(t) || { c: 0, l: 0 }; x[k] += n; H.set(t, x); }; for (const t in caturHari || {}) isi(t, 'c', ((caturHari[t][0] || 0) + (caturHari[t][1] || 0)) / 60); for (const w of hidup(waktu)) if (P.has(w.b)) isi(tgl(w.m), 'l', Number(w.n) || 0); const jum = (a, b) => { let c = 0, l = 0; for (const [t, x] of H) if ((!a || t >= a) && (!b || t <= b)) { c += x.c; l += x.l; } return { c, l, n: c + l }; }, B = new Map(); for (const [t, x] of H) { const k = t.slice(0, 7), y = B.get(k) || { c: 0, l: 0 }; y.c += x.c; y.l += x.l; B.set(k, y); } const H1 = [...H.keys()].filter((t) => H.get(t).c + H.get(t).l >= 1).sort(); return { jum, hari: (t) => H.get(t) || { c: 0, l: 0 }, bulan: [...B].sort((a, b) => (a[0] < b[0] ? 1 : -1)), aktif: H1.length, mulai: H1[0] || '' }; }
   // Penggabungan dua perangkat: per catatan, yang paling baru diubah yang dipakai.
   function gabung(a, b) { const M = new Map(); for (const x of [...(a || []), ...(b || [])]) { if (!x || !x.id) continue; const y = M.get(x.id); if (!y || (x.u || 0) > (y.u || 0)) M.set(x.id, x); } return [...M.values()]; }
-  const o = { BAWAAN, ringkas, beruntun, lama, gabung, tgl, tambah, senin, hidup, hari }; if (typeof module !== 'undefined') module.exports = o; else window.WAKTU = o;
+  const o = { prodigi, BAWAAN, ringkas, beruntun, lama, gabung, tgl, tambah, senin, hidup, hari }; if (typeof module !== 'undefined') module.exports = o; else window.WAKTU = o;
 })();

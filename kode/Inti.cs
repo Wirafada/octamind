@@ -35,7 +35,7 @@ namespace Octa {
       else kena = app.FirstOrDefault(a => string.Equals(Regex.Replace(a.Trim(), @"\.exe$", "", RegexOptions.IgnoreCase), exe, StringComparison.OrdinalIgnoreCase));
       if (kena == null || kini == 0) return kena; return LD(s, "izin").Any(i => T(i, "apa") == kena && N(i, "buka") <= kini && kini < N(i, "tutup")) ? null : kena; }
     // Saat kerja: daftar tahan hanya boleh bertambah, daftar boleh hanya berkurang, jam kerja dan izin tidak berubah dari layar.
-    static readonly string[] Milik = { "sesi", "lewat", "izin", "akhiri", "riwayat", "pakai", "catur", "sticky", "stickyHapus", "letak" };
+    static readonly string[] Milik = { "sesi", "lewat", "izin", "akhiri", "riwayat", "pakai", "catur", "nonton", "sticky", "stickyHapus", "letak" };
     // Catatan waktu bisa datang dari dua sisi. Yang paling baru diubah yang dipakai, tidak ada yang hilang.
     public static List<object> Gabung(List<D> a, List<D> b) { var M = new Dictionary<string, D>(); foreach (var x in a.Concat(b)) { var i = T(x, "id"); if (i == "") continue; D y; if (!M.TryGetValue(i, out y) || N(x, "u") >= N(y, "u")) M[i] = x; } return M.Values.OrderBy(x => N(x, "m")).Skip(Math.Max(0, M.Count - 6000)).Cast<object>().ToList(); }
     public static D Simpan(D lama, D baru, long kini) {

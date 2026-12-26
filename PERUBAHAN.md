@@ -1,4 +1,4 @@
-- Keuangan ikut tersinkron: transaksi, dompet, tabungan, anggaran, dan tagihan sama di laptop dan HP, lewat tabel Transaksi di Notion.
-- Keuangan tersambung sendiri saat pertama dibuka, kalau tabel Transaksi sudah dibagikan ke koneksi Notion-mu. Bisa diputuskan lewat Setelan.
-- Dompet dengan nama yang sama digabung, dan perubahan dari dua perangkat tidak saling menimpa.
-- Halaman Sinkron menampilkan keadaan Keuangan.
+- Halaman Prodigy: total waktu main catur, hari ini, minggu ini, dan per bulan, digabung dengan latihan lain yang kamu pilih.
+- Hiburan berwaktu: setiap membuka YouTube atau situs lain di daftar, pilih dulu berapa menit. Setelah catur, pilihannya 30 atau 60 menit.
+- Bar hitung mundur melayang selama YouTube terbuka. Setelah waktunya habis, tabnya ditutup dan YouTube terkunci sampai catur berikutnya.
+- Laptop yang sama tidak lagi tercatat dua kali di Sinkron.

@@ -37,6 +37,18 @@ namespace Octa {
     // Selama fokus, situsnya tetap tertahan, jadi jatah waktunya baru berjalan setelah fokus selesai.
     public static void TundaBuka(D s, long ms) { var c = Anak(s, "catur"); if (c != null) c["buka"] = Inti.N(c, "buka") + ms; }
     public static bool Terbuka(D s, long kini) { return Inti.N(Anak(s, "catur"), "buka") > kini; }
+    // ---- hiburan berwaktu. Setiap membuka hiburan, pilih dulu berapa menit. Setelah habis, situsnya ditutup.
+    static string Rapi(string t) { return (t ?? "").Trim().TrimEnd('*').Trim(); }
+    static bool Sama(string a, string b) { return string.Equals(Rapi(a), Rapi(b), StringComparison.OrdinalIgnoreCase); }
+    public static bool Butuh(D s, string apa) { var y = Anak(s, "syarat"); return Aktif(y) && Untuk(y).Contains(Rapi(apa).ToLowerInvariant()); }
+    public static D Nonton(D s, string apa, long kini) { return Inti.LD(s, "nonton").FirstOrDefault(x => Sama(Inti.T(x, "apa"), apa) && Inti.N(x, "tutup") > kini); }
+    // Setelah catur pilihannya mengikuti kesepakatan: 30 menit atau jatah penuh. Tidak pernah melebihi sisa jatah hiburan hari ini.
+    public static List<int> Pilihan(D s, string apa, long kini) { int jatah = (int)Atau(Anak(s, "syarat"), "jatah", 60); var L = (Butuh(s, apa) ? new[] { 30, jatah }.Where(x => x <= jatah) : new[] { 10, 20, 30, 60 }).Distinct().OrderBy(x => x).ToList(); if (!Aktif(Anak(s, "penalti"))) return L; int sisa = (int)Math.Max(1, Math.Floor(Jatah(s, kini))); var R = L.Where(x => x <= sisa).ToList(); if (R.Count == 0) R.Add(sisa); return R; }
+    public static string MulaiNonton(D s, string apa, int menit, long kini) { if (!Pilihan(s, apa, kini).Contains(menit)) return "Pilih lama waktunya dulu."; if (Butuh(s, apa) && !Terbuka(s, kini)) return "Main catur dulu."; var L = Inti.LD(s, "nonton").Where(x => !Sama(Inti.T(x, "apa"), apa)).Cast<object>().ToList(); long tutup = kini + menit * 60000L; L.Add(new D { { "apa", Rapi(apa) }, { "mulai", kini }, { "tutup", tutup }, { "menit", menit } }); s["nonton"] = L; if (Butuh(s, apa)) Anak(s, "catur")["buka"] = tutup; return null; }
+    // Mengambil yang waktunya habis. Yang bersyarat catur terkunci lagi sampai catur berikutnya.
+    public static List<string> SelesaiNonton(D s, long kini) { var L = Inti.LD(s, "nonton"); var H = L.Where(x => Inti.N(x, "tutup") <= kini).Select(x => Inti.T(x, "apa")).ToList(); if (H.Count == 0) return H; s["nonton"] = L.Where(x => Inti.N(x, "tutup") > kini).Cast<object>().ToList(); var c = Anak(s, "catur"); if (c != null && H.Any(x => Butuh(s, x))) { c["buka"] = 0; c["detik"] = 0; } return H; }
+    public static void AkhiriNonton(D s, string apa, long kini) { foreach (var x in Inti.LD(s, "nonton")) if (Sama(Inti.T(x, "apa"), apa)) x["tutup"] = kini; }
+    public static void TundaNonton(D s, long ms) { foreach (var x in Inti.LD(s, "nonton")) { x["mulai"] = Inti.N(x, "mulai") + ms; x["tutup"] = Inti.N(x, "tutup") + ms; } }
     static bool Jendela(D j, long kini, out long akhir) { akhir = 0; var t = Inti.Lokal(kini); foreach (var g in new[] { 0, -1 }) { DateTime a, b; if (Inti.Jendela(j, t.Date.AddDays(g), out a, out b) && a <= t && t < b) { akhir = Inti.Ms(b); return true; } } return false; }
     public static bool Berjalan(D b, long kini) { long z; return Inti.B(b, "aktif") && Jendela(b, kini, out z); }
     // Hiburan: situs dan aplikasi di daftar tahan.
@@ -47,6 +59,6 @@ namespace Octa {
       var h = Inti.Cocok(s, exe, judul, Inti.LS(s, "situs"), Inti.LS(s, "app"), kini); if (h == null) return null;
       var p = Anak(s, "penalti"); if (Aktif(p) && Jatah(s, kini) <= 0) { double kurang = Math.Ceiling(Math.Max(5, (5 - Jatah(s, kini)) * 60 / Math.Max(1, Atau(p, "per", 30)))); return new Tahanan { Apa = h, Jenis = "jatah", Judul = "Jatah hiburan habis", Pesan = Kena(s, kini) ? "Target fokus kemarin belum tercapai, jadi bekal hari ini nol. Fokus dulu" : "Buka lagi dengan fokus", Sampai = -(long)Math.Min(600, kurang) }; }
       var y = Anak(s, "syarat"); if (Aktif(y)) { var U = y == null || !y.ContainsKey("untuk") ? new List<string> { "YouTube" } : Inti.LS(y, "untuk"); var c = Anak(s, "catur"); if (U.Any(u => string.Equals(u.Trim().TrimEnd('*'), h.Trim().TrimEnd('*'), StringComparison.OrdinalIgnoreCase)) && Inti.N(c, "buka") <= kini) return new Tahanan { Apa = h, Jenis = "catur", Judul = "Catur dulu", Pesan = "Main di chess.com, lalu " + h.TrimEnd('*') + " terbuka. Sisa", Sampai = -(long)Math.Ceiling((Atau(y, "menit", 5) * 60 - Angka(c, "detik")) / 60) }; }
-      return null; }
+      if (Nonton(s, h, kini) != null) return null; return new Tahanan { Apa = h, Jenis = "pilih", Judul = "Buka " + Rapi(h) + " berapa menit?", Pesan = "Hitung mundurnya langsung berjalan. Setelah habis, " + Rapi(h) + " ditutup.", Sampai = 0 }; }
   }
 }
