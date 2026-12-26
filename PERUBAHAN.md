@@ -1,4 +1,3 @@
-- Menit membuka YouTube sekarang bebas: ketik sendiri atau pilih 10, 15, 30, 45, atau 60. Tebusannya langsung terlihat sebelum dibuka.
-- Tebusan menggantikan aturan catur dulu. 30 menit ditebus catur 15 menit, atau terkunci 1 jam. 1 jam ditebus catur 30 menit, atau terkunci 2 jam.
-- Berhenti lebih awal berarti tebusannya lebih kecil, karena yang dihitung hanya menit yang dipakai.
-- Halaman Fokus menampilkan sisa tebusan dalam poin dan jam terbukanya.
+- Tebusan YouTube sekarang satu untuk laptop dan HP. Terkunci di laptop berarti terkunci juga di HP, dan catur di salah satunya membuka keduanya.
+- Kalau YouTube sedang terbuka di satu perangkat saat perangkat lain terkunci, tontonannya ikut berhenti dan menitnya ditambahkan ke tebusan.
+- Perlu sambungan Notion di kedua perangkat.
