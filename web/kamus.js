@@ -1480,7 +1480,7 @@ const KAMUS = {
 "Lainnya di layar": "Something else on screen",
 "Lagu yang ada di HP ini.": "Songs on this phone.",
 "Salat": "Prayer",
-"Tempel": "Notes",
+"Tempel": "Stickies",
 "Penahan": "Blocker",
 "Belum ada lagu di HP, atau izinnya belum diberikan. Tekan Baca lagi.": "No songs on this phone yet, or permission has not been given. Press Read again.",
 "Baca lagi": "Read again",
