@@ -28,7 +28,7 @@ import org.json.JSONObject;
 final class Sehat {
   private Sehat() {}
   static final String LATIHAN = "android.permission.health.READ_EXERCISE", JARAK = "android.permission.health.READ_DISTANCE"; private static final Executor E = Runnable::run;
-  static boolean bisa(Context c) { return Build.VERSION.SDK_INT >= 34 && c.getSystemService("healthconnect") != null; }
+  static boolean bisa(Context c) { return Build.VERSION.SDK_INT >= 34 && c.getSystemService(HealthConnectManager.class) != null; }
   static boolean boleh(Context c) { return bisa(c) && c.checkSelfPermission(LATIHAN) == PackageManager.PERMISSION_GRANTED; }
 
   @TargetApi(34) private static <T> OutcomeReceiver<T, HealthConnectException> isi(CompletableFuture<T> f) { return new OutcomeReceiver<T, HealthConnectException>() { @Override public void onResult(T r) { f.complete(r); } @Override public void onError(HealthConnectException e) { f.completeExceptionally(e); } }; }
