@@ -10,7 +10,7 @@ final class AturanUji {
   static long t(int hari, int jam, int menit) { Calendar k = Calendar.getInstance(); k.clear(); k.set(2026, 11, hari, jam, menit); return k.getTimeInMillis(); }
   static JSONObject j(String t) throws Exception { return new JSONObject(t.replace('\'', '"')); }
   static String jenis(Aturan.Tahan a) { return a == null ? "" : a.jenis; }
-  static int jalan() throws Exception {
+  static int jalan() throws Exception { JSONObject pf = j("{'platform':[{'id':'p1','a':'https://nodula.contoh.app/x','kata':'Nodula'},{'id':'p2','a':'https://b.contoh.app','kata':'Beta','hapus':true}]}"); c("platform situs", Aturan.platform(pf, "Chrome", "nodula.contoh.app").equals("p1")); c("platform aplikasi", Aturan.platform(pf, "nodula", "").equals("p1")); c("platform lain", Aturan.platform(pf, "Chrome", "contoh.app").isEmpty() && Aturan.platform(pf, "Nodula", "youtube.com").isEmpty() && Aturan.platform(pf, "Beta", "b.contoh.app").isEmpty());
     c("host", Aturan.host("https://www.youtube.com/watch?v=1").equals("youtube.com") && Aturan.host("m.youtube.com/x").equals("youtube.com") && Aturan.host("cari youtube").isEmpty());
     c("situs", Aturan.situs("YouTube", "youtube.com") && Aturan.situs("YouTube", "youtu.be") && Aturan.situs("X", "x.com") && !Aturan.situs("X", "netflix.com") && Aturan.situs("TikTok*", "vt.tiktok.com") && !Aturan.situs("YouTube", "com.contoh.id") && Aturan.situs("shopee.co.id", "shopee.co.id") && !Aturan.situs("YouTube", "bukanyoutube.com"));
     String T = "'tahanHp':{'situs':['YouTube','Instagram*'],'app':['com.instagram.android','com.google.android.youtube']}"; long n = t(26, 10, 0);

@@ -1,7 +1,4 @@
-- Museum: lorong tiga dimensi untuk puisi, gambar, dan kata-kata dari orang lain. Ada tampilan dinding dan buku puisi. Gambar bisa dipilih atau ditempel.
-- Olahraga: 25 gerakan dengan peragaan yang bergerak dan otot yang bekerja, empat program, serta latihan terpandu dengan jeda. Lari dari Strava masuk lewat berkas GPX.
-- Platform: situs buatanmu dibuka dari kartu yang terkait, dan waktunya dicatat saat situs itu di depan.
-- Tokoh: penemu dan orang yang berjasa di halaman Belajar, satu setiap hari. Kamu bisa menambah orangmu sendiri.
-- Buku punya sampul, diambil dari EPUB atau dari gambar pilihanmu.
-- Pemutar YouTube kecil bisa digeser, dan tempatnya diingat.
-- Teks yang lebih panjang dari kotaknya berjalan ke samping. Bar fokus melebar mengikuti isinya.
+- Playlist YouTube tidak lagi berhenti di 200 lagu. Daftar lengkapnya disimpan, lalu disambung sendiri sampai habis. Acak berlaku untuk semua lagu, dan lagu terakhir diingat.
+- Sambungan baru di Atur: kunci YouTube, supaya daftar lagu diperbarui sendiri sekali sehari.
+- Waktu di Nodula, ANKARA, dan platform lain sekarang dihitung dari laptop dan HP.
+- Olahraga dari Strava bisa masuk sendiri lewat HP Android 14 ke atas, tanpa akun berbayar.

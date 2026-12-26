@@ -235,6 +235,18 @@ def utama():
     adb('am start -a android.settings.SETTINGS')
     time.sleep(5)
     cek('setelan tidak tertahan', 'LayarTahan' not in depan())
+    # Health Connect: tanpa izin ditolak baik-baik, dengan izin mengembalikan daftar
+    buka()
+    js("minta('sehat').then(h=>window.HS1=h)")
+    cek('olahraga tanpa izin', tunggu(lambda: js('!!window.HS1&&!HS1.daftar&&!!HS1.galat')))
+    catat('  sehat:', js('JSON.stringify([HS1,INANG.izinHp.sehat])'))
+    for z in ('READ_EXERCISE', 'READ_DISTANCE'):
+        catat('  izin:', adb(f'pm grant {P} android.permission.health.{z}'))
+    js("minta('sehat').then(h=>window.HS2=h)")
+    tunggu(lambda: js('!!window.HS2'), 40)
+    catat('  sehat:', js('JSON.stringify(window.HS2||null)'))
+    js("s.platform=[{id:'pf1',n:'Contoh',a:'https://example.com',kata:'Contoh',k:[],u:Date.now()}];simpan()")
+    time.sleep(1)
     # situs di browser
     if 'com.android.chrome' in L:
         adb("sh -c 'echo \"chrome --disable-fre --no-default-browser-check --no-first-run\" > /data/local/tmp/chrome-command-line'")
@@ -245,6 +257,7 @@ def utama():
         time.sleep(2)
         gambar('5-situs-biasa')
         cek('situs biasa terbuka', 'LayarTahan' not in depan())
+        cek('waktu platform tercatat', tunggu(lambda: any(v.get('app:pf1', 0) > 0 for v in (json.loads(adb(f'run-as {P} cat files/milik.json')).get('pakai') or {}).values()), 80))
         adb('am start -a android.intent.action.VIEW -d https://m.youtube.com com.android.chrome')
         cek('situs youtube ditahan', tunggu(lambda: 'LayarTahan' in depan(), 30))
         gambar('6-situs-tahan')

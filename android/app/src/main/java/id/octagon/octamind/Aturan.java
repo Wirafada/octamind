@@ -89,6 +89,8 @@ final class Aturan {
     for (int i = 0; i < app.length() && a == null; i++) if (app(app.optString(i), pkg, label)) a = label == null || label.isEmpty() ? pkg : label; if (a == null) return null;
     JSONArray I = larik(m, "izin"); for (int i = 0; i < I.length(); i++) { JSONObject x = I.optJSONObject(i); if (x != null && a.equalsIgnoreCase(x.optString("apa")) && x.optLong("buka") <= kini && kini < x.optLong("tutup")) return null; } return a;
   }
+  /** Situs atau aplikasi buatan sendiri yang sedang dibuka. Situs dikenali dari alamatnya, aplikasi dari namanya. */
+  static String platform(JSONObject s, String label, String host) { JSONArray L = larik(s, "platform"); for (int i = 0; i < L.length(); i++) { JSONObject x = L.optJSONObject(i); if (x == null || x.optBoolean("hapus") || x.optString("id").isEmpty()) continue; String h = host(x.optString("a")), k = x.optString("kata").trim(); if (host.isEmpty() ? k.length() > 2 && label.trim().equalsIgnoreCase(k) : !h.isEmpty() && (host.equals(h) || host.endsWith("." + h))) return x.optString("id"); } return ""; }
   static boolean catur(String pkg, String host) { return pkg.equals("com.chess") || pkg.equals("org.lichess.mobileapp") || pkg.equals("org.lichess.mobileV2") || host.equals("chess.com") || host.endsWith(".chess.com") || host.equals("lichess.org"); }
   static String hiburan(JSONObject s, String pkg, String label, String host) { JSONObject t = anak(s, "tahanHp"); return cocok(new JSONObject(), larik(t, "situs"), larik(t, "app"), pkg, label, host, 0); }
 
