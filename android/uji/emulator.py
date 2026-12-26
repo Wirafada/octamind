@@ -62,6 +62,14 @@ def js(t):
     return r['result'].get('value')
 
 
+def ketuk(t):
+    adb('uiautomator dump /sdcard/u.xml')
+    m = re.search(r'text="' + t + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', adb('cat /sdcard/u.xml'))
+    if m:
+        a, b, c, d = map(int, m.groups())
+        adb(f'input tap {(a + c) // 2} {(b + d) // 2}')
+
+
 def depan():
     m = re.search(r'(?:mResumedActivity|topResumedActivity)=?:? ?ActivityRecord\{\S+ \S+ (\S+)', adb('dumpsys activity activities'))
     return m.group(1) if m else ''
@@ -99,6 +107,7 @@ def utama():
     cek('fokus mulai', tunggu(lambda: js('!!kerja')))
     time.sleep(1)
     gambar('3-fokus')
+    adb(f'pm grant {sasaran} android.permission.POST_NOTIFICATIONS')
     adb(f'monkey -p {sasaran} -c android.intent.category.LAUNCHER 1')
     cek('aplikasi ditahan', tunggu(lambda: 'LayarTahan' in depan(), 25))
     time.sleep(1)
@@ -114,6 +123,8 @@ def utama():
         adb('am set-debug-app --persistent com.android.chrome')
         adb('am start -a android.intent.action.VIEW -d https://example.com com.android.chrome')
         time.sleep(12)
+        ketuk('No thanks')
+        time.sleep(2)
         gambar('5-situs-biasa')
         cek('situs biasa terbuka', 'LayarTahan' not in depan())
         adb('am start -a android.intent.action.VIEW -d https://m.youtube.com com.android.chrome')

@@ -50,7 +50,7 @@ public class Utama extends Activity {
   private WebView w; private ValueCallback<Uri[]> pilih; private GeolocationPermissions.Callback lokasi; private String asalLokasi; private JSONObject tungguMusik; private TextToSpeech ucap; private final ExecutorService kerja = Executors.newFixedThreadPool(2);
   static void js(String t) { H.post(() -> { if (satu != null && satu.w != null) satu.w.evaluateJavascript(t, null); }); }
   static void kabari() { H.post(() -> { if (satu != null) satu.negara(); }); }
-  private void negara() { JSONObject o = Data.ambil(this).negara(System.currentTimeMillis()); Aturan.isi(o, "izinHp", izinHp()); js("terimaHp(" + aman(o.toString()) + ")"); }
+  private void negara() { JSONObject o = Data.ambil(this).negara(System.currentTimeMillis()); Aturan.isi(o, "izinHp", izinHp()); js("window.terimaHp&&terimaHp(" + aman(o.toString()) + ")"); }
   static String aman(String t) { return t.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"); }
 
   @SuppressLint("SetJavaScriptEnabled") @Override protected void onCreate(Bundle b) {
