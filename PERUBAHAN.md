@@ -1,3 +1,6 @@
-- Tebusan YouTube sekarang satu untuk laptop dan HP. Terkunci di laptop berarti terkunci juga di HP, dan catur di salah satunya membuka keduanya.
-- Kalau YouTube sedang terbuka di satu perangkat saat perangkat lain terkunci, tontonannya ikut berhenti dan menitnya ditambahkan ke tebusan.
-- Perlu sambungan Notion di kedua perangkat.
+- Tugas dan tautan di bidang dan kartu galeri tersambung dua arah dengan database "Pekerjaan Octa" di Notion. Centang di salah satu, yang lain ikut.
+- "Daftar Tugas" ikut dibaca kalau dibagikan ke koneksi Notion. Menyelesaikannya di Octa mengganti statusnya di sana.
+- Halaman Bidang punya papan hari ini dan kalender tenggat. Setiap proyek tampil sebagai kartu berisi jumlah tugas dan tugas berikutnya.
+- Isi kartu punya tab per bagian dan daftar tautan.
+- Versi System menampilkan tenggat terdekat dan proyekmu.
+- Bar fokus, catur, hiburan, dan musik berbentuk kapsul, dengan segi delapan sebagai penunjuk sisa waktu.
