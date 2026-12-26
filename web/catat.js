@@ -8,7 +8,7 @@
   const isiBaris = (isi, jdl) => (norm(isi) ? isi : jdl || '');
   // api: semua() -> {R:[{i,kode,teks,arsip,t}], penuh}, buat(teks,kode) -> i, ubah(i,teks,hidupkan), arsip(i), hilang(i) -> true kalau pasti dibuang di Notion.
   // gudang: daftar(), tulis(catatan), buang(id), antre() -> [i], beres(i), boleh(catatan) -> boleh dikirim sekarang, luar -> versi luar yang dipakai kalau bentrok.
-  async function jalan(api, G, baru) { const awal = new Set(G.daftar().map((x) => kunci(x.nt)).filter(Boolean)), { R: R0, penuh } = await api.semua(), R = R0.filter((r) => r.kode !== '__data'), M = new Map(R.map((r) => [kunci(r.i), r])), K = new Map(R.filter((r) => r.kode).map((r) => [r.kode, r])), cari = (id) => G.daftar().find((x) => x.id === id), lewat = new Set(); let kirim = 0;
+  async function jalan(api, G, baru) { const awal = new Set(G.daftar().map((x) => kunci(x.nt)).filter(Boolean)), { R: R0, penuh } = await api.semua(), R = R0.filter((r) => !/^__/.test(r.kode || '')), M = new Map(R.map((r) => [kunci(r.i), r])), K = new Map(R.filter((r) => r.kode).map((r) => [r.kode, r])), cari = (id) => G.daftar().find((x) => x.id === id), lewat = new Set(); let kirim = 0;
     for (const i of [...G.antre()]) { const r = M.get(kunci(i)); lewat.add(kunci(i)); if (r && !r.arsip) await api.arsip(r.i); if (r || penuh) G.beres(i); }
     for (const { id } of [...G.daftar()]) { let x = cari(id); if (!x || x.lokal || !norm(x.i)) continue; let r = x.nt ? M.get(kunci(x.nt)) : K.get(id);
       if (r && lewat.has(kunci(r.i))) continue; if (!x.nt && r) { x = { ...x, nt: r.i, sl: r.teks }; G.tulis(x); }

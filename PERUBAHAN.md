@@ -1,1 +1,4 @@
-- Perbaikan kecil: data sinkron tidak pernah ikut masuk sebagai catatan.
+- Ulasan minggu: tujuh hari per bidang, apa yang sudah jalan, apa yang perlu ditingkatkan, dan tiga fokus minggu depan. Buka dari halaman Waktu.
+- Galeri: kartu bergambar untuk proyek, dengan target jam, tenggat, tugas, dan tombol fokus.
+- Belajar: kartu ingatan yang muncul lagi sebelum lupa, dan halaman baca untuk EPUB, berkas teks, atau artikel yang ditempel.
+- Catatan tempel, kartu, galeri, bacaan, dan ulasan ikut tersinkron lewat Notion.

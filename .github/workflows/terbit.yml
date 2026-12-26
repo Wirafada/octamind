@@ -29,6 +29,7 @@ jobs:
           node uji/uangselaras.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/waktu.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/satu.test.js; if ($LASTEXITCODE) { exit 1 }
+          node uji/kartu.test.js; if ($LASTEXITCODE) { exit 1 }
       - name: Uji di layar
         shell: pwsh
         run: ./uji/layar.ps1 *>&1 | Tee-Object hasil/layar.txt
