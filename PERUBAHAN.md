@@ -1,4 +1,1 @@
-- Mematikan atau melonggarkan tantangan catur sekarang harus menunggu 1 atau 5 menit tanpa meninggalkan layar. Kalau pindah jendela, hitungannya batal dan mulai dari awal.
-- Izin khusus di layar "Catur dulu" memakai aturan yang sama.
-- Saat YouTube sudah terbuka dan kamu masih di papan catur, tombol "Buka YouTube" tetap tampil.
-- Versi baru dipasang sendiri saat laptop tidak disentuh dan tidak ada fokus atau musik yang berjalan.
+- Hitung mundur catur sekarang tampil juga selama fokus berjalan. Kalau caturnya selesai lebih dulu, YouTube menunggu fokus selesai dan jatah waktunya tidak berkurang.

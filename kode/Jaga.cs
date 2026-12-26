@@ -34,6 +34,8 @@ namespace Octa {
     public static bool SyaratCatur(D s) { return Aktif(Anak(s, "syarat")); }
     public static string UntukCatur(D s) { var y = Anak(s, "syarat"); var U = y == null || !y.ContainsKey("untuk") ? new List<string>() : Inti.LS(y, "untuk"); var u = U.FirstOrDefault(x => x.Trim().TrimEnd('*') != ""); return u == null ? "YouTube" : u.Trim().TrimEnd('*'); }
     public static string Alamat(string nama) { var n = (nama ?? "").Trim().TrimEnd('*').ToLowerInvariant().Replace(" ", ""); if (n == "x") n = "x.com"; if (n.Contains(".")) return System.Text.RegularExpressions.Regex.IsMatch(n, "^[a-z0-9-]+([.][a-z0-9-]+)+(/[a-z0-9/_-]*)?$") ? "https://" + n : ""; return System.Text.RegularExpressions.Regex.IsMatch(n, "^[a-z0-9-]+$") ? "https://www." + n + ".com/" : ""; }
+    // Selama fokus, situsnya tetap tertahan, jadi jatah waktunya baru berjalan setelah fokus selesai.
+    public static void TundaBuka(D s, long ms) { var c = Anak(s, "catur"); if (c != null) c["buka"] = Inti.N(c, "buka") + ms; }
     public static bool Terbuka(D s, long kini) { return Inti.N(Anak(s, "catur"), "buka") > kini; }
     static bool Jendela(D j, long kini, out long akhir) { akhir = 0; var t = Inti.Lokal(kini); foreach (var g in new[] { 0, -1 }) { DateTime a, b; if (Inti.Jendela(j, t.Date.AddDays(g), out a, out b) && a <= t && t < b) { akhir = Inti.Ms(b); return true; } } return false; }
     public static bool Berjalan(D b, long kini) { long z; return Inti.B(b, "aktif") && Jendela(b, kini, out z); }
