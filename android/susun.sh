@@ -1,0 +1,9 @@
+#!/bin/sh
+# Menyalin halaman ke dalam aplikasi Android. Halamannya sama dengan versi laptop.
+set -e
+cd "$(dirname "$0")"
+T=app/src/main/assets
+mkdir -p "$T"
+cp aset/* "$T/"
+for f in tanggal catat waktu salat ide satu berkas kartu halaman halaman2 musik; do cp "../web/$f.js" "$T/"; done
+cp ../web/geist.woff2 ../web/geist-lisensi.txt "$T/"

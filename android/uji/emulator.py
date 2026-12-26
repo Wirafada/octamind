@@ -1,0 +1,183 @@
+"""Menguji aplikasi di emulator: halaman, penahan, alarm, catatan melayang, dan musik."""
+import json, re, subprocess, sys, time, urllib.request, websocket
+
+P = 'id.octagon.octamind'
+HASIL = open('hasil/emulator.txt', 'w')
+jumlah = [0, 0]
+
+
+def catat(*a):
+    t = ' '.join(map(str, a))
+    print(t)
+    HASIL.write(t + '\n')
+    HASIL.flush()
+
+
+def sh(*a, biner=False):
+    r = subprocess.run(['adb', *a], capture_output=True, timeout=120)
+    return r.stdout if biner else (r.stdout + r.stderr).decode(errors='replace').strip()
+
+
+def adb(t):
+    return sh('shell', t)
+
+
+def cek(n, v):
+    jumlah[0 if v else 1] += 1
+    catat('ok   ' if v else 'GAGAL', n)
+
+
+def gambar(n):
+    open(f'hasil/hp-{n}.png', 'wb').write(sh('exec-out', 'screencap', '-p', biner=True))
+
+
+def tunggu(f, detik=20):
+    a = time.time() + detik
+    while time.time() < a:
+        try:
+            v = f()
+            if v:
+                return v
+        except Exception as e:
+            catat('  coba lagi:', type(e).__name__, str(e)[:120])
+        time.sleep(1)
+    return None
+
+
+def js(t):
+    pid = adb(f'pidof {P}')
+    sh('forward', 'tcp:9222', f'localabstract:webview_devtools_remote_{pid}')
+    L = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10))
+    u = next(x for x in L if x['url'].startswith('https://octa.lokal'))['webSocketDebuggerUrl']
+    w = websocket.create_connection(u, timeout=20, suppress_origin=True)
+    w.send(json.dumps({'id': 1, 'method': 'Runtime.evaluate', 'params': {'expression': t, 'returnByValue': True, 'awaitPromise': True}}))
+    while True:
+        r = json.loads(w.recv())
+        if r.get('id') == 1:
+            break
+    w.close()
+    r = r['result']
+    if 'exceptionDetails' in r:
+        catat('  JS:', json.dumps(r['exceptionDetails'])[:300])
+    return r['result'].get('value')
+
+
+def depan():
+    m = re.search(r'(?:mResumedActivity|topResumedActivity)=?:? ?ActivityRecord\{\S+ \S+ (\S+)', adb('dumpsys activity activities'))
+    return m.group(1) if m else ''
+
+
+def buka(p='.Utama'):
+    adb(f'am start -n {P}/{p}')
+    time.sleep(2)
+
+
+def utama():
+    adb('settings put global window_animation_scale 0')
+    catat(sh('install', '-r', '-g', 'android/app/build/outputs/apk/debug/app-debug.apk'))
+    adb('logcat -c')
+    buka()
+    cek('halaman terbuka', tunggu(lambda: js("halKini==='layar'&&!!INANG.izinHp.versi"), 60))
+    time.sleep(2)
+    gambar('1-hari-ini')
+    cek('izin terbaca', js('INANG.izinHp.penjaga===false&&INANG.izinHp.kabar===true'))
+    js("location.hash='penahan'")
+    cek('daftar aplikasi', tunggu(lambda: js("document.querySelectorAll('.apl button').length>3")))
+    app = js('JSON.stringify(appHp)')
+    catat('aplikasi:', app[:900])
+    L = [x['p'] for x in json.loads(app)]
+    sasaran = next(x for x in ('com.google.android.youtube', 'com.google.android.deskclock', 'com.google.android.calendar', 'com.android.camera2', L[0]) if x in L)
+    catat('sasaran:', sasaran)
+    js(f"if(!s.tahanHp.app.includes('{sasaran}'))s.tahanHp.app.push('{sasaran}');s.syarat={{aktif:false,menit:5,jatah:60,untuk:['YouTube']}};simpan()")
+    time.sleep(1)
+    gambar('2-penahan')
+    # penahan
+    adb(f'settings put secure enabled_accessibility_services {P}/{P}.Penjaga')
+    adb('settings put secure accessibility_enabled 1')
+    cek('penahan menyala', tunggu(lambda: js('INANG.izinHp.penjaga===true')))
+    js("location.hash='fokus';mulaiFokus()")
+    cek('fokus mulai', tunggu(lambda: js('!!kerja')))
+    time.sleep(1)
+    gambar('3-fokus')
+    adb(f'monkey -p {sasaran} -c android.intent.category.LAUNCHER 1')
+    cek('aplikasi ditahan', tunggu(lambda: 'LayarTahan' in depan(), 25))
+    time.sleep(1)
+    gambar('4-tahan')
+    catat('depan:', depan())
+    # aplikasi lain tidak ikut tertahan
+    adb('am start -a android.settings.SETTINGS')
+    time.sleep(5)
+    cek('setelan tidak tertahan', 'LayarTahan' not in depan())
+    # situs di browser
+    if 'com.android.chrome' in L:
+        adb("sh -c 'echo \"chrome --disable-fre --no-default-browser-check --no-first-run\" > /data/local/tmp/chrome-command-line'")
+        adb('am set-debug-app --persistent com.android.chrome')
+        adb('am start -a android.intent.action.VIEW -d https://example.com com.android.chrome')
+        time.sleep(12)
+        gambar('5-situs-biasa')
+        cek('situs biasa terbuka', 'LayarTahan' not in depan())
+        adb('am start -a android.intent.action.VIEW -d https://m.youtube.com com.android.chrome')
+        cek('situs youtube ditahan', tunggu(lambda: 'LayarTahan' in depan(), 30))
+        gambar('6-situs-tahan')
+    # sesi selesai
+    buka()
+    js("kirim('akhiri',{alasan:'uji emulator'})")
+    time.sleep(2)
+    cek('jeda akhiri', js('s.akhiri>Date.now()'))
+    # alarm
+    js("location.hash='pengingat';kirim('alarm',{L:[{t:Date.now()+15000,judul:'Uji alarm',isi:'Dari emulator',cara:'penuh',hal:'pengingat'}]})")
+    time.sleep(1)
+    cek('alarm terpasang', P in adb('dumpsys alarm'))
+    adb('input keyevent 223')
+    cek('alarm muncul', tunggu(lambda: 'LayarAlarm' in depan(), 40))
+    time.sleep(2)
+    gambar('7-alarm')
+    adb('input keyevent 224')
+    adb('wm dismiss-keyguard')
+    adb('input keyevent 4')
+    # catatan melayang
+    adb(f'appops set {P} SYSTEM_ALERT_WINDOW allow')
+    buka()
+    js("s.sticky.push({id:'uji1',teks:'Catatan dari emulator',u:Date.now()});simpan()")
+    time.sleep(1)
+    js("kirim('melayang',{apa:'*'})")
+    time.sleep(2)
+    adb('input keyevent 3')
+    time.sleep(2)
+    gambar('8-melayang')
+    cek('layanan melayang', 'Tempelan' in adb(f'dumpsys activity services {P}'))
+    # musik
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=60', '-metadata', 'title=Nada Uji', '-metadata', 'artist=Octa', '-c:a', 'aac', 'hasil/nada.m4a'])
+    sh('push', 'hasil/nada.m4a', '/sdcard/Music/nada.m4a')
+    adb('content call --method scan_volume --uri content://media --arg external_primary')
+    time.sleep(3)
+    buka()
+    js("location.hash='musik'")
+    cek('lagu terbaca', tunggu(lambda: js("if(MU.L&&!MU.L.length)muatMusik(true);!!(MU.L&&MU.L.length)"), 25))
+    js('jeda()')
+    cek('lagu berjalan', tunggu(lambda: js('PUTAR.pos>1&&!PUTAR.paused')))
+    adb('input keyevent 3')
+    time.sleep(4)
+    cek('tetap berbunyi di belakang', 'state=PLAYING' in adb('dumpsys media_session') or 'state=3' in adb('dumpsys media_session'))
+    buka()
+    gambar('9-musik')
+    # data awet
+    adb(f'am force-stop {P}')
+    buka()
+    cek('data awet', tunggu(lambda: js("s.sticky.some(x=>x.id==='uji1')"), 30))
+    log = adb('logcat -d')
+    galat = [x for x in log.split('\n') if 'FATAL EXCEPTION' in x or 'octa-hal' in x or 'E AndroidRuntime' in x or ' W octa ' in x or 'W octa  ' in x]
+    catat('\n'.join(galat[:60]))
+    cek('tidak ada galat', not [x for x in galat if P in x or 'octa-hal' in x])
+
+
+try:
+    utama()
+except Exception as e:
+    import traceback
+    catat(traceback.format_exc())
+    gambar('galat')
+    catat('\n'.join(x for x in adb('logcat -d').split('\n') if 'AndroidRuntime' in x or 'octa' in x.lower())[-6000:])
+    jumlah[1] += 1
+catat('lulus', jumlah[0], 'gagal', jumlah[1])
+sys.exit(1 if jumlah[1] else 0)

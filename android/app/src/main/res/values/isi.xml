@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="penjaga">Menutup aplikasi dan situs yang kamu pilih saat fokus, pada jadwal blokir, atau saat jatah hiburan habis. OCTAMind hanya melihat nama aplikasi yang terbuka dan alamat situs di browser. Keduanya tidak disimpan dan tidak dikirim. Yang dicatat hanya lama waktunya.</string>
+  <color name="hitam">#000000</color>
+  <style name="Hitam" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/hitam</item><item name="android:statusBarColor">@color/hitam</item><item name="android:navigationBarColor">@color/hitam</item><item name="android:colorAccent">#FFFFFF</item></style>
+</resources>

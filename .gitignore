@@ -2,3 +2,9 @@ hasil/
 pribadi/
 web/latar.jpg
 web/pribadi.json
+
+android/app/src/main/assets/
+android/.gradle/
+android/build/
+android/app/build/
+*.jks

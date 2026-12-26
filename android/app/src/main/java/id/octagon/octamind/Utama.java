@@ -1,0 +1,112 @@
+package id.octagon.octamind;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.NotificationManager;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.database.Cursor;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.WindowInsets;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** Layar utama: halaman OCTAMind dari dalam aplikasi, ditambah hal yang hanya bisa dilakukan Android. */
+public class Utama extends Activity {
+  static final String ASAL = "https://octa.lokal/"; @SuppressLint("StaticFieldLeak") private static Utama satu; private static final Handler H = new Handler(Looper.getMainLooper());
+  private WebView w; private ValueCallback<Uri[]> pilih; private GeolocationPermissions.Callback lokasi; private String asalLokasi; private JSONObject tungguMusik; private TextToSpeech ucap; private final ExecutorService kerja = Executors.newFixedThreadPool(2);
+  static void js(String t) { H.post(() -> { if (satu != null && satu.w != null) satu.w.evaluateJavascript(t, null); }); }
+  static void kabari() { H.post(() -> { if (satu != null) satu.negara(); }); }
+  private void negara() { JSONObject o = Data.ambil(this).negara(System.currentTimeMillis()); Aturan.isi(o, "izinHp", izinHp()); js("terimaHp(" + aman(o.toString()) + ")"); }
+  static String aman(String t) { return t.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"); }
+
+  @SuppressLint("SetJavaScriptEnabled") @Override protected void onCreate(Bundle b) {
+    super.onCreate(b); satu = this; Fokus.saluran(this); FrameLayout f = new FrameLayout(this); f.setBackgroundColor(Color.BLACK); w = new WebView(this); w.setBackgroundColor(Color.BLACK); f.addView(w, new FrameLayout.LayoutParams(-1, -1)); setContentView(f);
+    f.setOnApplyWindowInsetsListener((v, i) -> { if (Build.VERSION.SDK_INT >= 30) { android.graphics.Insets q = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime() | WindowInsets.Type.displayCutout()); v.setPadding(q.left, q.top, q.right, q.bottom); return WindowInsets.CONSUMED; } v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(), i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom()); return i.consumeSystemWindowInsets(); });
+    WebSettings s = w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setMediaPlaybackRequiresUserGesture(false); s.setTextZoom(100); s.setGeolocationEnabled(true);
+    w.addJavascriptInterface(new Jembatan(), "OctaHp"); w.setWebViewClient(new Klien()); w.setWebChromeClient(new Krom()); w.loadUrl(ASAL + "hp.html"); if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::kembali);
+  }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String h = i.getStringExtra("hal"); if (h != null) js("bukaDariHp(" + JSONObject.quote(h) + ")"); }
+  @Override protected void onResume() { super.onResume(); Fokus.tutup(this, false); negara(); js("window.kembaliHp&&kembaliHp()"); }
+  private void kembali() { w.evaluateJavascript("window.mundurHp?mundurHp():false", v -> { if (!"true".equals(v)) moveTaskToBack(true); }); }
+  @SuppressWarnings("deprecation") @Override public void onBackPressed() { kembali(); }
+  @Override protected void onDestroy() { if (satu == this) satu = null; if (ucap != null) ucap.shutdown(); kerja.shutdown(); w.destroy(); super.onDestroy(); }
+
+  private boolean punya(String p) { return checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
+  private static String audio() { return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE; }
+  private boolean penjaga() { String a = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES); if (a == null) return false; TextUtils.SimpleStringSplitter p = new TextUtils.SimpleStringSplitter(':'); p.setString(a); ComponentName k = new ComponentName(this, Penjaga.class); while (p.hasNext()) if (k.equals(ComponentName.unflattenFromString(p.next()))) return true; return false; }
+  private JSONObject izinHp() { JSONObject o = new JSONObject(); Aturan.isi(o, "penjaga", penjaga()); Aturan.isi(o, "atas", Settings.canDrawOverlays(this)); Aturan.isi(o, "kabar", getSystemService(NotificationManager.class).areNotificationsEnabled()); Aturan.isi(o, "penuh", Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager.class).canUseFullScreenIntent()); Aturan.isi(o, "musik", punya(audio())); Aturan.isi(o, "notion", Kunci.ada(this)); try { Aturan.isi(o, "versi", getPackageManager().getPackageInfo(getPackageName(), 0).versionName); } catch (PackageManager.NameNotFoundException e) { Log.w("octa", e); } return o; }
+  private void buka(Intent i) { try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (RuntimeException e) { js("kabar('Tidak bisa dibuka di HP ini.')"); } }
+  private void balas(JSONObject m, JSONObject o) { Aturan.isi(o, "balas", m.optInt("id")); js("balasHp(" + aman(o.toString()) + ")"); }
+
+  private final class Jembatan {
+    /** Hanya halaman di dalam aplikasi yang bisa memanggil ini, karena halaman lain dibuka di browser. */
+    @JavascriptInterface public String muat() { Data d = Data.ambil(Utama.this); synchronized (d) { return d.s.toString(); } }
+    @JavascriptInterface public void kirim(String t) { try { JSONObject m = new JSONObject(t); if ("simpan".equals(m.optString("k"))) { Data.ambil(Utama.this).simpanS(m.getString("s")); Tempelan.segarkan(); return; } H.post(() -> pesan(m)); } catch (JSONException e) { Log.w("octa", e); } }
+  }
+  private void pesan(JSONObject m) {
+    if (w == null) return; String g = null; Data d = Data.ambil(this); switch (m.optString("k")) {
+      case "siap": negara(); String h = getIntent().getStringExtra("hal"); if (h != null) { getIntent().removeExtra("hal"); js("bukaDariHp(" + JSONObject.quote(h) + ")"); } return;
+      case "mulai": g = Fokus.mulai(this, m.optInt("menit"), m.optString("bidang"), m.optString("nama")); break; case "tambah": g = Fokus.tambah(this, m.optInt("menit")); break; case "akhiri": g = Fokus.akhiri(this, m.optString("alasan")); break;
+      case "terima": d.terima(m.optString("kunci"), Aturan.larik(m, "L")); return; case "alarm": Pengingat.simpan(this, Aturan.larik(m, "L")); return; case "beritahu": Fokus.beritahu(this, m.optString("judul"), m.optString("isi"), "layar"); return; case "coba": Pengingat.tampil(this, m.optString("judul", "Contoh alarm"), m.optString("catatan", "Begini tampilannya")); return;
+      case "buka": { String u = m.optString("apa"); if (u.startsWith("https://") || u.startsWith("http://")) buka(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); else js("kabar('Berkas ini hanya ada di laptop.')"); return; }
+      case "melayang": if (!Tempelan.boleh(this)) { buka(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); return; } Tempelan.tampil(this, m.optString("apa", "*")); return;
+      case "musik": Pemutar.perintah(this, m); return; case "ucap": ucapkan(m.optString("teks"), m.optString("bahasa")); return;
+      case "izin": switch (m.optString("apa")) { case "penjaga": buka(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); break; case "info": buka(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); break; case "atas": buka(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); break; case "penuh": if (Build.VERSION.SDK_INT >= 34) buka(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName()))); break; case "kabar": if (Build.VERSION.SDK_INT >= 33 && !punya(Manifest.permission.POST_NOTIFICATIONS) && !m.optBoolean("setelan")) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 3); else buka(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); break; default: } return;
+      case "aplikasi": kerja.execute(() -> { JSONObject o = new JSONObject(); Aturan.isi(o, "daftar", aplikasi()); balas(m, o); }); return;
+      case "musikDaftar": if (!punya(audio())) { tungguMusik = m; requestPermissions(new String[] {audio()}, 2); return; } kerja.execute(() -> { JSONObject o = new JSONObject(); Aturan.isi(o, "daftar", lagu()); balas(m, o); }); return;
+      case "kunci": kerja.execute(() -> { JSONObject o = new JSONObject(); try { Kunci.simpan(this, m.optString("nilai").trim()); Aturan.isi(o, "ok", true); } catch (Exception e) { Log.w("octa", "kunci", e); } balas(m, o); kabari(); }); return;
+      case "panggil": { String ds = Aturan.anak(d.s, "ntc").optString("ds"); kerja.execute(() -> balas(m, Kunci.notion(this, m.optString("cara"), m.optString("jalur"), m.optString("badan"), ds))); return; } default: return; }
+    if (g != null) js("kabar(" + JSONObject.quote(g) + ")"); negara();
+  }
+  private JSONArray aplikasi() { PackageManager p = getPackageManager(); List<ResolveInfo> L = p.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0); Map<String, String> M = new TreeMap<>(); for (ResolveInfo r : L) if (!r.activityInfo.packageName.equals(getPackageName())) M.put(r.activityInfo.packageName, r.loadLabel(p).toString()); JSONArray A = new JSONArray(); for (Map.Entry<String, String> e : M.entrySet()) { JSONObject o = new JSONObject(); Aturan.isi(o, "p", e.getKey()); Aturan.isi(o, "n", e.getValue()); A.put(o); } return A; }
+  private JSONArray lagu() { JSONArray A = new JSONArray(); try (Cursor c = getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, new String[] {MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST}, MediaStore.Audio.Media.DURATION + " > 30000", null, MediaStore.Audio.Media.TITLE)) { while (c != null && c.moveToNext() && A.length() < 5000) { JSONObject o = new JSONObject(); Aturan.isi(o, "i", c.getLong(0)); Aturan.isi(o, "n", c.getString(1)); String a = c.getString(2); Aturan.isi(o, "a", a == null || a.equals("<unknown>") ? "" : a); A.put(o); } } catch (RuntimeException e) { Log.w("octa", e); } return A; }
+  private void ucapkan(String t, String b) { if (t.length() > 600) return; if (ucap == null) { ucap = new TextToSpeech(this, k -> { if (k == TextToSpeech.SUCCESS) ucapkan(t, b); else js("kabar('Pembaca suara tidak ada di HP ini.')"); }); return; } if (ucap.setLanguage(Locale.forLanguageTag(b)) < 0) js("kabar('Suara bahasa ini belum terpasang di HP.')"); ucap.speak(t, TextToSpeech.QUEUE_FLUSH, null, "o"); }
+
+  private final class Klien extends WebViewClient {
+    private final Map<String, String> JENIS = new HashMap<>(); { JENIS.put("html", "text/html"); JENIS.put("js", "text/javascript"); JENIS.put("css", "text/css"); JENIS.put("woff2", "font/woff2"); JENIS.put("json", "application/json"); }
+    @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (!"octa.lokal".equals(u.getHost())) return null; String n = u.getLastPathSegment(); Map<String, String> K = new HashMap<>(); K.put("Cache-Control", "no-store"); try { if (n == null || !n.matches("[a-z0-9]+\\.(html|js|css|woff2|json)")) throw new IOException(); return new WebResourceResponse(JENIS.get(n.substring(n.lastIndexOf('.') + 1)), "utf-8", 200, "OK", K, getAssets().open(n)); } catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Tidak ada", K, new ByteArrayInputStream(new byte[0])); } }
+    @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (r.getUrl().toString().startsWith(ASAL)) return false; if (r.hasGesture() && "https".equals(r.getUrl().getScheme())) buka(new Intent(Intent.ACTION_VIEW, r.getUrl())); return true; }
+    @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { recreate(); return true; }
+  }
+  private final class Krom extends WebChromeClient {
+    @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> k, FileChooserParams p) { if (pilih != null) pilih.onReceiveValue(null); pilih = k; Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE); boolean g = p.getAcceptTypes().length > 0 && p.getAcceptTypes()[0].startsWith("image"); i.setType(g ? "image/*" : "*/*"); if (!g) i.putExtra(Intent.EXTRA_MIME_TYPES, new String[] {"application/epub+zip", "text/plain", "text/markdown", "application/octet-stream"}); try { startActivityForResult(i, 1); } catch (RuntimeException e) { pilih = null; return false; } return true; }
+    @Override public void onGeolocationPermissionsShowPrompt(String o, GeolocationPermissions.Callback k) { if (!o.startsWith("https://octa.lokal")) { k.invoke(o, false, false); return; } if (punya(Manifest.permission.ACCESS_COARSE_LOCATION)) { k.invoke(o, true, false); return; } lokasi = k; asalLokasi = o; requestPermissions(new String[] {Manifest.permission.ACCESS_COARSE_LOCATION}, 4); }
+    @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage c) { if (c.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR) Log.e("octa-hal", c.message() + " " + c.sourceId() + ":" + c.lineNumber()); return true; }
+  }
+  @Override protected void onActivityResult(int k, int r, Intent i) { super.onActivityResult(k, r, i); if (k == 1 && pilih != null) { pilih.onReceiveValue(r == RESULT_OK && i != null && i.getData() != null ? new Uri[] {i.getData()} : null); pilih = null; } }
+  @Override public void onRequestPermissionsResult(int k, String[] p, int[] h) { super.onRequestPermissionsResult(k, p, h); boolean ya = h.length > 0 && h[0] == PackageManager.PERMISSION_GRANTED; if (k == 4 && lokasi != null) { lokasi.invoke(asalLokasi, ya, false); lokasi = null; } if (k == 2 && tungguMusik != null) { JSONObject m = tungguMusik; tungguMusik = null; if (ya) pesan(m); else balas(m, new JSONObject()); } negara(); }
+}

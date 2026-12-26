@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+def versi = new File(rootDir, 'versi.txt').text.trim()
+def b = versi.tokenize('.').collect { it as int }
+android {
+  namespace 'id.octagon.octamind'
+  compileSdk 35
+  defaultConfig { applicationId 'id.octagon.octamind'; minSdk 26; targetSdk 35; versionCode b[0] * 10000 + b[1] * 100 + b[2]; versionName versi }
+  buildTypes { release { minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { abortOnError true; textReport true; disable 'OldTargetApi', 'GradleDependency' }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.json:json:20240303' }

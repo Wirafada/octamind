@@ -1,0 +1,87 @@
+package id.octagon.octamind;
+
+import java.util.Calendar;
+import java.util.Iterator;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Aturan penahan. Isinya sama dengan kode/Jaga.cs di laptop. s: data halaman, m: data milik aplikasi (sesi, pakai, catur, izin, selesai). */
+final class Aturan {
+  static final class Tahan { String apa, jenis, judul, pesan; long sampai; Tahan(String a, String j, String t, String p, long s) { apa = a; jenis = j; judul = t; pesan = p; sampai = s; } }
+  private Aturan() {}
+
+  static Calendar kal(long t) { Calendar c = Calendar.getInstance(); c.setTimeInMillis(t); return c; }
+  static String tgl(long t, int geser) { Calendar c = kal(t); c.add(Calendar.DATE, geser); return String.format(Locale.ROOT, "%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DATE)); }
+  static JSONObject anak(JSONObject o, String k) { JSONObject x = o == null ? null : o.optJSONObject(k); return x == null ? new JSONObject() : x; }
+  static JSONArray larik(JSONObject o, String k) { JSONArray x = o == null ? null : o.optJSONArray(k); return x == null ? new JSONArray() : x; }
+  static boolean aktif(JSONObject o) { return o.optBoolean("aktif", true); }
+  static void isi(JSONObject o, String k, Object v) { try { o.put(k, v); } catch (org.json.JSONException e) { throw new IllegalStateException(e); } }
+
+  static JSONObject hari(JSONObject m, String t) { return anak(m, "pakai").optJSONObject(t); }
+  static void pakai(JSONObject m, String jenis, double detik, long kini) {
+    JSONObject p = anak(m, "pakai"); isi(m, "pakai", p); String t = tgl(kini, 0); JSONObject h = p.optJSONObject(t);
+    if (h == null) { h = new JSONObject(); isi(p, t, h); String tua = tgl(kini, -60); for (Iterator<String> i = p.keys(); i.hasNext(); ) if (i.next().compareTo(tua) < 0) i.remove(); }
+    isi(h, jenis, Math.round((h.optDouble(jenis, 0) + detik) * 10) / 10.0);
+  }
+  static double fokus(JSONObject s, JSONObject m, String t) {
+    double n = 0; java.util.HashSet<String> id = new java.util.HashSet<>();
+    for (JSONArray L : new JSONArray[] {larik(s, "waktu"), larik(m, "selesai")}) for (int i = 0; i < L.length(); i++) { JSONObject w = L.optJSONObject(i); if (w == null || !id.add(w.optString("id")) || w.optBoolean("hapus") || !"fokus".equals(w.optString("j", "fokus")) || !tgl(w.optLong("m"), 0).equals(t)) continue; n += w.optDouble("n", 0); }
+    return n;
+  }
+  static boolean kena(JSONObject s, JSONObject m, long kini) { JSONObject p = anak(s, "penalti"); long target = p.optLong("target", 60); return target > 0 && hari(m, tgl(kini, -1)) != null && fokus(s, m, tgl(kini, -1)) < target; }
+  static double jatah(JSONObject s, JSONObject m, long kini) { JSONObject p = anak(s, "penalti"), h = hari(m, tgl(kini, 0)); return (kena(s, m, kini) ? 0 : p.optLong("awal", 30)) + fokus(s, m, tgl(kini, 0)) * p.optLong("per", 30) / 60.0 - (h == null ? 0 : h.optDouble("main", 0)) / 60; }
+
+  /** Benar kalau syarat catur baru saja terpenuhi. */
+  static boolean bermain(JSONObject s, JSONObject m, double detik, long kini) {
+    pakai(m, "catur", detik, kini); JSONObject y = anak(s, "syarat"); if (!aktif(y)) return false; JSONObject c = anak(m, "catur"); isi(m, "catur", c); if (c.optLong("buka") > kini) return false;
+    double n = c.optDouble("detik", 0) + detik; if (n < y.optLong("menit", 5) * 60) { isi(c, "detik", Math.round(n * 10) / 10.0); return false; }
+    isi(c, "detik", 0); isi(c, "buka", kini + y.optLong("jatah", 60) * 60000); return true;
+  }
+  static boolean terbuka(JSONObject m, long kini) { return anak(m, "catur").optLong("buka") > kini; }
+
+  static int menit(String t) { String[] b = t.split(":"); try { return Integer.parseInt(b[0]) * 60 + Integer.parseInt(b[1]); } catch (RuntimeException e) { return 0; } }
+  /** Waktu berakhir jadwal yang sedang berjalan, atau 0. */
+  static long jendela(JSONObject b, long kini) {
+    JSONArray H = larik(b, "hari"); int a = menit(b.optString("mulai")), z = menit(b.optString("selesai"));
+    for (int g = 0; g >= -1; g--) { Calendar c = kal(kini); c.add(Calendar.DATE, g); int h = c.get(Calendar.DAY_OF_WEEK) - 1; boolean ada = false; for (int i = 0; i < H.length(); i++) ada |= H.optInt(i, -1) == h; if (!ada) continue; c.set(Calendar.HOUR_OF_DAY, a / 60); c.set(Calendar.MINUTE, a % 60); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0); long A = c.getTimeInMillis(); if (z <= a) c.add(Calendar.DATE, 1); c.set(Calendar.HOUR_OF_DAY, z / 60); c.set(Calendar.MINUTE, z % 60); if (A <= kini && kini < c.getTimeInMillis()) return c.getTimeInMillis(); }
+    return 0;
+  }
+  static String rapi(String t) { return t.trim().replaceAll("\\*+$", "").trim(); }
+  static String host(String url) { if (url == null) return ""; String u = url.trim().toLowerCase(Locale.ROOT).replaceFirst("^[a-z]+://", "").replaceFirst("^(www|m|mobile)\\.", ""); int i = u.indexOf('/'); if (i >= 0) u = u.substring(0, i); return u.contains(".") && !u.contains(" ") ? u : ""; }
+  /** Situs cocok kalau alamatnya sama, atau salah satu bagian alamatnya sama dengan nama yang ditulis. "X" berarti x.com dan twitter.com. */
+  static boolean situs(String nama, String host) { String n = rapi(nama).toLowerCase(Locale.ROOT); if (n.isEmpty() || host.isEmpty()) return false; if (n.contains(".")) { n = host(n); return host.equals(n) || host.endsWith("." + n); } if (n.equals("x")) return host.equals("x.com") || host.endsWith(".x.com") || host.equals("twitter.com"); if (n.equals("youtube") && host.equals("youtu.be")) return true; n = n.replace(" ", ""); String[] B = host.split("\\."); for (int i = 0; i < B.length - 1; i++) if (B[i].equals(n)) return true; return false; }
+  static boolean app(String nama, String pkg, String label) { String n = rapi(nama).toLowerCase(Locale.ROOT), l = label == null ? "" : label.toLowerCase(Locale.ROOT); if (n.isEmpty()) return false; return n.equals(pkg) || l.equals(n) || (n.length() > 2 && l.startsWith(n)); }
+  /** Nama yang ditahan, atau null. Izin yang sedang terbuka melewatkannya. */
+  static String cocok(JSONObject m, JSONArray situs, JSONArray app, String pkg, String label, String host, long kini) {
+    String a = null; for (int i = 0; i < situs.length() && a == null; i++) { String n = situs.optString(i); if (situs(n, host) || (host.isEmpty() && app(n, pkg, label))) a = rapi(n); }
+    for (int i = 0; i < app.length() && a == null; i++) if (app(app.optString(i), pkg, label)) a = label == null || label.isEmpty() ? pkg : label; if (a == null) return null;
+    JSONArray I = larik(m, "izin"); for (int i = 0; i < I.length(); i++) { JSONObject x = I.optJSONObject(i); if (x != null && a.equalsIgnoreCase(x.optString("apa")) && x.optLong("buka") <= kini && kini < x.optLong("tutup")) return null; } return a;
+  }
+  static boolean catur(String pkg, String host) { return pkg.equals("com.chess") || pkg.equals("org.lichess.mobileapp") || pkg.equals("org.lichess.mobileV2") || host.equals("chess.com") || host.endsWith(".chess.com") || host.equals("lichess.org"); }
+  static String hiburan(JSONObject s, String pkg, String label, String host) { JSONObject t = anak(s, "tahanHp"); return cocok(new JSONObject(), larik(t, "situs"), larik(t, "app"), pkg, label, host, 0); }
+
+  static Tahan cek(JSONObject s, JSONObject m, String pkg, String label, String host, long kini) {
+    JSONObject t = anak(s, "tahanHp"); JSONArray ts = larik(t, "situs"), ta = larik(t, "app"); String h = cocok(m, ts, ta, pkg, label, host, kini);
+    JSONObject k = m.optJSONObject("sesi"); if (k != null && h != null && (k.optBoolean("henti") || k.optLong("akhir") > kini)) return new Tahan(h, "kerja", h + " ditahan", k.optString("nama", "Fokus") + (k.optBoolean("henti") ? " masih berjalan" : " masih berjalan. Selesai dalam"), k.optBoolean("henti") ? 0 : k.optLong("akhir"));
+    JSONArray B = larik(s, "blokir"); for (int i = 0; i < B.length(); i++) { JSONObject b = B.optJSONObject(i); if (b == null || !b.optBoolean("aktif")) continue; long z = jendela(b, kini); if (z == 0) continue; JSONArray bs = larik(b, "situs"), ba = larik(b, "app"); boolean umum = bs.length() + ba.length() == 0; String a = umum ? h : cocok(m, bs, ba, pkg, label, host, kini); if (a != null) return new Tahan(a, "jadwal", a + " sedang diblokir", b.optString("nama", "Jadwal blokir") + ". Terbuka lagi dalam", z); }
+    if (h == null) return null; JSONObject p = anak(s, "penalti");
+    if (aktif(p) && jatah(s, m, kini) <= 0) { double kurang = Math.ceil(Math.max(5, (5 - jatah(s, m, kini)) * 60 / Math.max(1, p.optLong("per", 30)))); return new Tahan(h, "jatah", "Jatah hiburan habis", kena(s, m, kini) ? "Target fokus kemarin belum tercapai, jadi bekal hari ini nol. Fokus dulu" : "Buka lagi dengan fokus", -(long) Math.min(600, kurang)); }
+    JSONObject y = anak(s, "syarat"); if (aktif(y) && !terbuka(m, kini)) { JSONArray U = y.optJSONArray("untuk"); if (U == null) U = new JSONArray().put("YouTube"); for (int i = 0; i < U.length(); i++) if (rapi(U.optString(i)).equalsIgnoreCase(h) || app(U.optString(i), pkg, label)) return new Tahan(h, "catur", "Catur dulu", "Main di chess.com, lalu " + h + " terbuka. Sisa", -(long) Math.ceil((y.optLong("menit", 5) * 60 - anak(m, "catur").optDouble("detik", 0)) / 60)); }
+    return null;
+  }
+  static String izin(JSONObject m, String apa, String alasan, long kini) { if (alasan == null || alasan.trim().length() < 5) return "Tulis alasannya dulu."; JSONArray I = larik(m, "izin"), L = new JSONArray(); boolean ada = false; for (int i = 0; i < I.length(); i++) { JSONObject x = I.optJSONObject(i); if (x.optLong("tutup") > kini - 86400000L) L.put(x); ada |= apa.equalsIgnoreCase(x.optString("apa")) && x.optLong("tutup") > kini; } if (!ada) { JSONObject x = new JSONObject(); isi(x, "apa", apa); isi(x, "alasan", alasan.trim()); isi(x, "buka", kini + 300000); isi(x, "tutup", kini + 600000); L.put(x); } isi(m, "izin", L); return null; }
+
+  // ---- sesi fokus
+  static String mulai(JSONObject m, int menit, String bidang, String nama, long kini) { if (m.optJSONObject("sesi") != null) return "Fokus sudah berjalan."; if (menit < 0 || menit > 720) return "Isi 1 sampai 720 menit."; JSONObject k = new JSONObject(); isi(k, "id", ""); isi(k, "nama", nama == null || nama.isEmpty() ? "Fokus" : nama); isi(k, "bidang", bidang == null ? "" : bidang); isi(k, "henti", menit == 0); isi(k, "mulai", kini); isi(k, "akhir", kini + (menit == 0 ? 720 : menit) * 60000L); isi(m, "sesi", k); m.remove("akhiri"); return null; }
+  /** Menutup sesi dan mencatatnya. Mengembalikan jumlah menitnya. */
+  static int tutup(JSONObject m, long kini) { JSONObject k = m.optJSONObject("sesi"); if (k == null) return 0; long a = Math.min(kini, k.optLong("akhir")); int n = (int) Math.round((a - k.optLong("mulai")) / 60000.0); m.remove("sesi"); m.remove("akhiri"); if (n >= 1) { JSONObject w = new JSONObject(); isi(w, "id", "f" + Long.toString(k.optLong("mulai"), 36)); isi(w, "m", k.optLong("mulai")); isi(w, "n", n); isi(w, "b", k.optString("bidang")); isi(w, "t", "Fokus".equals(k.optString("nama")) ? "" : k.optString("nama")); isi(w, "j", "fokus"); isi(w, "u", a); JSONArray L = larik(m, "selesai"); L.put(w); isi(m, "selesai", L); } return n; }
+  static long habis(JSONObject m) { JSONObject k = m.optJSONObject("sesi"); if (k == null) return 0; long a = m.optLong("akhiri"); return a > 0 ? Math.min(a, k.optLong("akhir")) : k.optLong("akhir"); }
+
+  /** Permintaan Notion yang boleh dikirim dari halaman: mencari, membaca, menambah baris, dan mengubah isi. */
+  static boolean sahNotion(String cara, String jalur, String badan, String ds) {
+    if (jalur == null || jalur.length() > 120) return false; String i = "[0-9a-fA-F-]{32,36}"; if (cara.equals("POST") && jalur.equals("search")) return true; if (cara.equals("POST") && jalur.matches("data_sources/" + i + "/query")) return true;
+    try { JSONObject b = new JSONObject(badan); JSONObject P = b.optJSONObject("properties"); if (P == null) return false; if (cara.equals("POST") && jalur.equals("pages")) return b.length() == 2 && P.length() <= 9 && !ds.isEmpty() && rata(anak(b, "parent").optString("data_source_id")).equals(rata(ds)); if (cara.equals("PATCH") && jalur.matches("pages/" + i)) return b.length() == 1 && P.length() == 1 && P.has("Isi"); } catch (org.json.JSONException e) { return false; } return false;
+  }
+  static String rata(String t) { return t.replace("-", "").toLowerCase(Locale.ROOT); }
+}
