@@ -35,7 +35,10 @@ namespace Octa {
       else kena = app.FirstOrDefault(a => string.Equals(Regex.Replace(a.Trim(), @"\.exe$", "", RegexOptions.IgnoreCase), exe, StringComparison.OrdinalIgnoreCase));
       if (kena == null || kini == 0) return kena; return LD(s, "izin").Any(i => T(i, "apa") == kena && N(i, "buka") <= kini && kini < N(i, "tutup")) ? null : kena; }
     // Saat kerja: daftar tahan hanya boleh bertambah, daftar boleh hanya berkurang, jam kerja dan izin tidak berubah dari layar.
-    static readonly string[] Milik = { "sesi", "lewat", "izin", "akhiri", "riwayat", "pakai", "catur", "nonton", "sticky", "stickyHapus", "letak" };
+    static readonly string[] Milik = { "sesi", "lewat", "izin", "akhiri", "riwayat", "pakai", "catur", "nonton", "sticky", "stickyHapus", "letak", "jendela" };
+    // Alat potret layar sebentar mengambil alih layar. Itu bukan tanda pengguna pindah aplikasi.
+    static readonly string[] ALATPOTRET = { "snippingtool", "screenclippinghost", "screensketch", "sharex", "lightshot", "greenshot", "picpick", "flameshot", "snagit32", "snagiteditor", "gyazo", "gyazowin" };
+    public static bool Potret(string exe) { return Array.IndexOf(ALATPOTRET, System.IO.Path.GetFileNameWithoutExtension(exe ?? "").ToLowerInvariant()) >= 0; }
     // Catatan waktu bisa datang dari dua sisi. Yang paling baru diubah yang dipakai, tidak ada yang hilang.
     public static List<object> Gabung(List<D> a, List<D> b) { var M = new Dictionary<string, D>(); foreach (var x in a.Concat(b)) { var i = T(x, "id"); if (i == "") continue; D y; if (!M.TryGetValue(i, out y) || N(x, "u") >= N(y, "u")) M[i] = x; } return M.Values.OrderBy(x => N(x, "m")).Skip(Math.Max(0, M.Count - 6000)).Cast<object>().ToList(); }
     public static D Simpan(D lama, D baru, long kini) {
@@ -43,7 +46,7 @@ namespace Octa {
       var bk = LD(lama, "blokir").Where(b => Jaga.Berjalan(b, kini)).ToList(); if (bk.Count > 0) h["blokir"] = bk.Cast<object>().Concat(LD(baru, "blokir").Where(b => !bk.Any(q => T(q, "id") == T(b, "id")))).ToList();
       if (Jaga.Longgar(Jaga.Syarat(lama), Jaga.Syarat(h))) { object v; if (lama.TryGetValue("syarat", out v)) h["syarat"] = v; else h.Remove("syarat"); }
       if (Sekarang(lama, kini) == null) return h;
-      h["jadwal"] = L(lama, "jadwal"); foreach (var k in new[] { "syarat", "penalti" }) { object v; if (lama.TryGetValue(k, out v)) h[k] = v; else h.Remove(k); } foreach (var k in new[] { "situs", "app" }) h[k] = LS(lama, k).Union(LS(baru, k)).ToList();
+      h["jadwal"] = L(lama, "jadwal"); { object v; if (lama.TryGetValue("syarat", out v)) h["syarat"] = v; else h.Remove("syarat"); if (Jaga.LonggarJatah(lama, h)) { if (lama.TryGetValue("penalti", out v)) h["penalti"] = v; else h.Remove("penalti"); } } foreach (var k in new[] { "situs", "app" }) h[k] = LS(lama, k).Union(LS(baru, k)).ToList();
       var bl = LS(lama, "boleh"); h["boleh"] = LS(baru, "boleh").Where(x => bl.Contains(x)).ToList(); return h; }
     public static string Izin(D s, string apa, string alasan, long kini, long tunggu = 300000, long lama = 300000) { if ((alasan ?? "").Trim().Length < 5) return "Tulis alasannya dulu."; if (LD(s, "izin").Any(i => T(i, "apa") == apa && N(i, "tutup") > kini)) return null; var I = LD(s, "izin").Where(i => N(i, "tutup") > kini - 864e5).Cast<object>().ToList(); I.Add(new D { { "apa", apa }, { "alasan", alasan.Trim() }, { "buka", kini + tunggu }, { "tutup", kini + tunggu + lama } }); s["izin"] = I; return null; }
     // Menunggu catur dilewati hanya sah selama layarnya tidak ditinggalkan.

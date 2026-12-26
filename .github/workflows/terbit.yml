@@ -32,6 +32,7 @@ jobs:
           node uji/bahasa.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/olah.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/waktu.test.js; if ($LASTEXITCODE) { exit 1 }
+          node uji/tugas.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/satu.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/putar.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/kartu.test.js; if ($LASTEXITCODE) { exit 1 }

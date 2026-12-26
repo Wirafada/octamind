@@ -1,5 +1,8 @@
-- Museum ditata ulang: satu dinding panjang yang bisa dijalani terus. Tulisan tercetak di dinding dan tidak terpotong lagi. Warna dindingnya bisa hitam, putih, merah, atau biru.
-- Ruang tulis baru untuk puisi dan tulisan: format teks, gambar, daftar, draf, dan mode Pembaca. Isinya tersimpan sendiri.
-- Tulisan dari luar bisa dimasukkan ke museum, dan ukuran, huruf, serta jarak bacanya bisa diatur.
-- Pilihan bahasa di Atur: Bahasa Indonesia atau English. Tugas, catatan, dan tulisanmu tidak ikut diterjemahkan.
-- Di HP, jadwal blokir bisa ditambah dan diedit lagi.
+- Halaman Tugas baru: Hari ini, Penting, Terencana, Dari proyek, dan daftar buatanmu. Setiap tugas bisa punya langkah, tenggat, pengingat, ulangan, catatan, dan berkas.
+- Rekomendasi tugas hari ini dan Saran dari kemarin, nanti, dan yang baru ditambah.
+- Jendela tugas yang bisa tetap di atas aplikasi lain, dikecilkan ke taskbar, atau dilebarkan penuh. Pintasannya Ctrl + Alt + T.
+- Goals di Keuangan: gambar, harga, uang terkumpul, jatah per bulan, dan perkiraan selesainya.
+- Halaman Poin dan Sistem, dan halaman Kalender.
+- Tugas dan goals tersambung dua arah dengan Notion.
+- Perbaikan: memotret layar tidak lagi menutup OCTAMind.
+- Perbaikan: angka jatah hiburan tidak kembali sendiri. Sekarang ada tombol Simpan dan Urungkan.

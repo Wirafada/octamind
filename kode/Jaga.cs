@@ -16,6 +16,8 @@ namespace Octa {
     public static double Fokus(D s, string tgl) { double n = Inti.LD(s, "waktu").Where(w => !Inti.B(w, "hapus") && Inti.T(w, "j", "fokus") == "fokus" && Tgl(Inti.N(w, "m")) == tgl).Sum(w => Angka(w, "n")); var h = Hari(s, tgl); if (h != null) n += h.Keys.Where(k => k.StartsWith("jam:")).Sum(k => Angka(h, k)) / 60; return n; }
     // Jatah hiburan hari ini dalam menit. Setiap fokus menambah, setiap hiburan mengurangi. Target kemarin tidak tercapai: bekal awal hari ini hilang.
     public static double Jatah(D s, long kini) { var p = Anak(s, "penalti"); double awal = Atau(p, "awal", 30), per = Atau(p, "per", 30); var kemarin = Tgl(kini, -1); if (Hari(s, kemarin) != null && Fokus(s, kemarin) < Atau(p, "target", 60)) awal = 0; return awal + Fokus(s, Tgl(kini)) * per / 60 - Angka(Hari(s, Tgl(kini)), "main") / 60; }
+    // Selama fokus, jatah boleh diperketat tapi tidak boleh dilonggarkan.
+    public static bool LonggarJatah(D lama, D baru) { D a = Anak(lama, "penalti"), b = Anak(baru, "penalti"); if (!Aktif(a)) return false; return !Aktif(b) || Atau(b, "awal", 30) > Atau(a, "awal", 30) || Atau(b, "per", 30) > Atau(a, "per", 30) || Atau(b, "target", 60) < Atau(a, "target", 60); }
     public static bool Kena(D s, long kini) { var k = Tgl(kini, -1); return Hari(s, k) != null && Fokus(s, k) < Atau(Anak(s, "penalti"), "target", 60); }
     // ---- catur
     public static bool Catur(string exe, string judul) { var j = (judul ?? "").ToLowerInvariant(); if (Inti.Browser(exe)) return (j.Contains("chess") || j.Contains("catur")) && !j.Contains("youtube"); return (exe ?? "").ToLowerInvariant().Contains("chess"); }
