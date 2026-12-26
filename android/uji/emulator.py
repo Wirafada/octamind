@@ -143,12 +143,15 @@ def utama():
     js("kirim('melayang',{apa:'*'})")
     time.sleep(2)
     adb('input keyevent 3')
-    time.sleep(2)
+    time.sleep(5)
     gambar('8-melayang')
     cek('layanan melayang', 'Tempelan' in adb(f'dumpsys activity services {P}'))
     # musik
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=60', '-metadata', 'title=Nada Uji', '-metadata', 'artist=Octa', '-c:a', 'aac', 'hasil/nada.m4a'])
-    sh('push', 'hasil/nada.m4a', '/sdcard/Music/nada.m4a')
+    import math, struct, wave
+    with wave.open('hasil/Nada Uji.wav', 'wb') as f:
+        f.setparams((1, 2, 8000, 0, 'NONE', ''))
+        f.writeframes(b''.join(struct.pack('<h', int(6000 * math.sin(x * 0.26))) for x in range(8000 * 60)))
+    sh('push', 'hasil/Nada Uji.wav', '/sdcard/Music/Nada Uji.wav')
     adb('content call --method scan_volume --uri content://media --arg external_primary')
     time.sleep(3)
     buka()

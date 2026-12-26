@@ -4,3 +4,4 @@
 #hal .iz{display:flex;align-items:center;gap:14px;min-height:56px;padding-top:10px;border-top:1px solid #2e2e2e}#hal .iz>svg{flex:none;width:22px}#hal .iz>div{flex:1}#hal .iz b{display:block;font-weight:500}#hal .iz small{display:block;font-size:14px;color:#a3a3a3}#hal .iz button{flex:none}#hal .apl{display:flex;flex-wrap:wrap;gap:8px;max-height:340px;overflow:auto}#hal .apl button{padding:0 16px}#hal .apl button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}#hal .g{display:flex;align-items:center;gap:8px}#hal .g>.ts{flex:1}
 #nav{z-index:15}#nav.buka{max-height:70vh;overflow:auto}#hal button:active{opacity:.7}@media(max-width:640px){#nav.buka a:nth-of-type(n+5){display:flex}}@media(min-width:641px){#app>header{display:contents}#isi{padding-left:84px}#lain{display:none!important}}
 #hal .g>label{flex:none;margin-left:auto}#hal .ai{justify-content:flex-start}
+#hal .agk{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
