@@ -12,12 +12,17 @@ Aplikasi memeriksa rilis terbaru 30 detik setelah dibuka, lalu tiap 6 jam. Unduh
 
 Menerbitkan versi baru: naikkan nomor di `kode/Versi.cs`, tulis isinya di `PERUBAHAN.md`, lalu kirim ke `main`. GitHub menyusun, menguji di Windows, dan menerbitkannya.
 
+## Aplikasi Android
+
+Folder `android` memakai halaman yang sama dengan laptop, ditambah penahan aplikasi dan situs, alarm layar penuh, musik, dan catatan melayang. Perlu Android 8 ke atas. Setiap kiriman ke `main` dibangun dan diuji di emulator; hasilnya ada di cabang `hasil-uji-hp`. APK di sana belum ditandatangani, dan kunci tanda tangannya tidak disimpan di repositori ini.
+
 ## Isi
 
 | Folder | Isi |
 | --- | --- |
 | `kode` | Aturan inti, pembaruan, dan jendela Windows (C#) |
 | `web` | Tampilan |
+| `android` | Aplikasi HP (Java) dan uji emulator |
 | `uji` | Uji aturan dan uji layar |
 | `lib` | WebView2 milik Microsoft |
 
