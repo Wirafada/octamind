@@ -1,3 +1,2 @@
-- Tantangan catur punya hitung mundur yang melayang di atas papan catur. Tekan untuk membuka halaman Fokus, tekan lagi "Kembali ke catur" untuk lanjut.
-- Setelah waktunya habis, kapsul itu menjadi tombol "Buka YouTube".
-- Musik: simpan tautan playlist YouTube atau YouTube Music, lalu putar di dalam OCTAMind. YouTube di browser tetap tertahan.
+- Ikon OCTAMind di taskbar, menu Start, atau pencarian sekarang selalu memunculkan beranda OCTAMind.
+- Kapsul fokus membuka halaman Fokus, bar musik membuka halaman Musik, dan kapsul catur membuka hitung mundurnya.
