@@ -1,4 +1,3 @@
-- Ulasan minggu: tujuh hari per bidang, apa yang sudah jalan, apa yang perlu ditingkatkan, dan tiga fokus minggu depan. Buka dari halaman Waktu.
-- Galeri: kartu bergambar untuk proyek, dengan target jam, tenggat, tugas, dan tombol fokus.
-- Belajar: kartu ingatan yang muncul lagi sebelum lupa, dan halaman baca untuk EPUB, berkas teks, atau artikel yang ditempel.
-- Catatan tempel, kartu, galeri, bacaan, dan ulasan ikut tersinkron lewat Notion.
+- Tantangan catur punya hitung mundur yang melayang di atas papan catur. Tekan untuk membuka halaman Fokus, tekan lagi "Kembali ke catur" untuk lanjut.
+- Setelah waktunya habis, kapsul itu menjadi tombol "Buka YouTube".
+- Musik: simpan tautan playlist YouTube atau YouTube Music, lalu putar di dalam OCTAMind. YouTube di browser tetap tertahan.

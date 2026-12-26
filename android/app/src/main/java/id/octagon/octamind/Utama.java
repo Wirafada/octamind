@@ -46,7 +46,7 @@ import org.json.JSONObject;
 
 /** Layar utama: halaman OCTAMind dari dalam aplikasi, ditambah hal yang hanya bisa dilakukan Android. */
 public class Utama extends Activity {
-  static final String ASAL = "https://octa.lokal/"; @SuppressLint("StaticFieldLeak") private static Utama satu; private static final Handler H = new Handler(Looper.getMainLooper());
+  private static final String KJ = java.util.UUID.randomUUID().toString(); static final String ASAL = "https://octa.lokal/"; @SuppressLint("StaticFieldLeak") private static Utama satu; private static final Handler H = new Handler(Looper.getMainLooper());
   private WebView w; private ValueCallback<Uri[]> pilih; private GeolocationPermissions.Callback lokasi; private String asalLokasi; private JSONObject tungguMusik; private TextToSpeech ucap; private final ExecutorService kerja = Executors.newFixedThreadPool(2);
   static void js(String t) { H.post(() -> { if (satu != null && satu.w != null) satu.w.evaluateJavascript(t, null); }); }
   static void kabari() { H.post(() -> { if (satu != null) satu.negara(); }); }
@@ -73,9 +73,9 @@ public class Utama extends Activity {
   private void balas(JSONObject m, JSONObject o) { Aturan.isi(o, "balas", m.optInt("id")); js("balasHp(" + aman(o.toString()) + ")"); }
 
   private final class Jembatan {
-    /** Hanya halaman di dalam aplikasi yang bisa memanggil ini, karena halaman lain dibuka di browser. */
-    @JavascriptInterface public String muat() { Data d = Data.ambil(Utama.this); synchronized (d) { return d.s.toString(); } }
-    @JavascriptInterface public void kirim(String t) { try { JSONObject m = new JSONObject(t); if ("simpan".equals(m.optString("k"))) { Data.ambil(Utama.this).simpanS(m.getString("s")); Tempelan.segarkan(); return; } H.post(() -> pesan(m)); } catch (JSONException e) { Log.w("octa", e); } }
+    /** Kuncinya acak tiap kali aplikasi dibuka dan hanya ditulis di halaman utama, jadi bingkai YouTube tidak bisa memanggil ini. */
+    @JavascriptInterface public String muat(String kj) { if (!KJ.equals(kj)) return "{}"; Data d = Data.ambil(Utama.this); synchronized (d) { return d.s.toString(); } }
+    @JavascriptInterface public void kirim(String kj, String t) { if (!KJ.equals(kj)) return; try { JSONObject m = new JSONObject(t); if ("simpan".equals(m.optString("k"))) { Data.ambil(Utama.this).simpanS(m.getString("s")); Tempelan.segarkan(); return; } H.post(() -> pesan(m)); } catch (JSONException e) { Log.w("octa", e); } }
   }
   private void pesan(JSONObject m) {
     if (w == null) return; String g = null; Data d = Data.ambil(this); switch (m.optString("k")) {
@@ -83,6 +83,7 @@ public class Utama extends Activity {
       case "mulai": g = Fokus.mulai(this, m.optInt("menit"), m.optString("bidang"), m.optString("nama")); break; case "tambah": g = Fokus.tambah(this, m.optInt("menit")); break; case "akhiri": g = Fokus.akhiri(this, m.optString("alasan")); break;
       case "terima": d.terima(m.optString("kunci"), Aturan.larik(m, "L")); return; case "alarm": Pengingat.simpan(this, Aturan.larik(m, "L")); return; case "beritahu": Fokus.beritahu(this, m.optString("judul"), m.optString("isi"), "layar"); return; case "coba": Pengingat.tampil(this, m.optString("judul", "Contoh alarm"), m.optString("catatan", "Begini tampilannya")); return;
       case "buka": { String u = m.optString("apa"); if (u.startsWith("https://") || u.startsWith("http://")) buka(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); else js("kabar('Berkas ini hanya ada di laptop.')"); return; }
+      case "catur": switch (m.optString("a")) { case "main": Catur.mulai(this); break; case "buka": Catur.buka(this); break; default: Catur.tutup(); negara(); } return;
       case "melayang": if (!Tempelan.boleh(this)) { buka(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); return; } Tempelan.tampil(this, m.optString("apa", "*")); return;
       case "musik": Pemutar.perintah(this, m); return; case "ucap": ucapkan(m.optString("teks"), m.optString("bahasa")); return;
       case "izin": switch (m.optString("apa")) { case "penjaga": buka(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); break; case "info": buka(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); break; case "atas": buka(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); break; case "penuh": if (Build.VERSION.SDK_INT >= 34) buka(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName()))); break; case "kabar": if (Build.VERSION.SDK_INT >= 33 && !punya(Manifest.permission.POST_NOTIFICATIONS) && !m.optBoolean("setelan")) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 3); else buka(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); break; default: } return;
@@ -98,8 +99,10 @@ public class Utama extends Activity {
 
   private final class Klien extends WebViewClient {
     private final Map<String, String> JENIS = new HashMap<>(); { JENIS.put("html", "text/html"); JENIS.put("js", "text/javascript"); JENIS.put("css", "text/css"); JENIS.put("woff2", "font/woff2"); JENIS.put("json", "application/json"); }
-    @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (!"octa.lokal".equals(u.getHost())) return null; String n = u.getLastPathSegment(); Map<String, String> K = new HashMap<>(); K.put("Cache-Control", "no-store"); try { if (n == null || !n.matches("[a-z0-9]+\\.(html|js|css|woff2|json)")) throw new IOException(); return new WebResourceResponse(JENIS.get(n.substring(n.lastIndexOf('.') + 1)), "utf-8", 200, "OK", K, getAssets().open(n)); } catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Tidak ada", K, new ByteArrayInputStream(new byte[0])); } }
-    @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (r.getUrl().toString().startsWith(ASAL)) return false; if (r.hasGesture() && "https".equals(r.getUrl().getScheme())) buka(new Intent(Intent.ACTION_VIEW, r.getUrl())); return true; }
+    @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (!"octa.lokal".equals(u.getHost())) return null; String n = u.getLastPathSegment(); Map<String, String> K = new HashMap<>(); K.put("Cache-Control", "no-store"); try { if (n == null || !n.matches("[a-z0-9]+\\.(html|js|css|woff2|json)")) throw new IOException(); java.io.InputStream isi = getAssets().open(n); if (n.equals("hp.html")) { if (!r.isForMainFrame()) throw new IOException(); isi = new ByteArrayInputStream(new String(baca(isi), java.nio.charset.StandardCharsets.UTF_8).replace("data-kj=\"\"", "data-kj=\"" + KJ + "\"").getBytes(java.nio.charset.StandardCharsets.UTF_8)); } return new WebResourceResponse(JENIS.get(n.substring(n.lastIndexOf('.') + 1)), "utf-8", 200, "OK", K, isi); } catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Tidak ada", K, new ByteArrayInputStream(new byte[0])); } }
+    private byte[] baca(java.io.InputStream i) throws IOException { java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); byte[] b = new byte[8192]; int n; while ((n = i.read(b)) > 0) o.write(b, 0, n); i.close(); return o.toByteArray(); }
+    /** Bingkai di dalam halaman hanya boleh pemutar YouTube. Tautan lain dibuka di browser. */
+    @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { if (r.getUrl().toString().startsWith(ASAL)) return false; if (!r.isForMainFrame()) return !r.getUrl().toString().startsWith("https://www.youtube-nocookie.com/embed/"); if (r.hasGesture() && "https".equals(r.getUrl().getScheme())) buka(new Intent(Intent.ACTION_VIEW, r.getUrl())); return true; }
     @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { recreate(); return true; }
   }
   private final class Krom extends WebChromeClient {

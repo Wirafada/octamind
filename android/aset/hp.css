@@ -5,3 +5,4 @@
 #nav{z-index:15}#nav.buka{max-height:70vh;overflow:auto}#hal button:active{opacity:.7}@media(max-width:640px){#nav.buka a:nth-of-type(n+5){display:flex}}@media(min-width:641px){#app>header{display:contents}#isi{padding-left:84px}#lain{display:none!important}}
 #hal .g>label{flex:none;margin-left:auto}#hal .ai{justify-content:flex-start}
 #hal .agk{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+#ytw.kecil{right:12px;bottom:92px;width:212px}

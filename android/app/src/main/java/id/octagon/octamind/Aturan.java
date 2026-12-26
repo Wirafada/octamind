@@ -38,6 +38,11 @@ final class Aturan {
     double n = c.optDouble("detik", 0) + detik; if (n < y.optLong("menit", 5) * 60) { isi(c, "detik", Math.round(n * 10) / 10.0); return false; }
     isi(c, "detik", 0); isi(c, "buka", kini + y.optLong("jatah", 60) * 60000); return true;
   }
+  static double sisaCatur(JSONObject s, JSONObject m) { return Math.max(0, anak(s, "syarat").optLong("menit", 5) * 60 - anak(m, "catur").optDouble("detik", 0)); }
+  static boolean syaratCatur(JSONObject s) { return aktif(anak(s, "syarat")); }
+  static String untukCatur(JSONObject s) { JSONArray U = anak(s, "syarat").optJSONArray("untuk"); if (U != null) for (int i = 0; i < U.length(); i++) if (!rapi(U.optString(i)).isEmpty()) return rapi(U.optString(i)); return "YouTube"; }
+  static String alamat(String nama) { String n = rapi(nama).toLowerCase(Locale.ROOT).replace(" ", ""); if (n.equals("x")) n = "x.com"; if (n.matches("[a-z0-9-]+(\\.[a-z0-9-]+)+(/[a-z0-9/_-]*)?")) return "https://" + n; return n.matches("[a-z0-9-]+") ? "https://www." + n + ".com/" : ""; }
+  static String menitDetik(double d) { long n = (long) Math.ceil(d); return n / 60 + "." + (n % 60 < 10 ? "0" : "") + n % 60; }
   static boolean terbuka(JSONObject m, long kini) { return anak(m, "catur").optLong("buka") > kini; }
 
   static int menit(String t) { String[] b = t.split(":"); try { return Integer.parseInt(b[0]) * 60 + Integer.parseInt(b[1]); } catch (RuntimeException e) { return 0; } }
