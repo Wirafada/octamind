@@ -11,7 +11,7 @@ namespace Octa {
     protected override void OnMouseUp(MouseEventArgs e) { if (tekan && e.Button == MouseButtons.Left) { tekan = false; if (geser) { Location = Jepit(Bounds); if (Pindah != null) Pindah(Location); } else DiKlik(e.Location); } base.OnMouseUp(e); }
     protected virtual void DiKlik(Point p) { if (Klik != null) Klik(); }
     // Menu klik kanan memakai bahasa yang sedang dipilih saat dibuka.
-    public static void Menu(ContextMenuStrip m) { foreach (ToolStripItem i in m.Items) i.Tag = i.Text; m.Opening += (o, e) => { foreach (ToolStripItem i in m.Items) i.Text = Bahasa.T((string)i.Tag); }; }
+    public static void MenuBahasa(ContextMenuStrip m) { foreach (ToolStripItem i in m.Items) i.Tag = i.Text; m.Opening += (o, e) => { foreach (ToolStripItem i in m.Items) i.Text = Bahasa.T((string)i.Tag); }; }
     // Bentuk kapsul: sudutnya dibulatkan penuh, garis tepinya halus.
     protected static GraphicsPath Kapsul(RectangleF r) { var p = new GraphicsPath(); float d = Math.Min(r.Height, r.Width); p.AddArc(r.X, r.Y, d, d, 90, 180); p.AddArc(r.Right - d, r.Y, d, d, 270, 180); p.CloseFigure(); return p; }
     protected override void OnSizeChanged(EventArgs e) { base.OnSizeChanged(e); if (Width > 4 && Height > 4) using (var p = Kapsul(new RectangleF(-.5f, -.5f, Width, Height))) Region = new Region(p); Invalidate(); }
