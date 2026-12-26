@@ -2,9 +2,12 @@
 let buka = '', jawab = '', nyala = '', nyalaSampai = 0, gerak = 0, bingkai = 0;
 const OK = () => s && s.gaya === 'octa', JARAK = 42;
 const catatHal = (i) => i.split('\n')[0].slice(0, 40), tglSingkat = (p) => (p.hari.length === 7 ? 'tiap hari' : p.hari.length ? p.hari.map((h) => H[h]).join(', ') : p.tanggal.slice(8) + '/' + p.tanggal.slice(5, 7));
+// Tenggat terdekat dan proyek dari halaman Bidang. Tugas yang sudah ada di daftar atas tidak diulang.
+const tenggatS = () => { const ada = new Set(s.tugas.map((x) => String(x.nt || '').replace(/-/g, ''))); return belumT().filter((q) => q.t.tg && !ada.has(q.t.nt || '?')).sort((a, b) => urutT(a.t, b.t)).slice(0, 5).map(({ t, h }) => ({ n: t.n, k: sisaT(t.tg) < 0 ? 'lewat' : sisaT(t.tg) ? kecil(tglT(t.tg)) : 'hari ini', tekan: false, on: () => { sorot('tugas'); centangT(h, t); } })); };
+const proyekS = () => galeriL().map((x) => ({ x, n: KERJA.tugasL(x).filter((t) => !t.ok).length })).filter((q) => q.n).sort((a, b) => ((a.x.tenggat || '9') < (b.x.tenggat || '9') ? -1 : 1)).map(({ x, n }) => ({ n: x.n, k: n + ' tugas', on: () => bukaHal('galeri', x.id) }));
 function cabang() { const n = Date.now(), isiAwal = (t) => () => { $('io').value = t; $('io').focus(); }; return { ki: [
-  ['tugas', 'Tugas', [...s.tugas].sort((a, b) => a.ok - b.ok).map((x) => ({ n: x.n, ok: x.ok, k: x.d && !x.ok ? Number(x.d.slice(8, 10)) + ' ' + BL[Number(x.d.slice(5, 7)) - 1].slice(0, 3) : '', tekan: !!x.ok, on: () => { x.ok = !x.ok; sorot('tugas'); simpan(); } })), isiAwal('tugas ')],
-  ['proyek', 'Proyek', s.proyek.map((p) => ({ n: p.n, k: p.t, on: () => (p.u ? kirim('buka', { apa: p.u }) : kabar('Tautan ' + p.n + ' belum diisi.')) })), isiAwal('proyek ')],
+  ['tugas', 'Tugas', [...s.tugas].sort((a, b) => a.ok - b.ok).map((x) => ({ n: x.n, ok: x.ok, k: x.d && !x.ok ? Number(x.d.slice(8, 10)) + ' ' + BL[Number(x.d.slice(5, 7)) - 1].slice(0, 3) : '', tekan: !!x.ok, on: () => { x.ok = !x.ok; sorot('tugas'); simpan(); } })).concat(tenggatS()), isiAwal('tugas ')],
+  ['proyek', 'Proyek', s.proyek.map((p) => ({ n: p.n, k: p.t, on: () => (p.u ? kirim('buka', { apa: p.u }) : kabar('Tautan ' + p.n + ' belum diisi.')) })).concat(proyekS()), isiAwal('proyek ')],
   ['catatan', 'Catatan', s.catatan.map((c) => ({ n: catatHal(c.i), on: () => kertas(c) })), () => kertas({ id: id(), i: '' })],
   ...(ada('kalender') && setAI().kalender ? [['kalender', 'Kalender', acaraHari.map((e) => ({ n: (e.seharian ? '' : jamTitik(e.mulai) + '  ') + e.judul, k: e.seharian ? 'seharian' : '' })), () => kirim('buka', { apa: 'https://calendar.google.com' })]] : [])], ka: [
   ['fokus', 'Fokus', kerja ? [{ n: kerja.nama, fw: true }, s.akhiri > n ? null : kerja.henti ? { n: 'Selesai', on: () => kirim('akhiri', { alasan: '' }) } : { n: 'Akhiri lebih awal', on: mintaAlasan }].filter(Boolean) : [25, 45, 90, 0].map((m) => ({ n: m ? m + ' menit' : 'Sampai berhenti', on: () => { sorot('fokus'); mulaiFokus(m); } })), isiAwal('fokus ')],
