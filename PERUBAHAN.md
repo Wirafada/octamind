@@ -1,1 +1,3 @@
-- Hitung mundur catur sekarang tampil juga selama fokus berjalan. Kalau caturnya selesai lebih dulu, YouTube menunggu fokus selesai dan jatah waktunya tidak berkurang.
+- Halaman Sinkron: sambungkan laptop, HP, dan web lewat Notion, lihat perangkat yang terhubung, dan kirim perubahan kapan saja dengan satu tombol.
+- Perubahan juga tersimpan dan terkirim sendiri dalam hitungan detik. Bisa dimatikan kalau ingin mengirim sendiri.
+- Tugas, pengingat, dan proyek sekarang ikut tersinkron.

@@ -202,6 +202,10 @@ def utama():
     js("kirim('akhiri',{alasan:'uji emulator'})")
     time.sleep(2)
     cek('jeda akhiri', js('s.akhiri>Date.now()'))
+    js("bukaDariHp('sinkron')")
+    time.sleep(1)
+    cek('halaman sinkron', js("halKini==='sinkron'&&!!document.querySelector('#hal .skb')"))
+    gambar('6h-sinkron')
     # playlist YouTube, dicatat saja karena YouTube bisa menolak emulator
     buka()
     js("setM().tab='yt';s.putar=[{id:'u1',n:'Uji',l:'PLC77007E23FF423C6',v:'',u:Date.now()}];bukaDariHp('musik');simpan()")
