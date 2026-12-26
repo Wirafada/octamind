@@ -1,4 +1,5 @@
-- Playlist YouTube tidak lagi berhenti di 200 lagu. Daftar lengkapnya disimpan, lalu disambung sendiri sampai habis. Acak berlaku untuk semua lagu, dan lagu terakhir diingat.
-- Sambungan baru di Atur: kunci YouTube, supaya daftar lagu diperbarui sendiri sekali sehari.
-- Waktu di Nodula, ANKARA, dan platform lain sekarang dihitung dari laptop dan HP.
-- Olahraga dari Strava bisa masuk sendiri lewat HP Android 14 ke atas, tanpa akun berbayar.
+- Museum ditata ulang: satu dinding panjang yang bisa dijalani terus. Tulisan tercetak di dinding dan tidak terpotong lagi. Warna dindingnya bisa hitam, putih, merah, atau biru.
+- Ruang tulis baru untuk puisi dan tulisan: format teks, gambar, daftar, draf, dan mode Pembaca. Isinya tersimpan sendiri.
+- Tulisan dari luar bisa dimasukkan ke museum, dan ukuran, huruf, serta jarak bacanya bisa diatur.
+- Pilihan bahasa di Atur: Bahasa Indonesia atau English. Tugas, catatan, dan tulisanmu tidak ikut diterjemahkan.
+- Di HP, jadwal blokir bisa ditambah dan diedit lagi.

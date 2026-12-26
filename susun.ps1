@@ -13,4 +13,4 @@ function Susun([string]$tujuan, [string]$versi) {
 }
 New-Item -ItemType Directory hasil -Force | Out-Null
 Susun 'hasil\OCTAMind' $Versi
-foreach ($u in 'UjiInti', 'UjiJaga', 'UjiPembaruan', 'UjiBrankas') { & $vs /nologo "/out:hasil\$u.exe" "/r:$fw\System.Web.Extensions.dll" "/r:$fw\System.IO.Compression.dll" "/r:$fw\System.Security.dll" kode\Inti.cs kode\Jaga.cs kode\Versi.cs kode\Pembaruan.cs kode\Brankas.cs "uji\$u.cs"; if ($LASTEXITCODE) { throw "Gagal menyusun $u." }; & "hasil\$u.exe"; if ($LASTEXITCODE) { throw "$u gagal." } }
+foreach ($u in 'UjiInti', 'UjiJaga', 'UjiPembaruan', 'UjiBrankas', 'UjiBahasa') { & $vs /nologo "/out:hasil\$u.exe" "/r:$fw\System.Web.Extensions.dll" "/r:$fw\System.IO.Compression.dll" "/r:$fw\System.Security.dll" kode\Inti.cs kode\Jaga.cs kode\Versi.cs kode\Pembaruan.cs kode\Brankas.cs kode\Bahasa.cs "uji\$u.cs"; if ($LASTEXITCODE) { throw "Gagal menyusun $u." }; & "hasil\$u.exe"; if ($LASTEXITCODE) { throw "$u gagal." } }

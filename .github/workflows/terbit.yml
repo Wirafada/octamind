@@ -28,6 +28,8 @@ jobs:
           node uji/catat.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/uangselaras.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/kerja.test.js; if ($LASTEXITCODE) { exit 1 }
+          node uji/naskah.test.js; if ($LASTEXITCODE) { exit 1 }
+          node uji/bahasa.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/olah.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/waktu.test.js; if ($LASTEXITCODE) { exit 1 }
           node uji/satu.test.js; if ($LASTEXITCODE) { exit 1 }
