@@ -1,0 +1,73 @@
+LULUS aplikasi berjalan
+LULUS mesin tampilan berjalan
+LULUS kunci terpasang
+LULUS AI, Notion, dan kalender tersambung
+LULUS kunci ditempel aplikasi
+LULUS huruf khusus utuh
+LULUS Octa AI mencatat uang
+LULUS stopwatch, tambah menit, daftar aplikasi, musik, dan catatan tempel
+LULUS terkunci setelah dibuka ulang
+LULUS data uang dan sambungan tetap ada
+LULUS halaman Octa terbuka di dalam aplikasi
+LULUS pesan dari halaman itu diabaikan aplikasi
+LULUS kembali ke layar utama
+LULUS kunci dan data uang tidak terbaca di berkas
+LULUS halaman biasa tidak ditahan
+  depan sebelum: Catatan kuliah - Google Docs - Profile 1 - Microsoft​ Edge
+  depan: OCTAMind
+LULUS ikon taskbar memunculkan OCTAMind
+LULUS tetap di depan
+  depan: Catatan kuliah - Google Docs - Profile 1 - Microsoft​ Edge
+  depan: OCTAMind
+LULUS kapsul fokus memunculkan OCTAMind
+LULUS kapsul catur tampil saat fokus
+LULUS kapsul fokus tetap tampil
+  depan: OCTAMind
+  depan: OCTAMind
+LULUS memotret layar tidak menutup OCTAMind
+LULUS jendela lain bisa kembali ke depan
+  jendela: OCTAMind
+  jendela: OCTAMind waktu
+  jendela: Catatan kuliah - Google Docs - Profile 1 - Microsoft​ Edge
+  jendela: Mainkan Catur Online - Chess.com - Profile 1 - Microsoft​ Edge
+  jendela: System Properties
+  jendela: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+  jendela: OCTAMind
+  jendela: (3) Video lucu - YouTube - Profile 1 - Microsoft​ Edge
+  jendela: Program Manager
+LULUS YouTube di Edge dikecilkan
+LULUS ada di menu Start
+LULUS catatan tempel tampil
+LULUS YouTube menunggu catur
+LULUS kapsul catur tampil
+  catur: {"detik":0,"utang":0,"sampai":0,"u":1798305005505}
+LULUS catur melunasi tebusan
+LULUS tombol buka tampil
+  nonton: {"apa":"YouTube","mulai":1798305022363,"tutup":1798307722363,"menit":45}
+LULUS menit yang diketik dipakai
+LULUS bar hiburan tampil
+LULUS kapsul hilang setelah dibuka
+  jendela YouTube: Google Chrome
+LULUS YouTube dibuka dari kapsul
+LULUS YouTube terbuka setelah catur
+LULUS YouTube terbuka selama waktunya ada
+LULUS bar hiburan tampil di atas YouTube
+  jendela YouTube: tidak ada jendela YouTube.*Edge 
+LULUS YouTube ditutup saat waktunya habis
+  tebusan: {"detik":0,"utang":30,"sampai":1798308687617,"u":1798305087617,"g":"l1798305087617"}
+LULUS terkunci 1 jam atau catur 15 menit
+LULUS bahasa tersimpan
+LULUS jendela tugas terbuka
+LULUS jendela tugas mengecil, tidak hilang
+pemutar: {"siap":true,"main":false,"t":0,"d":2820,"judul":"Google I/O 2011: Enterprise Workflow with Apps Script","n":1,"pesan":"Belum berjalan. Tekan tombol putar. Kalau pemutarnya menampilkan pesan, YouTube sedang menolak memutar di sini."}
+pemutar: {"siap":true,"main":true,"t":0,"d":1344,"judul":"YouTube Developers Live: Embedded Web Player Customization","n":0,"pesan":"YouTube menolak memutar ini di sini. Bisa karena pemiliknya melarang, atau YouTube sedang meminta verifikasi."}
+LULUS jeda catur: langsung
+LULUS jeda catur: mulai
+LULUS jeda catur: batal
+LULUS jeda catur: mulai
+LULUS jeda catur: selesai
+LULUS alamat buka otomatis benar
+LULUS versi berganti (9.9.9.0)
+LULUS berjalan lagi sendiri
+LULUS ditandai sehat
+LULUS foto tetap ada
