@@ -1,6 +1,7 @@
-- Tugas dan tautan di bidang dan kartu galeri tersambung dua arah dengan database "Pekerjaan Octa" di Notion. Centang di salah satu, yang lain ikut.
-- "Daftar Tugas" ikut dibaca kalau dibagikan ke koneksi Notion. Menyelesaikannya di Octa mengganti statusnya di sana.
-- Halaman Bidang punya papan hari ini dan kalender tenggat. Setiap proyek tampil sebagai kartu berisi jumlah tugas dan tugas berikutnya.
-- Isi kartu punya tab per bagian dan daftar tautan.
-- Versi System menampilkan tenggat terdekat dan proyekmu.
-- Bar fokus, catur, hiburan, dan musik berbentuk kapsul, dengan segi delapan sebagai penunjuk sisa waktu.
+- Museum: lorong tiga dimensi untuk puisi, gambar, dan kata-kata dari orang lain. Ada tampilan dinding dan buku puisi. Gambar bisa dipilih atau ditempel.
+- Olahraga: 25 gerakan dengan peragaan yang bergerak dan otot yang bekerja, empat program, serta latihan terpandu dengan jeda. Lari dari Strava masuk lewat berkas GPX.
+- Platform: situs buatanmu dibuka dari kartu yang terkait, dan waktunya dicatat saat situs itu di depan.
+- Tokoh: penemu dan orang yang berjasa di halaman Belajar, satu setiap hari. Kamu bisa menambah orangmu sendiri.
+- Buku punya sampul, diambil dari EPUB atau dari gambar pilihanmu.
+- Pemutar YouTube kecil bisa digeser, dan tempatnya diingat.
+- Teks yang lebih panjang dari kotaknya berjalan ke samping. Bar fokus melebar mengikuti isinya.

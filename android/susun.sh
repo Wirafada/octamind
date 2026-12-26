@@ -5,5 +5,5 @@ cd "$(dirname "$0")"
 T=app/src/main/assets
 mkdir -p "$T"
 cp aset/* "$T/"
-for f in tanggal catat dana uang uangselaras waktu salat ide satu berkas kartu halaman halaman2 kerja kerjahal musik putar prodigi sinkron; do cp "../web/$f.js" "$T/"; done
+for f in tanggal catat dana uang uangselaras waktu salat ide satu berkas kartu halaman halaman2 kerja kerjahal olah olahhal museum tokoh musik putar prodigi sinkron; do cp "../web/$f.js" "$T/"; done
 cp ../web/geist.woff2 ../web/geist-lisensi.txt "$T/"

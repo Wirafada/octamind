@@ -59,6 +59,8 @@ namespace Octa {
     public static void TundaNonton(D s, long ms) { foreach (var x in Inti.LD(s, "nonton")) { x["mulai"] = Inti.N(x, "mulai") + ms; x["tutup"] = Inti.N(x, "tutup") + ms; } }
     static bool Jendela(D j, long kini, out long akhir) { akhir = 0; var t = Inti.Lokal(kini); foreach (var g in new[] { 0, -1 }) { DateTime a, b; if (Inti.Jendela(j, t.Date.AddDays(g), out a, out b) && a <= t && t < b) { akhir = Inti.Ms(b); return true; } } return false; }
     public static bool Berjalan(D b, long kini) { long z; return Inti.B(b, "aktif") && Jendela(b, kini, out z); }
+    // Situs buatan sendiri yang sedang dibuka, dikenali dari kata di judul tabnya.
+    public static string Platform(D s, string judul) { if (string.IsNullOrEmpty(judul) || System.Text.RegularExpressions.Regex.IsMatch(judul, @"\b(Notion|Claude|YouTube|GitHub|Google Search|Penelusuran Google|Gmail)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return null; foreach (var x in Inti.LD(s, "platform")) { var k = Inti.T(x, "kata").Trim(); if (!Inti.B(x, "hapus") && k.Length > 2 && judul.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0) return Inti.T(x, "id"); } return null; }
     // Hiburan: situs dan aplikasi di daftar tahan.
     public static string Hiburan(D s, string exe, string judul, long kini) { return Inti.Cocok(s, exe, judul, Inti.LS(s, "situs"), Inti.LS(s, "app"), 0); }
     public static Tahanan Cek(D s, string exe, string judul, long kini) {
