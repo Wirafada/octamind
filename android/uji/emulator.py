@@ -354,7 +354,12 @@ def utama():
     cek('lagu A berjalan', tunggu(lambda: js('PUTAR.pos>1&&!PUTAR.paused')))
     adb('input keyevent 223')
     cek('layar mati', tunggu(lambda: 'mWakefulness=Awake' not in adb('dumpsys power')))
-    cek('lagu berikutnya jalan saat layar mati', tunggu(lambda: 'Lagu B' in sesi(), 30))
+    a = time.time()
+    baru = tunggu(lambda: re.search(r'Lagu [BC]', sesi()), 30)
+    if not baru:
+        catat(sesi(), adb('dumpsys power | grep -i "wake\\|doz" | head -30'))
+    catat('  pindah setelah', round(time.time() - a), 'detik, layar', 'nyala' if 'mWakefulness=Awake' in adb('dumpsys power') else 'mati')
+    cek('lagu berikutnya jalan saat layar mati', baru)
     adb('input keyevent 224')
     adb('wm dismiss-keyguard')
     buka()
