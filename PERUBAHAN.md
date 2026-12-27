@@ -1,4 +1,3 @@
-- Fokus sekarang bisa dijeda. Tekan Jeda di halaman Fokus, atau klik kanan bar hitung mundur lalu pilih Jeda atau lanjutkan.
-- Selama dijeda, waktunya berhenti dan tidak ikut tercatat. Situs dan aplikasi di daftar tahan tetap tertutup.
-- Hitungan 5 menit sebelum fokus berakhir juga bisa dijeda.
-- Jeda paling lama 1 jam. Lewat dari itu, fokus selesai sendiri dan yang tercatat hanya waktu fokusnya.
+- Tab Spotify di halaman Musik. Tempel tautan playlist sekali, lalu buka dengan satu ketukan. Album, penyanyi, dan podcast juga bisa.
+- Daftarnya ikut tersinkron ke HP dan web.
+- Di aplikasi HP, lagu Spotify yang sedang diputar tampil di OCTAMind dan bisa dijeda, dilanjutkan, atau diganti dari sana.

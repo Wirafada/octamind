@@ -2341,6 +2341,7 @@ details summary{min-height:44px;display:flex;align-items:center;color:#a3a3a3;fo
 .dtt{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}.dtt svg{width:13px;height:13px;flex:none}.dtt path{fill:none;stroke:var(--t2);stroke-width:10}.dtt span{font-size:14px;color:var(--t2)}
 .dat,.dla{position:absolute;overflow:visible;fill:none;stroke:var(--ln);stroke-width:1.5}.dla{background:radial-gradient(circle,var(--lt) 20%,var(--dw2) 72%)}.dat{background:radial-gradient(circle,var(--dw) 26%,var(--dw2) 70%)}.dat .cah{fill:#fff;fill-opacity:.42;stroke:none}.dla{clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
 .lr.kos .lrm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.spg{display:grid;place-items:center;width:100%}.spg svg{width:132px;height:132px}
 /* tugas */
 :is(#hal,#uang,#to,#jti,#lh) .td3{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0;flex:1;min-height:0;border:1px solid #2e2e2e;border-radius:26px;background:#0a0a0a;overflow:hidden}
 :is(#hal,#uang,#to,#jti,#lh) .td3.dua{grid-template-columns:236px minmax(0,1fr) minmax(300px,372px)}
