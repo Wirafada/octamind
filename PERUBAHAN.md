@@ -1,4 +1,4 @@
-- Diperbaiki: fokus yang dimulai dari kartu galeri di laptop sekarang tercatat di kartu itu. Sebelumnya hanya masuk ke bidangnya.
-- Di halaman Fokus, pilih untuk apa waktunya dipakai. Bisa juga diganti selama fokus berjalan.
-- Halaman Waktu merinci isi setiap bidang: per kartu, per kegiatan, dan yang tanpa keterangan.
-- Waktu lama yang tanpa keterangan bisa dipindahkan ke kartunya, dan bisa diurungkan.
+- Diperbaiki: playlist YouTube sekarang sama dengan isi di YouTube. Sebelumnya hanya diperiksa sekali sehari. Sekarang diperiksa saat halamannya dibuka, saat diputar, dan tiap setengah jam. Ada juga tombol Perbarui.
+- Diperbaiki: video tidak lagi berganti sendiri tanpa keterangan. Kalau video yang kamu pilih ditolak YouTube, pemutarnya berhenti dan memberi pilihan Lewati atau Buka di YouTube.
+- Video yang tidak boleh diputar di luar YouTube dikumpulkan di daftar tersendiri dan tidak masuk antrean.
+- Video yang ditambah atau dihapus di YouTube ikut berubah tanpa memutus yang sedang diputar.

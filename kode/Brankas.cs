@@ -62,7 +62,7 @@ namespace Octa {
         case "gemini": return sah ? "https://generativelanguage.googleapis.com/v1beta/openai/" + (jalur == "chat" ? "chat/completions" : "models") : null;
         case "openai": return sah ? "https://api.openai.com/v1/" + (jalur == "chat" ? "chat/completions" : "models") : null;
         case "claude": return sah ? "https://api.anthropic.com/v1/" + (jalur == "chat" ? "messages" : "models?limit=100") : null;
-        case "youtube": return Regex.IsMatch(p, @"^GET playlistItems\?part=contentDetails&maxResults=50&playlistId=[\w-]{10,80}(&pageToken=[\w-]{1,200})?$") ? "https://www.googleapis.com/youtube/v3/" + jalur : null;
+        case "youtube": return Regex.IsMatch(p, @"^GET (playlistItems\?part=contentDetails&maxResults=50&playlistId=[\w-]{10,80}(&pageToken=[\w-]{1,200})?|videos\?part=status,snippet,contentDetails&fields=items\(id,snippet/title,status/embeddable,contentDetails/regionRestriction\)&id=[\w-]{11}(,[\w-]{11}){0,49})$") ? "https://www.googleapis.com/youtube/v3/" + jalur : null;
         case "notion": return NOTION.IsMatch(p) || TULIS.IsMatch(p) ? "https://api.notion.com/v1/" + jalur : null; } return null; }
     static readonly Regex TULIS = new Regex(@"^(POST pages|PATCH pages/[0-9a-f-]{32,36})$");
     // Menulis ke Notion hanya tiga macam: menambah satu baris, mengganti satu kolom status, atau mengubah catatan dan transaksi di kolom yang dikenal. Membuang halaman ditolak di sini.

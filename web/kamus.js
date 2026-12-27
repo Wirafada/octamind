@@ -2392,6 +2392,26 @@ const KAMUS = {
 "{0} dipindahkan ke {1}.": "{0} moved to {1}.",
 "Pindahkan ke {0}": "Move to {0}",
 "Ada {0} tanpa keterangan dalam 30 hari terakhir.": "There is {0} without a description in the last 30 days.",
-"Mulai {0}": "Started {0}"
+"Mulai {0}": "Started {0}",
+"{0} video, {1} tidak bisa diputar di sini": "{0} videos, {1} can't play here",
+"{0} video, {1} tidak bisa diputar di sini. Tekan untuk memutar": "{0} videos, {1} can't play here. Tap to play",
+"{0} video, {1} tidak bisa diputar di sini. Diputar di laptop atau HP": "{0} videos, {1} can't play here. Plays on laptop or phone",
+"{0} video. Tekan untuk memutar": "{0} videos. Tap to play",
+"{0} video. Diputar di laptop atau HP": "{0} videos. Plays on laptop or phone",
+"{0} dari {1} video": "{0} of {1} videos",
+"{0} video tersimpan, ubah": "{0} videos saved, change",
+"Lengkapi lebih dari 200 video": "Add more than 200 videos",
+"Memeriksa YouTube": "Checking YouTube",
+"Sama dengan YouTube pukul {0}.": "Matched YouTube at {0}.",
+"Playlist sampai 200 video selalu mengikuti YouTube saat diputar. Yang lebih panjang diperbarui lewat laptop.": "Playlists up to 200 videos always follow YouTube when played. Longer ones are updated from the laptop.",
+"Tidak bisa diputar di sini": "Can't play here",
+"Pemiliknya hanya mengizinkan video ini diputar di YouTube.": "The owner only allows these videos to play on YouTube.",
+"Buka di YouTube": "Open on YouTube",
+"Lewati": "Skip",
+"Satu video dilewati: {0}.": "One video skipped: {0}.",
+"Video ini sudah dihapus atau dibuat privat.": "This video was deleted or made private.",
+"Video ini gagal dimuat.": "This video failed to load.",
+"Jatah kunci YouTube hari ini habis. Dicoba lagi besok.": "Today's YouTube key quota is used up. Trying again tomorrow.",
+"Kunci YouTube terpasang. Daftarnya diperbarui sendiri saat halaman ini dibuka dan saat diputar.": "YouTube key is set. The list updates itself when this page opens and when it plays."
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;
