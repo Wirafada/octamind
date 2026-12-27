@@ -47,7 +47,7 @@ def tunggu(f, detik=20):
 def js(t):
     pid = adb(f'pidof {P}')
     sh('forward', 'tcp:9222', f'localabstract:webview_devtools_remote_{pid}')
-    L = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=10))
+    L = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=40))
     u = next(x for x in L if x['url'].startswith('https://octa.lokal'))['webSocketDebuggerUrl']
     w = websocket.create_connection(u, timeout=20, suppress_origin=True)
     w.send(json.dumps({'id': 1, 'method': 'Runtime.evaluate', 'params': {'expression': t, 'returnByValue': True, 'awaitPromise': True}}))
@@ -358,6 +358,7 @@ def utama():
     baru = tunggu(lambda: re.search(r'Lagu [BC]', sesi()), 30)
     if not baru:
         catat(sesi(), adb('dumpsys power | grep -i "wake\\|doz" | head -30'))
+    catat(adb('uptime') + adb('top -b -n 1 -m 9 | tail -10'))
     catat('  pindah setelah', round(time.time() - a), 'detik, layar', 'nyala' if 'mWakefulness=Awake' in adb('dumpsys power') else 'mati')
     cek('lagu berikutnya jalan saat layar mati', baru)
     adb('input keyevent 224')
@@ -372,6 +373,10 @@ def utama():
     cek('musik lanjut setelah aplikasi ditutup Android', tunggu(lambda: adb(f'pidof {P}') not in ('', lama) and ('state=PLAYING' in sesi() or 'state=3' in sesi()) and 'Lagu C' in sesi() or None, 40))
     buka()
     cek('halaman tahu lagunya', tunggu(lambda: js("/Lagu C/.test(lagu()||'')&&!PUTAR.paused"), 25))
+    catat(adb('uptime') + adb('top -b -n 1 -m 9 | tail -10'))
+    a = time.time()
+    cek('halaman tidak macet', js('1+1') == 2)
+    catat('  jawaban halaman', round(time.time() - a, 1), 'detik')
     js("setM().layarMati=false;simpan();titipAntre()")
     time.sleep(1)
     adb('input keyevent 223')
