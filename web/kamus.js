@@ -2372,6 +2372,26 @@ const KAMUS = {
 "Spotify tidak bisa dibuka.": "Could not open Spotify.",
 "Spotify belum memutar lagu.": "Spotify is not playing anything.",
 "Setelannya tidak bisa dibuka.": "Could not open the settings.",
-"Play Store tidak bisa dibuka.": "Could not open the Play Store."
+"Play Store tidak bisa dibuka.": "Could not open the Play Store.",
+"Untuk": "For",
+"Untuk kartu": "For card",
+"Tanpa kartu": "No card",
+"Tanpa keterangan": "No description",
+"Jadwal jam kerja": "Work schedule",
+"Pilih catatan yang mau dipindahkan.": "Choose the entries to move.",
+"Tidak ada waktu tanpa keterangan.": "There is no time without a description.",
+"Pindahkan ke": "Move to",
+"Pindahkan": "Move",
+"Pilih catatannya dulu.": "Choose the entries first.",
+"Pilih kartunya dulu.": "Choose the card first.",
+"Dipakai untuk apa minggu ini": "What it was used for this week",
+"Belum ada waktu di kartu ini.": "No time on this card yet.",
+"Pindahkan waktu ke sini": "Move time here",
+"Tidak ada fokus yang bisa diubah.": "There is no focus session to change.",
+"{0} dipilih, {1}": "{0} selected, {1}",
+"{0} dipindahkan ke {1}.": "{0} moved to {1}.",
+"Pindahkan ke {0}": "Move to {0}",
+"Ada {0} tanpa keterangan dalam 30 hari terakhir.": "There is {0} without a description in the last 30 days.",
+"Mulai {0}": "Started {0}"
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;

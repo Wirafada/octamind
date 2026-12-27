@@ -150,6 +150,10 @@ details summary{min-height:44px;display:flex;align-items:center;color:#a3a3a3;fo
 .dat,.dla{position:absolute;overflow:visible;fill:none;stroke:var(--ln);stroke-width:1.5}.dla{background:radial-gradient(circle,var(--lt) 20%,var(--dw2) 72%)}.dat{background:radial-gradient(circle,var(--dw) 26%,var(--dw2) 70%)}.dat .cah{fill:#fff;fill-opacity:.42;stroke:none}.dla{clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%)}
 .lr.kos .lrm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 .spg{display:grid;place-items:center;width:100%}.spg svg{width:132px;height:132px}
+/* rincian waktu per bidang */
+.bk3{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 0 0 28px;border:0;border-radius:10px;background:none;color:#c9c9c9;text-align:left;font-size:15px;font-variant-numeric:tabular-nums}.bk3:hover:not(:disabled){background:#1a1a1a}.bk3:disabled{opacity:1;cursor:default}.bk3 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk3 b{font-weight:500}.bk3 small{min-width:44px;text-align:right;font-size:14px;color:#a3a3a3}.rcb .bk3{padding-left:0}
+.pdh{display:grid;max-height:min(46vh,380px);overflow:auto}.pdh label{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid #2e2e2e;font-variant-numeric:tabular-nums}.pdh label span{flex:1;min-width:0;display:grid}.pdh label small{color:#a3a3a3;font-size:13px}.pdh label b{font-weight:500}
+.utk{display:flex;align-items:center;justify-content:center;gap:10px;color:#a3a3a3}.utk select{max-width:min(320px,70vw)}
 /* tugas */
 :is(#hal,#uang,#to,#jti,#lh) .td3{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0;flex:1;min-height:0;border:1px solid #2e2e2e;border-radius:26px;background:#0a0a0a;overflow:hidden}
 :is(#hal,#uang,#to,#jti,#lh) .td3.dua{grid-template-columns:236px minmax(0,1fr) minmax(300px,372px)}

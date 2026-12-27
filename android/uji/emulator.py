@@ -223,6 +223,8 @@ def utama():
     cek('fokus mulai', tunggu(lambda: js('!!kerja')))
     time.sleep(1)
     gambar('3-fokus')
+    js("kirim('untuk',{bidang:'kerja',nama:'Gambar uji',kartu:'gu1'})")
+    cek('fokus diberi keterangan', tunggu(lambda: js("kerja&&kerja.nama==='Gambar uji'&&kerja.kartu==='gu1'&&kerja.bidang==='kerja'")))
     js("kirim('jeda')")
     cek('fokus dijeda', tunggu(lambda: js('!!(kerja&&kerja.jeda)')))
     x1 = js('waktuFokus()'); time.sleep(3)

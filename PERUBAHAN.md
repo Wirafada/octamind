@@ -1,3 +1,4 @@
-- Tab Spotify di halaman Musik. Tempel tautan playlist sekali, lalu buka dengan satu ketukan. Album, penyanyi, dan podcast juga bisa.
-- Daftarnya ikut tersinkron ke HP dan web.
-- Di aplikasi HP, lagu Spotify yang sedang diputar tampil di OCTAMind dan bisa dijeda, dilanjutkan, atau diganti dari sana.
+- Diperbaiki: fokus yang dimulai dari kartu galeri di laptop sekarang tercatat di kartu itu. Sebelumnya hanya masuk ke bidangnya.
+- Di halaman Fokus, pilih untuk apa waktunya dipakai. Bisa juga diganti selama fokus berjalan.
+- Halaman Waktu merinci isi setiap bidang: per kartu, per kegiatan, dan yang tanpa keterangan.
+- Waktu lama yang tanpa keterangan bisa dipindahkan ke kartunya, dan bisa diurungkan.
