@@ -328,7 +328,7 @@ def utama():
     with wave.open('hasil/Nada Uji.wav', 'wb') as f:
         f.setparams((1, 2, 8000, 0, 'NONE', ''))
         f.writeframes(b''.join(struct.pack('<h', int(6000 * math.sin(x * 0.26))) for x in range(8000 * 60)))
-    for nama, lama in (('Lagu A', 14), ('Lagu B', 14), ('Lagu C', 60)):
+    for nama, lama in (('Lagu A', 14), ('Lagu B', 14), ('Lagu C', 200)):
         with wave.open(f'hasil/{nama}.wav', 'wb') as f:
             f.setparams((1, 2, 8000, 0, 'NONE', ''))
             f.writeframes(b''.join(struct.pack('<h', int(6000 * math.sin(x * 0.26))) for x in range(8000 * lama)))
@@ -354,13 +354,25 @@ def utama():
     cek('lagu A berjalan', tunggu(lambda: js('PUTAR.pos>1&&!PUTAR.paused')))
     adb('input keyevent 223')
     cek('layar mati', tunggu(lambda: 'mWakefulness=Awake' not in adb('dumpsys power')))
-    a = time.time()
-    baru = tunggu(lambda: re.search(r'Lagu [BC]', sesi()), 30)
-    if not baru:
-        catat(sesi(), adb('dumpsys power | grep -i "wake\\|doz" | head -30'))
-    catat(adb('uptime') + adb('top -b -n 1 -m 9 | tail -10'))
-    catat('  pindah setelah', round(time.time() - a), 'detik, layar', 'nyala' if 'mWakefulness=Awake' in adb('dumpsys power') else 'mati')
-    cek('lagu berikutnya jalan saat layar mati', baru)
+    # layar dijaga tetap mati: kalau dinyalakan pemberitahuan lain, dimatikan lagi dan tidak dihitung
+    def mati():
+        return 'mWakefulness=Awake' not in adb('dumpsys power')
+    def posisi():
+        m = re.search(r'state=(?:PLAYING\(3\)|3), position=(\d+).*?updated=(\d+)', sesi())
+        return int(m.group(1)) if m else -1
+    bukti, akhir = [], time.time() + 90
+    while time.time() < akhir and len(bukti) < 3:
+        if not mati():
+            adb('input keyevent 223')
+            time.sleep(1)
+            bukti = []
+            continue
+        x, y = sesi(), posisi()
+        if re.search(r'Lagu [BC]', x) and y >= 0 and mati() and (not bukti or y != bukti[-1]):
+            bukti.append(y)
+        time.sleep(2)
+    catat('  posisi selama layar mati:', bukti)
+    cek('lagu berikutnya jalan saat layar mati', len(bukti) == 3)
     adb('input keyevent 224')
     adb('wm dismiss-keyguard')
     buka()
