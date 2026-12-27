@@ -300,7 +300,7 @@ def utama():
     time.sleep(1)
     js('mulaiPutar(s.putar[0])')
     time.sleep(15)
-    catat('pemutar:', js('JSON.stringify({siap:PU.siap,main:PU.main,t:PU.t,judul:PU.judul,n:PU.L.length,pesan:PU.pesan})'))
+    catat('pemutar:', js('JSON.stringify({siap:PU.siap,main:PU.main,t:PU.t,judul:PU.judul,n:jumlahPutar(),pesan:PU.pesan})'))
     gambar('6f-putar')
     js("hentiPutar();setM().tab='lagu';simpan()")
     # alarm
