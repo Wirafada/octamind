@@ -81,6 +81,8 @@ def buka(p='.Utama'):
 
 
 def utama():
+    # Layanan Google di emulator sering memulai ulang di tengah uji, dan Android ikut menutup aplikasi yang sedang memakai fontnya.
+    adb('pm disable-user --user 0 com.google.android.gms')
     adb('settings put global window_animation_scale 0')
     catat(sh('install', '-r', '-g', 'android/app/build/outputs/apk/debug/app-debug.apk'))
     adb('logcat -c')
@@ -358,6 +360,13 @@ def utama():
     buka()
     cek('halaman menyusul lagunya', tunggu(lambda: js("/Lagu [BC]/.test(lagu())&&!PUTAR.paused")))
     gambar('9b-layar-mati')
+    adb('input keyevent 3')
+    time.sleep(7)
+    lama = adb(f'pidof {P}')
+    adb(f'run-as {P} kill -9 {lama}')
+    cek('musik lanjut setelah aplikasi ditutup Android', tunggu(lambda: adb(f'pidof {P}') not in ('', lama) and ('state=PLAYING' in sesi() or 'state=3' in sesi()) and 'Lagu C' in sesi() or None, 40))
+    buka()
+    cek('halaman tahu lagunya', tunggu(lambda: js("/Lagu C/.test(lagu()||'')&&!PUTAR.paused"), 25))
     js("setM().layarMati=false;simpan();titipAntre()")
     time.sleep(1)
     adb('input keyevent 223')
