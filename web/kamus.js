@@ -2334,6 +2334,17 @@ const KAMUS = {
 "Dijeda. Situs dan aplikasi di daftar tahan tetap tertutup. Kalau lewat 1 jam, fokus selesai sendiri.": "Paused. Sites and apps on the block list stay closed. After 1 hour, the focus session ends by itself.",
 "Fokus dijeda.": "Focus paused.",
 "Fokus dilanjutkan.": "Focus resumed.",
-"Jadwal jam kerja tidak bisa dijeda.": "A scheduled work block cannot be paused."
+"Jadwal jam kerja tidak bisa dijeda.": "A scheduled work block cannot be paused.",
+"Saat layar mati": "When the screen is off",
+"Tetap putar": "Keep playing",
+"Lagu dijeda begitu layar mati.": "Music pauses as soon as the screen turns off.",
+"Lagu berikutnya juga jalan sendiri. Kendalinya ada di layar kunci.": "The next song also plays by itself. Controls are on the lock screen.",
+"Tanpa batasan baterai": "No battery limits",
+"Supaya HP tidak menghentikan musik di tengah jalan.": "So the phone does not stop your music midway.",
+"YouTube berhenti kalau layar mati. Supaya tetap jalan, buka playlistnya di YouTube Music dengan akun Premium, atau pakai lagu di perangkat.": "YouTube stops when the screen is off. To keep it playing, open the playlist in YouTube Music with a Premium account, or use songs on this device.",
+"Buka di YouTube Music": "Open in YouTube Music",
+"Redupkan layar": "Dim the screen",
+"Terangkan layar": "Brighten the screen",
+"Redupkan layar membuat layar tetap menyala dengan cahaya paling kecil, jadi musiknya tidak berhenti.": "Dim the screen keeps it on at the lowest brightness, so the music does not stop."
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;
