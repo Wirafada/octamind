@@ -221,6 +221,13 @@ def utama():
     cek('fokus mulai', tunggu(lambda: js('!!kerja')))
     time.sleep(1)
     gambar('3-fokus')
+    js("kirim('jeda')")
+    cek('fokus dijeda', tunggu(lambda: js('!!(kerja&&kerja.jeda)')))
+    x1 = js('waktuFokus()'); time.sleep(3)
+    cek('waktu berhenti saat jeda', x1 == js('waktuFokus()'))
+    gambar('3a-jeda')
+    js("kirim('lanjut')")
+    cek('fokus dilanjutkan', tunggu(lambda: js('!!kerja&&!kerja.jeda&&kerja.dj>2000')))
     adb('am start -n com.android.chrome/com.google.android.apps.chrome.Main')
     js_catur = "kapsul catur tampil saat fokus"
     cek(js_catur, tunggu(lapis, 15))

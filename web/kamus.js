@@ -2048,6 +2048,10 @@ const KAMUS = {
 "Fokus  {0}": "Focus  {0}",
 "Daftar tugas (Ctrl+Alt+T)": "Task list (Ctrl+Alt+T)",
 "OCTAMind Tugas": "OCTAMind Tasks",
+"Jeda atau lanjutkan": "Pause or resume",
+"Dijeda. Ketuk untuk melanjutkan": "Paused. Tap to resume",
+"Lanjutkan fokusnya dulu.": "Resume the focus session first.",
+"{0} sedang dijeda": "{0} is paused",
 "Hanya tampilan yang berganti. Tugas, catatan, dan tulisanmu tetap seperti aslinya.": "Only the interface changes. Your tasks, notes, and writing stay as you wrote them.",
 "Perintah cepat tetap memakai bahasa Indonesia, misalnya \"makan siang 25rb\". Untuk bahasa Inggris, tanya Octa.": "Quick commands still use Indonesian, for example \"makan siang 25rb\". For English, ask Octa.",
 "Bahasa tampilan": "Interface language",
@@ -2322,6 +2326,14 @@ const KAMUS = {
 "Lurus": "Straighten",
 "Berputar sendiri": "Turn by itself",
 "Seret untuk melihat sekeliling, ke atas, dan ke bawah.": "Drag to look around, up, and down.",
-"Ruang museum. Panah kiri dan kanan untuk pindah karya, panah atas dan bawah untuk melihat ke atas dan ke bawah.": "Museum room. Left and right arrows change the work, up and down arrows look up and down."
+"Ruang museum. Panah kiri dan kanan untuk pindah karya, panah atas dan bawah untuk melihat ke atas dan ke bawah.": "Museum room. Left and right arrows change the work, up and down arrows look up and down.",
+"Lanjutkan": "Resume",
+"Dijeda": "Paused",
+"Dijeda.": "Paused.",
+"Dijeda. Kalau lewat 1 jam, fokus selesai sendiri.": "Paused. After 1 hour, the focus session ends by itself.",
+"Dijeda. Situs dan aplikasi di daftar tahan tetap tertutup. Kalau lewat 1 jam, fokus selesai sendiri.": "Paused. Sites and apps on the block list stay closed. After 1 hour, the focus session ends by itself.",
+"Fokus dijeda.": "Focus paused.",
+"Fokus dilanjutkan.": "Focus resumed.",
+"Jadwal jam kerja tidak bisa dijeda.": "A scheduled work block cannot be paused."
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;

@@ -16,7 +16,7 @@
     if ((x = t.match(/^(?:catat(?:an)?|tulis|tambah(?:kan)?\s+catatan)\s*:?\s+(.+)$/i))) return { k: 'catat', i: rapi(x[1]) };
     if ((x = t.match(/^(?:tambah(?:kan)?\s+)?proyek\s*:?\s+(.+)$/i))) return { k: 'proyek', n: rapi(x[1]).slice(0, 30) };
     if ((x = t.match(/^(?:selesai|beres|sudah|centang)\s+(.+)$/i))) return { k: 'selesai', n: x[1] }; if ((x = t.match(/^buka\s+(.+)$/i))) return { k: 'buka', n: x[1] };
-    if (/^(?:ganti\s+(?:ke\s+)?|versi\s+|tampilan\s+)?wallpaper$/.test(k)) return { k: 'gaya', g: 'wallpaper' }; if (/^(?:pengaturan|setelan|atur layar|atur)$/.test(k)) return { k: 'atur' }; if (/^(?:akhiri|berhenti|stop)(?:\s+(?:fokus|kerja|jam kerja))?$/.test(k)) return { k: 'akhiri' };
+    if (/^(?:ganti\s+(?:ke\s+)?|versi\s+|tampilan\s+)?wallpaper$/.test(k)) return { k: 'gaya', g: 'wallpaper' }; if (/^(?:pengaturan|setelan|atur layar|atur)$/.test(k)) return { k: 'atur' }; if (/^(?:jeda|pause)(?:\s+(?:fokus|kerja))?$/.test(k)) return { k: 'jeda' }; if (/^(?:lanjut|lanjutkan|teruskan)(?:\s+(?:fokus|kerja))?$/.test(k)) return { k: 'lanjut' }; if (/^(?:akhiri|berhenti|stop)(?:\s+(?:fokus|kerja|jam kerja))?$/.test(k)) return { k: 'akhiri' };
     if (/(?:berapa|sisa).*(?:hari|lagi)|countdown|hitung mundur/.test(k)) return { k: 'sisa' }; if (/^(?:jam berapa|pukul berapa)/.test(k)) return { k: 'jam' }; if (/^(?:apa|ada apa|rangkum|ringkas|hari ini).*$/.test(k)) return { k: 'rangkum' };
     return { k: 'asing' }; }
   function cari(L, nama, f) { const n = nama.toLowerCase().trim(), A = L.map((x) => [f(x).toLowerCase(), x]); const h = A.find((x) => x[0] === n) || A.find((x) => x[0].startsWith(n)) || A.find((x) => x[0].includes(n)); return h ? h[1] : null; }

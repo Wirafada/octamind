@@ -88,7 +88,7 @@ public class Utama extends Activity {
   private void pesan(JSONObject m) {
     if (w == null) return; String g = null; Data d = Data.ambil(this); switch (m.optString("k")) {
       case "siap": negara(); String h = hal(getIntent()); if (h != null) { setIntent(new Intent()); js("bukaDariHp(" + JSONObject.quote(h) + ")"); } return;
-      case "mulai": g = Fokus.mulai(this, m.optInt("menit"), m.optString("bidang"), m.optString("nama")); break; case "tambah": g = Fokus.tambah(this, m.optInt("menit")); break; case "akhiri": g = Fokus.akhiri(this, m.optString("alasan")); break;
+      case "mulai": g = Fokus.mulai(this, m.optInt("menit"), m.optString("bidang"), m.optString("nama")); break; case "tambah": g = Fokus.tambah(this, m.optInt("menit")); break; case "jeda": g = Fokus.jeda(this, true); break; case "lanjut": g = Fokus.jeda(this, false); break; case "akhiri": g = Fokus.akhiri(this, m.optString("alasan")); break;
       case "terima": d.terima(m.optString("kunci"), Aturan.larik(m, "L")); return; case "alarm": Pengingat.simpan(this, Aturan.larik(m, "L")); return; case "beritahu": Fokus.beritahu(this, m.optString("judul"), m.optString("isi"), "layar"); return; case "coba": Pengingat.tampil(this, m.optString("judul", "Contoh alarm"), m.optString("catatan", "Begini tampilannya")); return;
       case "buka": { String u = m.optString("apa"); if (u.startsWith("https://") || u.startsWith("http://")) buka(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); else js("kabar('Berkas ini hanya ada di laptop.')"); return; }
       case "lepas": if (m.optString("a").equals("mulai")) mulaiLepas(m.optJSONObject("syarat")); else akhirLepas("batal"); return;

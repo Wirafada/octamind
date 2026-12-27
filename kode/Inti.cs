@@ -2,7 +2,7 @@
 using System; using System.Collections; using System.Collections.Generic; using System.Linq; using System.Text.RegularExpressions; using System.Web.Script.Serialization;
 namespace Octa {
   using D = Dictionary<string, object>;
-  public class Kerja { public string Id, Nama, Bidang = ""; public long Mulai, Akhir; public bool Henti; }
+  public class Kerja { public string Id, Nama, Bidang = ""; public long Mulai, Akhir, Jeda, Dj; public bool Henti; public long Pada(long kini) { return Jeda > 0 ? Jeda : kini; } }
   public static class Inti {
     static readonly DateTime E0 = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
     public static long Ms(DateTime lokal) { return (long)(lokal.ToUniversalTime() - E0).TotalMilliseconds; }
@@ -17,8 +17,13 @@ namespace Octa {
     static bool Jam(string t, out TimeSpan h) { return TimeSpan.TryParseExact(t ?? "", @"hh\:mm", null, out h); }
     static List<int> Hari(D o) { return L(o, "hari").Select(x => { try { return Convert.ToInt32(x); } catch { return -1; } }).Where(x => x >= 0 && x < 7).Distinct().ToList(); }
     public static bool Jendela(D j, DateTime hari, out DateTime a, out DateTime b) { TimeSpan m, s; a = b = hari; if (!Jam(T(j, "mulai"), out m) || !Jam(T(j, "selesai"), out s) || m == s || !Hari(j).Contains((int)hari.DayOfWeek)) return false; a = hari.Date + m; b = hari.Date.AddDays(s <= m ? 1 : 0) + s; return true; }
+    // Selama dijeda, jam sesi berhenti di saat jeda dimulai. "dj" adalah jumlah jeda yang sudah lewat.
+    public const long JEDAMAKS = 60 * 60000L; static long Pada(D x, long kini) { var j = N(x, "jeda"); return j > 0 ? j : kini; }
+    static D Sesi(D s) { object v; return s.TryGetValue("sesi", out v) ? v as D : null; }
+    public static string Jeda(D s, long kini) { var x = Sesi(s); if (x == null || N(x, "akhir") <= Pada(x, kini)) return Sekarang(s, kini) == null ? "Tidak ada fokus yang berjalan." : "Jadwal jam kerja tidak bisa dijeda."; if (N(x, "jeda") == 0) x["jeda"] = kini; return null; }
+    public static string Lanjut(D s, long kini) { var x = Sesi(s); if (x == null) return "Tidak ada fokus yang berjalan."; long j = N(x, "jeda"), d = Math.Max(0, kini - j); if (j == 0) return null; x["akhir"] = N(x, "akhir") + d; x["dj"] = N(x, "dj") + d; x["jeda"] = 0; if (N(s, "akhiri") > 0) s["akhiri"] = N(s, "akhiri") + d; return null; }
     public static Kerja Sekarang(D s, long kini) {
-      object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; if (x != null && N(x, "akhir") > kini) return new Kerja { Id = T(x, "id"), Nama = T(x, "nama", "Fokus"), Bidang = T(x, "bidang"), Henti = B(x, "henti"), Mulai = N(x, "mulai"), Akhir = N(x, "akhir") };
+      object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; if (x != null && N(x, "akhir") > Pada(x, kini)) return new Kerja { Jeda = N(x, "jeda"), Dj = N(x, "dj"), Id = T(x, "id"), Nama = T(x, "nama", "Fokus"), Bidang = T(x, "bidang"), Henti = B(x, "henti"), Mulai = N(x, "mulai"), Akhir = N(x, "akhir") };
       var lw = s.TryGetValue("lewat", out v) ? v as D : null; var t = Lokal(kini);
       foreach (var j in LD(s, "jadwal")) { if (!B(j, "aktif") || N(lw, T(j, "id")) > kini) continue; foreach (var g in new[] { 0, -1 }) { DateTime a, b; if (Jendela(j, t.Date.AddDays(g), out a, out b) && a <= t && t < b) return new Kerja { Id = T(j, "id"), Nama = T(j, "nama", "Jam kerja"), Bidang = T(j, "bidang"), Mulai = Ms(a), Akhir = Ms(b) }; } }
       return null; }
@@ -52,14 +57,16 @@ namespace Octa {
     // Menunggu catur dilewati hanya sah selama layarnya tidak ditinggalkan.
     public static bool BatalIzin(D s, string apa, long kini) { var L = LD(s, "izin"); var B = L.Where(i => !(T(i, "apa") == apa && N(i, "buka") > kini)).ToList(); if (B.Count == L.Count) return false; s["izin"] = B.Cast<object>().ToList(); return true; }
     public static long IzinBuka(D s, string apa, long kini) { return LD(s, "izin").Where(i => T(i, "apa") == apa && N(i, "buka") > kini).Select(i => N(i, "buka")).DefaultIfEmpty(0).Min(); }
-    public static string Tambah(D s, int menit, long kini) { object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; if (x == null || N(x, "akhir") <= kini) return "Tidak ada fokus yang berjalan."; if (B(x, "henti")) return null; if (menit < 1 || N(x, "akhir") + menit * 60000L - N(x, "mulai") > 720 * 60000L) return "Paling lama 12 jam."; x["akhir"] = N(x, "akhir") + menit * 60000L; return null; }
+    public static string Tambah(D s, int menit, long kini) { object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; if (x == null || N(x, "akhir") <= Pada(x, kini)) return "Tidak ada fokus yang berjalan."; if (B(x, "henti")) return null; if (menit < 1 || N(x, "akhir") + menit * 60000L - N(x, "mulai") - N(x, "dj") > 720 * 60000L) return "Paling lama 12 jam."; x["akhir"] = N(x, "akhir") + menit * 60000L; return null; }
     // menit = 0 berarti sampai dihentikan, seperti stopwatch. Batasnya 12 jam supaya tidak lupa dimatikan.
     public static string Mulai(D s, int menit, long kini, string bidang = "", string nama = "") { bool henti = menit == 0; if (henti) menit = 720; if (Sekarang(s, kini) != null) return "Jam kerja sudah berjalan."; if (menit < 1 || menit > 720) return "Isi 1 sampai 720 menit."; s["sesi"] = new D { { "id", "" }, { "nama", string.IsNullOrWhiteSpace(nama) ? "Fokus" : nama }, { "bidang", bidang ?? "" }, { "henti", henti }, { "mulai", kini }, { "akhir", kini + menit * 60000L } }; return null; }
-    public static string Akhiri(D s, string alasan, long kini, long tunggu = 300000) { var k0 = Sekarang(s, kini); if (k0 == null) return null; if (k0.Henti) { object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; Waktu(s, x, kini, kini); s["sesi"] = null; s["akhiri"] = 0; return null; } if ((alasan ?? "").Trim().Length < 5) return "Tulis alasannya dulu."; if (N(s, "akhiri") <= kini) s["akhiri"] = kini + tunggu; Catat(s, "akhiri", alasan.Trim(), kini); return null; }
-    static void Waktu(D s, D x, long akhir, long kini) { double n = Math.Round((akhir - N(x, "mulai")) / 60000.0, 1); if (n < 1) return; var W = L(s, "waktu"); W.Add(new D { { "id", "w" + N(x, "mulai").ToString("x") }, { "m", N(x, "mulai") }, { "n", n }, { "b", T(x, "bidang") }, { "j", "fokus" }, { "u", kini } }); s["waktu"] = W; Catat(s, "fokus", ((int)n) + "", kini); }
+    public static string Akhiri(D s, string alasan, long kini, long tunggu = 300000) { var k0 = Sekarang(s, kini); if (k0 == null) return null; if (k0.Henti) { object v; var x = s.TryGetValue("sesi", out v) ? v as D : null; Waktu(s, x, Pada(x, kini), kini); s["sesi"] = null; s["akhiri"] = 0; return null; } if (k0.Jeda > 0) return "Lanjutkan fokusnya dulu."; if ((alasan ?? "").Trim().Length < 5) return "Tulis alasannya dulu."; if (N(s, "akhiri") <= kini) s["akhiri"] = kini + tunggu; Catat(s, "akhiri", alasan.Trim(), kini); return null; }
+    static void Waktu(D s, D x, long akhir, long kini) { double n = Math.Round((akhir - N(x, "mulai") - N(x, "dj")) / 60000.0, 1); if (n < 1) return; var W = L(s, "waktu"); W.Add(new D { { "id", "w" + N(x, "mulai").ToString("x") }, { "m", N(x, "mulai") }, { "n", n }, { "b", T(x, "bidang") }, { "j", "fokus" }, { "u", kini } }); s["waktu"] = W; Catat(s, "fokus", ((int)n) + "", kini); }
     static void Catat(D s, string apa, string isi, long kini) { var R = L(s, "riwayat"); R.Add(new D { { "apa", apa }, { "isi", isi }, { "t", kini } }); if (R.Count > 300) R = R.Skip(R.Count - 300).ToList(); s["riwayat"] = R; }
     // Dipanggil tiap detik. true kalau ada yang berubah.
     public static bool Detak(D s, long kini) { bool u = false; object v; long a = N(s, "akhiri"); var x = s.TryGetValue("sesi", out v) ? v as D : null;
+      // Jeda paling lama satu jam. Setelah itu sesinya ditutup, dan yang tercatat hanya waktu fokusnya.
+      if (x != null && N(x, "jeda") > 0) { if (kini - N(x, "jeda") < JEDAMAKS) return false; Waktu(s, x, N(x, "jeda"), kini); s["sesi"] = null; s["akhiri"] = 0; return true; }
       if (a > 0 && a <= kini) { var k = Sekarang(s, a) ?? Sekarang(s, kini); if (k != null && kini < k.Akhir) { if (x != null && N(x, "akhir") > kini) { Waktu(s, x, a, kini); s["sesi"] = null; x = null; } else { var lw = s.TryGetValue("lewat", out v) && v is D ? new D((D)v) : new D(); lw[k.Id] = k.Akhir; s["lewat"] = lw; } } s["akhiri"] = 0; u = true; }
       if (x != null && N(x, "akhir") <= kini) { Waktu(s, x, N(x, "akhir"), kini); s["sesi"] = null; if (a > 0) s["akhiri"] = 0; u = true; }
       return u; }

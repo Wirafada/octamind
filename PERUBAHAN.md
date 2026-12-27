@@ -1,4 +1,4 @@
-- Museum menjadi ruang segi delapan yang bisa dilihat 360 derajat: ke samping, ke atas, dan ke bawah. Seret, pakai panah, atau roda mouse.
-- Judul dan isi di dinding tidak lagi bertumpuk. Satu dinding untuk satu karya.
-- Tulisan panjang mengecil dan dibagi menjadi beberapa kolom. Yang masih terlalu panjang dipotong rapi, lalu bisa dibuka penuh lewat Lanjut membaca.
-- Di HP, tinggi ruang museum pas dengan layar sehingga tombolnya tidak tertutup menu bawah.
+- Fokus sekarang bisa dijeda. Tekan Jeda di halaman Fokus, atau klik kanan bar hitung mundur lalu pilih Jeda atau lanjutkan.
+- Selama dijeda, waktunya berhenti dan tidak ikut tercatat. Situs dan aplikasi di daftar tahan tetap tertutup.
+- Hitungan 5 menit sebelum fokus berakhir juga bisa dijeda.
+- Jeda paling lama 1 jam. Lewat dari itu, fokus selesai sendiri dan yang tercatat hanya waktu fokusnya.
