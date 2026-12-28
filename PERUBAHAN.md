@@ -1,4 +1,4 @@
-- Diperbaiki: playlist YouTube sekarang sama dengan isi di YouTube. Sebelumnya hanya diperiksa sekali sehari. Sekarang diperiksa saat halamannya dibuka, saat diputar, dan tiap setengah jam. Ada juga tombol Perbarui.
-- Diperbaiki: video tidak lagi berganti sendiri tanpa keterangan. Kalau video yang kamu pilih ditolak YouTube, pemutarnya berhenti dan memberi pilihan Lewati atau Buka di YouTube.
-- Video yang tidak boleh diputar di luar YouTube dikumpulkan di daftar tersendiri dan tidak masuk antrean.
-- Video yang ditambah atau dihapus di YouTube ikut berubah tanpa memutus yang sedang diputar.
+- "Utang poin" menjadi Total sesi: jumlah sesi yang sudah kamu selesaikan. 1 sesi = 30 menit. Saldo poin tidak berubah.
+- Ada Sesi minggu ini, dihitung dari waktu produktif. Targetnya 80 sesi dan bisa diubah.
+- Target tiap kategori dan total sesi bertambah sendiri dari fokus. Pilih kategorinya di halaman Fokus, atau tekan Mulai di Total sesi.
+- Waktu lama bisa dipindahkan ke kategori, dan kartu galeri bisa ikut dihitung ke satu kategori.
