@@ -76,8 +76,14 @@ def depan():
 
 
 def bingkai(judul):
-    m = re.search(r'Window\{[^}]*' + judul + r'\}:.*?[^a-zA-Z]frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', adb('dumpsys window windows'), re.S)
-    return tuple(map(int, m.groups())) if m else (0, 0, 0, 0)
+    """Letak jendela melayang menurut Android. Formatnya berbeda antar versi, jadi dicari di dalam bagiannya sendiri."""
+    for x in re.split(r'\n\s*(?=Window #\d+ Window\{)', adb('dumpsys window windows')):
+        if judul in x.split('\n')[0]:
+            m = re.search(r'(?<![a-zA-Z])m?[fF]rame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', x)
+            if m:
+                return tuple(map(int, m.groups()))
+            catat('  jendela:', x[:1500])
+    return (0, 0, 0, 0)
 
 
 def usap(a, b, c, d):
@@ -187,6 +193,8 @@ def utama():
     cek('bar waktu tampil', tunggu(lapis, 15))
     gambar('6e2-bar')
     a = bingkai('OCTAMind catur')
+    if a[3] == 0:
+        catat('  daftar:', '\n'.join(q for q in adb('dumpsys window windows').split('\n') if 'Window #' in q or 'OCTAMind' in q)[:1500])
     usap((a[0] + a[2]) // 2, (a[1] + a[3]) // 2, 200, 700)
     b = bingkai('OCTAMind catur')
     cek(f'kapsul bisa digeser {a} {b}', a[3] > a[1] and abs((b[1] + b[3]) // 2 - 700) < 80 and b[0] >= 0 and b[0] < a[0])
