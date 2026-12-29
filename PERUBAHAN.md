@@ -1,3 +1,1 @@
-- Fokus belajar bahasa Jepang sekarang bisa dihentikan kapan saja, tanpa alasan dan tanpa menunggu 5 menit. Menit yang sudah berjalan tetap dihitung.
-- Setelah berhenti, fokus untuk pelajaran lain bisa langsung dimulai. Sisa belajar bahasanya bisa dilanjutkan nanti, sebelum membuka YouTube.
-- Fokus lain tetap menunggu 5 menit kalau diakhiri lebih awal.
+- Diperbaiki: kotak menit sendiri di halaman Fokus dilebarkan, jadi tulisan dan angkanya tidak terpotong lagi.
