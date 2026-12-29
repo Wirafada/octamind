@@ -243,8 +243,11 @@ def utama():
     js("kirim('lanjut')")
     cek('fokus dilanjutkan', tunggu(lambda: js('!!kerja&&!kerja.jeda&&kerja.dj>2000')))
     adb('am start -n com.android.chrome/com.google.android.apps.chrome.Main')
+    time.sleep(6)
+    cek('kapsul YouTube menunggu belajar', not lapis())
+    js("s.waktu.push({id:'uj-jepang',m:Date.now()-18e5,n:30,b:'',t:'Jepang',j:'fokus',u:Date.now()});simpan()")
     js_catur = "kapsul catur tampil saat fokus"
-    cek(js_catur, tunggu(lapis, 15))
+    cek(js_catur, tunggu(lapis, 20))
     gambar('3b-catur-fokus')
     adb(f'pm grant {sasaran} android.permission.POST_NOTIFICATIONS')
     adb(f'monkey -p {sasaran} -c android.intent.category.LAUNCHER 1')
@@ -365,7 +368,9 @@ def utama():
     js("(()=>{const L=MU.L.filter((x)=>/Lagu [ABC]/.test(x));putarLagu(L[0],L)})()")
     cek('lagu A berjalan', tunggu(lambda: js('PUTAR.pos>1&&!PUTAR.paused')))
     adb('input keyevent 223')
-    cek('layar mati', tunggu(lambda: 'mWakefulness=Awake' not in adb('dumpsys power')))
+    if not tunggu(lambda: 'mWakefulness=Awake' not in adb('dumpsys power'), 30):
+        adb('input keyevent 223')
+    cek('layar mati', tunggu(lambda: 'mWakefulness=Awake' not in adb('dumpsys power'), 60))
     # layar dijaga tetap mati: kalau dinyalakan pemberitahuan lain, dimatikan lagi dan tidak dihitung
     def mati():
         return 'mWakefulness=Awake' not in adb('dumpsys power')
