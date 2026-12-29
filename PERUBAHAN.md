@@ -1,4 +1,4 @@
-- "Utang poin" menjadi Total sesi: jumlah sesi yang sudah kamu selesaikan. 1 sesi = 30 menit. Saldo poin tidak berubah.
-- Ada Sesi minggu ini, dihitung dari waktu produktif. Targetnya 80 sesi dan bisa diubah.
-- Target tiap kategori dan total sesi bertambah sendiri dari fokus. Pilih kategorinya di halaman Fokus, atau tekan Mulai di Total sesi.
-- Waktu lama bisa dipindahkan ke kategori, dan kartu galeri bisa ikut dihitung ke satu kategori.
+- Misi harian baru: 30 menit pertama YouTube setiap hari gratis, tanpa jeda dan tanpa catur. Boleh dipakai sedikit-sedikit.
+- Setelah itu, YouTube baru bisa dibuka lagi kalau sudah belajar bahasa Jepang 30 menit hari itu. Jeda atau catur tetap berlaku seperti biasa.
+- Belajarnya boleh dicicil. Kemajuannya terlihat di Tugas hari ini, di halaman Fokus, dan di layar penutup YouTube, lengkap dengan tombol untuk mulai.
+- Menit gratis dan menit belajar dihitung bersama di laptop dan HP. Angkanya bisa diatur di halaman Fokus, bagian Misi harian.

@@ -123,7 +123,7 @@ def utama():
     cek('catur tidak bisa dimatikan langsung', json.loads(adb(f'run-as {P} cat files/data.json')).get('syarat', {}).get('aktif', True))
     adb(f'am force-stop {P}')
     d = json.loads(adb(f'run-as {P} cat files/data.json'))
-    d['syarat'] = {'aktif': True, 'tunda': 1, 'untuk': ['YouTube']}
+    d['syarat'] = {'aktif': True, 'tunda': 1, 'untuk': ['YouTube'], 'gratis': 0, 'belajar': {'aktif': False}}
     open('hasil/data-uji.json', 'w').write(json.dumps(d))
     sh('push', 'hasil/data-uji.json', '/data/local/tmp/data-uji.json')
     adb('chmod 644 /data/local/tmp/data-uji.json')
@@ -206,6 +206,20 @@ def utama():
     cek('rekap catur', js("(Object.values(s.caturHari||{})[0]||[0,0])[1]>=30"))
     gambar('6e4-prodigi')
     buka()
+    # misi harian: tanpa menit gratis dan belum belajar, YouTube tetap tertutup walaupun caturnya lunas
+    js("s.syarat={...s.syarat,belajar:{aktif:true,menit:30,nama:'Jepang'}};simpan()")
+    time.sleep(1)
+    js("kirim('catur',{a:'buka'})")
+    cek('layar belajar tampil', tunggu(lambda: 'LayarTahan' in depan(), 15))
+    time.sleep(1)
+    gambar('6h-belajar')
+    ketuk('Mulai belajar')
+    time.sleep(2)
+    buka()
+    cek('fokus belajar berjalan', tunggu(lambda: js("!!(kerja&&/Jepang/.test(kerja.nama))")))
+    js("kirim('akhiri',{alasan:'uji selesai'})")
+    cek('fokus belajar berakhir', tunggu(lambda: js("!kerja"), 90) or js("s.akhiri>0"))
+    adb(f'run-as {P} cat files/milik.json')
     lepas = "kirim('lepas',{a:'mulai',syarat:{...s.syarat,aktif:false}})"
     js(lepas)
     time.sleep(3)
