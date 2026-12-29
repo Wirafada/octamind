@@ -62,6 +62,11 @@ def js(t):
     return r['result'].get('value')
 
 
+def halaman():
+    js('1')
+    return len([x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=40)) if x['url'].startswith('https://octa.lokal/hp')])
+
+
 def ketuk(t):
     adb('uiautomator dump /sdcard/u.xml')
     m = re.search(r'text="' + t + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', adb('cat /sdcard/u.xml'))
@@ -192,14 +197,6 @@ def utama():
     cek('waktu hiburan berjalan', len(bar()) == 1)
     cek('bar waktu tampil', tunggu(lapis, 15))
     gambar('6e2-bar')
-    a = bingkai('OCTAMind catur')
-    if a[3] == 0:
-        catat('  daftar:', '\n'.join(q for q in adb('dumpsys window windows').split('\n') if 'Window #' in q or 'OCTAMind' in q)[:1500])
-    usap((a[0] + a[2]) // 2, (a[1] + a[3]) // 2, 200, 700)
-    b = bingkai('OCTAMind catur')
-    catat(adb('logcat -d -s octa-jaga')[-1800:])
-    cek(f'kapsul bisa digeser {a} {b}', a[3] > a[1] and abs((b[1] + b[3]) // 2 - 700) < 80 and b[0] >= 0 and b[0] < a[0])
-    usap((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, (a[0] + a[2]) // 2, (a[1] + a[3]) // 2)
     buka()
     js("bukaDariHp('fokus')")
     cek('hitung mundur di halaman fokus', tunggu(lambda: js("!!document.querySelector('.ntw')")))
@@ -214,6 +211,16 @@ def utama():
     cek('kapsul catur tampil', tunggu(lapis, 30))
     time.sleep(2)
     gambar('6b-catur')
+    a = bingkai('OCTAMind catur')
+    usap((a[0] + a[2]) // 2, (a[1] + a[3]) // 2, 300, 1100)
+    b = bingkai('OCTAMind catur')
+    time.sleep(3)
+    c = bingkai('OCTAMind catur')
+    cek(f'kapsul bisa digeser {a} {b}', a[3] > a[1] and abs((b[1] + b[3]) // 2 - 1100) < 80 and b[0] >= 0 and b[0] < a[0])
+    cek(f'kapsul tetap tampil {c}', c[3] > 0 and abs(c[1] - b[1]) < 10)
+    gambar('6b2-digeser')
+    catat(adb('logcat -d -s octa-jaga')[-900:])
+    usap((c[0] + c[2]) // 2, (c[1] + c[3]) // 2, (a[0] + a[2]) // 2, (a[1] + a[3]) // 2)
     catat('  pelayanan:', adb('dumpsys accessibility | grep -i "bound services" -A2')[:300])
     buka()
     cek('halaman hitung mundur', tunggu(lambda: js("bukaDariHp('fokus');caturKini.aktif&&!!document.getElementById('cw')")))
@@ -428,6 +435,13 @@ def utama():
     adb('input keyevent 4')
     time.sleep(2)
     cek('Kembali tidak menutup layar utama', P in depan())
+    cek(f'hanya satu halaman yang hidup {halaman()}', halaman() == 1)
+    adb('am start -a android.settings.SETTINGS')
+    time.sleep(2)
+    buka()
+    time.sleep(3)
+    cek(f'dibuka dari ikon, tetap satu {halaman()}', halaman() == 1 and P in depan() and js("halKini==='layar'"))
+    gambar('10f-ikon')
     js("kirimHp({k:'luncur',p:'com.android.settings'})")
     cek('aplikasi dibuka dari halaman', tunggu(lambda: 'settings' in depan(), 15))
     buka()
