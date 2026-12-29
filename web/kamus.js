@@ -2464,6 +2464,8 @@ const KAMUS = {
 "Menit gratis": "Free minutes",
 "Wajib belajar bahasa": "Require language study",
 "Menit belajar": "Study minutes",
-"Isi {0} sampai {1} menit.": "Enter {0} to {1} minutes."
+"Isi {0} sampai {1} menit.": "Enter {0} to {1} minutes.",
+"Belajar bahasa {0} dihentikan. Menitnya tetap dihitung.": "{0} study stopped. The minutes still count.",
+"Boleh berhenti kapan saja untuk belajar hal lain. Menitnya tetap dihitung.": "Stop any time to study something else. The minutes still count."
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;

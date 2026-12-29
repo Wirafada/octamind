@@ -1,4 +1,3 @@
-- Misi harian baru: 30 menit pertama YouTube setiap hari gratis, tanpa jeda dan tanpa catur. Boleh dipakai sedikit-sedikit.
-- Setelah itu, YouTube baru bisa dibuka lagi kalau sudah belajar bahasa Jepang 30 menit hari itu. Jeda atau catur tetap berlaku seperti biasa.
-- Belajarnya boleh dicicil. Kemajuannya terlihat di Tugas hari ini, di halaman Fokus, dan di layar penutup YouTube, lengkap dengan tombol untuk mulai.
-- Menit gratis dan menit belajar dihitung bersama di laptop dan HP. Angkanya bisa diatur di halaman Fokus, bagian Misi harian.
+- Fokus belajar bahasa Jepang sekarang bisa dihentikan kapan saja, tanpa alasan dan tanpa menunggu 5 menit. Menit yang sudah berjalan tetap dihitung.
+- Setelah berhenti, fokus untuk pelajaran lain bisa langsung dimulai. Sisa belajar bahasanya bisa dilanjutkan nanti, sebelum membuka YouTube.
+- Fokus lain tetap menunggu 5 menit kalau diakhiri lebih awal.

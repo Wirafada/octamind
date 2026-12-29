@@ -43,10 +43,17 @@ final class Aturan {
   static String namaBelajar(JSONObject y) { String t = anak(y, "belajar").optString("nama").trim(); return t.isEmpty() ? "Jepang" : t; }
   private static boolean samaBelajar(String t, String nama) { t = t.toLowerCase(Locale.ROOT); nama = nama.toLowerCase(Locale.ROOT); return t.contains(nama) || (nama.equals("jepang") && (t.contains("japan") || t.contains("nihongo") || t.contains("jlpt"))); }
   private static double hariC(JSONObject m, String t, String n, String tgl) { JSONObject c = anak(m, "catur"); return c.optString(t).equals(tgl) ? c.optDouble(n, 0) : 0; }
-  private static double belajarSini(JSONObject s, JSONObject m, String t) {
-    String nama = namaBelajar(anak(s, "syarat")); java.util.Set<String> B = new java.util.HashSet<>(), G = new java.util.HashSet<>(), id = new java.util.HashSet<>(); JSONArray L = larik(s, "bidang"); for (int i = 0; i < L.length(); i++) { JSONObject x = L.optJSONObject(i); if (x != null && samaBelajar(x.optString("n"), nama)) B.add(x.optString("id")); }
+  private interface Saring { boolean cocok(String t, String b, String g); }
+  private static Saring saring(JSONObject s) {
+    String nama = namaBelajar(anak(s, "syarat")); java.util.Set<String> B = new java.util.HashSet<>(), G = new java.util.HashSet<>(); JSONArray L = larik(s, "bidang"); for (int i = 0; i < L.length(); i++) { JSONObject x = L.optJSONObject(i); if (x != null && samaBelajar(x.optString("n"), nama)) B.add(x.optString("id")); }
     L = larik(s, "sistem"); for (int i = 0; i < L.length(); i++) { JSONObject x = L.optJSONObject(i); if (x == null || !"utang".equals(x.optString("c")) || x.optBoolean("hapus") || !samaBelajar(x.optString("n"), nama)) continue; JSONArray K = larik(x, "kt"); for (int k = 0; k < K.length(); k++) G.add(K.optString(k)); }
-    double n = 0; for (JSONArray W : new JSONArray[] {larik(s, "waktu"), larik(m, "selesai")}) for (int i = 0; i < W.length(); i++) { JSONObject w = W.optJSONObject(i); if (w == null || !id.add(w.optString("id")) || w.optBoolean("hapus") || !"fokus".equals(w.optString("j", "fokus")) || !tgl(w.optLong("m"), 0).equals(t)) continue; if (samaBelajar(w.optString("t"), nama) || B.contains(w.optString("b")) || G.contains(w.optString("g"))) n += w.optDouble("n", 0); } return n;
+    return (t, b, g) -> samaBelajar(t, nama) || B.contains(b) || G.contains(g);
+  }
+  /** Fokus belajar bahasa boleh berhenti kapan saja, karena belajarnya memang dicicil. Tandanya hilang kalau sesinya dipakai untuk hal lain. */
+  static boolean luwes(JSONObject s, String nama, String bidang, String kartu) { return syaratCatur(s) && wajibMenit(anak(s, "syarat")) > 0 && saring(s).cocok(nama == null ? "" : nama, bidang == null ? "" : bidang, kartu == null ? "" : kartu); }
+  static void tandaiLuwes(JSONObject s, JSONObject m, boolean baru) { JSONObject k = m.optJSONObject("sesi"); if (k != null) isi(k, "luwes", (baru || k.optBoolean("luwes")) && luwes(s, k.optString("nama"), k.optString("bidang"), k.optString("kartu"))); }
+  private static double belajarSini(JSONObject s, JSONObject m, String t) {
+    Saring f = saring(s); java.util.Set<String> id = new java.util.HashSet<>(); double n = 0; for (JSONArray W : new JSONArray[] {larik(s, "waktu"), larik(m, "selesai")}) for (int i = 0; i < W.length(); i++) { JSONObject w = W.optJSONObject(i); if (w == null || !id.add(w.optString("id")) || w.optBoolean("hapus") || !"fokus".equals(w.optString("j", "fokus")) || !tgl(w.optLong("m"), 0).equals(t)) continue; if (f.cocok(w.optString("t"), w.optString("b"), w.optString("g"))) n += w.optDouble("n", 0); } return n;
   }
   static double belajar(JSONObject s, JSONObject m, long kini) { String t = tgl(kini, 0); return Math.max(belajarSini(s, m, t), hariC(m, "jt", "jn", t)); }
   static int sisaBelajar(JSONObject s, JSONObject m, long kini) { return !syaratCatur(s) ? 0 : (int) Math.ceil(Math.max(0, wajibMenit(anak(s, "syarat")) - belajar(s, m, kini))); }
