@@ -542,6 +542,7 @@ except Exception as e:
     import traceback
     catat(traceback.format_exc())
     gambar('galat')
+    catat('\n'.join(adb('logcat -d -b crash').split('\n')[:60]))
     catat('\n'.join(x for x in adb('logcat -d').split('\n') if 'AndroidRuntime' in x or 'octa' in x.lower())[-6000:])
     jumlah[1] += 1
 catat('alasan berhenti:\n' + '\n'.join(x.strip()[:220] for x in adb(f'dumpsys activity exit-info {P}').split('\n') if 'reason=' in x or 'description=' in x or 'timestamp=' in x)[:4000])
