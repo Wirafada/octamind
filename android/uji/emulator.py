@@ -540,6 +540,15 @@ def utama():
     adb('wm dismiss-keyguard')
     buka()
     js("setM().layarMati=true;simpan();jeda()")
+    # dibuka dan ditutup berkali-kali
+    for _ in range(10):
+        adb(f'am force-stop {P}')
+        adb(f'am start -W -n {P}/.Utama')
+        time.sleep(2)
+    rusak = [x for x in adb('logcat -d -b crash').split('\n') if P in x]
+    cek('dibuka 10 kali tanpa berhenti', not rusak)
+    if rusak:
+        catat('\n'.join(adb('logcat -d -b crash').split('\n')[:60]))
     # data awet
     adb(f'am force-stop {P}')
     buka()

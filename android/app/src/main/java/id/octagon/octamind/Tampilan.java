@@ -38,7 +38,7 @@ final class Tampilan {
     v.setOnTouchListener((x, m) -> { switch (m.getActionMasked()) {
       case android.view.MotionEvent.ACTION_DOWN: a[0] = m.getRawX(); a[1] = m.getRawY(); k[0] = false; k[1] = g.mulai(); return false;
       case android.view.MotionEvent.ACTION_MOVE: if (!k[1]) return false; if (!k[0]) { if (Math.hypot(m.getRawX() - a[0], m.getRawY() - a[1]) < batas) return false; k[0] = true; android.view.MotionEvent b = android.view.MotionEvent.obtain(m); b.setAction(android.view.MotionEvent.ACTION_CANCEL); x.onTouchEvent(b); b.recycle(); } g.ke(Math.round(m.getRawX() - a[0]), Math.round(m.getRawY() - a[1])); return true;
-      case android.view.MotionEvent.ACTION_UP: case android.view.MotionEvent.ACTION_CANCEL: if (!k[0]) return false; k[0] = false; g.lepas(); return true;
+      case android.view.MotionEvent.ACTION_UP: case android.view.MotionEvent.ACTION_CANCEL: if (!k[0]) return false; k[0] = false; if (m.getActionMasked() == android.view.MotionEvent.ACTION_UP) g.ke(Math.round(m.getRawX() - a[0]), Math.round(m.getRawY() - a[1])); g.lepas(); return true;
       default: return k[0]; } });
   }
   static android.content.SharedPreferences letak(Context c) { return c.getSharedPreferences("letak", Context.MODE_PRIVATE); }
