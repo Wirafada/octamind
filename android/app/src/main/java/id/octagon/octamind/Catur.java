@@ -16,8 +16,8 @@ final class Catur {
   private Catur() {}
   static volatile long n; static volatile boolean siap, main; static volatile String hibur = ""; private static TextView v; private static String isi = ""; private static long lalu;
   private static boolean aktif(Data d, long t) { return Aturan.syaratCatur(d.s) && !Aturan.terbuka(d.s, d.m, t) && n > 0 && t - n < 600000; }
-  private static boolean bisaBuka(Data d, long t) { return siap && Aturan.terbuka(d.s, d.m, t) && Aturan.sudah(d.s, d.m, t) && d.m.optJSONObject("sesi") == null; }
-  private static boolean tunggu(Data d, long t) { return siap && Aturan.terbuka(d.s, d.m, t) && Aturan.sudah(d.s, d.m, t) && d.m.optJSONObject("sesi") != null; }
+  private static boolean bisaBuka(Data d, long t) { return siap && Aturan.bisa(d.s, d.m, t) && d.m.optJSONObject("sesi") == null; }
+  private static boolean tunggu(Data d, long t) { return siap && Aturan.bisa(d.s, d.m, t) && d.m.optJSONObject("sesi") != null; }
   static JSONObject keadaan(Data d, long t) { JSONObject o = new JSONObject(); double sisa = Aturan.sisaCatur(d.m); Aturan.isi(o, "aktif", aktif(d, t)); Aturan.isi(o, "siap", bisaBuka(d, t)); Aturan.isi(o, "main", false); Aturan.isi(o, "sisa", Math.ceil(sisa)); Aturan.isi(o, "penuh", Math.max(1, sisa + Aturan.anak(d.m, "catur").optDouble("detik", 0))); Aturan.isi(o, "nama", Aturan.untukCatur(d.s)); return o; }
   private static void jalankan(Context c, Intent i) { try { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (RuntimeException e) { Fokus.beritahu(c, Bahasa.t(c, "Tidak bisa dibuka"), Bahasa.t(c, "Buka lewat browser."), "fokus"); } }
   static void mulai(Context c) { n = System.currentTimeMillis(); siap = false; Intent i = c.getPackageManager().getLaunchIntentForPackage("com.chess"); jalankan(c, i != null ? i : new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.chess.com/play"))); }
