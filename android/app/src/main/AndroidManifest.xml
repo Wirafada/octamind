@@ -28,6 +28,10 @@
     <activity android:name=".Utama" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale">
       <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
     </activity>
+    <!-- Layar utama HP: mati sampai dipilih di halaman Atur. -->
+    <activity-alias android:name=".Beranda" android:targetActivity=".Utama" android:exported="true" android:enabled="false" android:label="OCTAMind">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+    </activity-alias>
     <activity-alias android:name=".IzinSehat" android:targetActivity=".Utama" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
       <intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE" /><category android:name="android.intent.category.HEALTH_PERMISSIONS" /></intent-filter>
     </activity-alias>
