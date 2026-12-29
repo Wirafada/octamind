@@ -1,1 +1,4 @@
-- Diperbaiki: kotak menit sendiri di halaman Fokus dilebarkan, jadi tulisan dan angkanya tidak terpotong lagi.
+- Misi harian sekarang berurutan: bahasa Jepang 30 menit, speaking Inggris 30 menit, lalu menggambar 1 jam.
+- Setiap misi yang selesai langsung membuka YouTube 30 menit, tanpa jeda dan tanpa catur.
+- Setelah semua misi selesai, belajar 30 menit lagi menambah 10 menit, dan menggambar 1 jam menambah 30 menit.
+- Fokus untuk ketiga misi bisa dihentikan kapan saja. Menitnya tetap dihitung.
