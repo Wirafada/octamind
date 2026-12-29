@@ -49,7 +49,8 @@ public class LayarTahan extends Activity {
     if (usai) { finish(); return; } if (buka > n) { pesan.setText(Bahasa.t(this, "catur".equals(jenis) ? "Tetap di layar ini. Kalau kamu pindah, hitungannya batal" : "Izin khusus terbuka dalam")); besar.setText(Bahasa.t(this, Tampilan.jam(buka - n))); } else if (sampai > 0) besar.setText(Bahasa.t(this, Tampilan.jam(sampai - n))); else besar.setText(Bahasa.t(this, sampai < 0 ? -sampai + " menit" : "")); besar.setTextSize(besar.length() > 6 ? 56 : 72); h.postDelayed(tik, 1000);
   }
   /** Menunggu catur dilewati hanya dihitung selama layar ini tidak ditinggalkan. */
-  @Override protected void onPause() { super.onPause(); if (!"catur".equals(jenis) || apa == null) return; Data d = Data.ambil(this); synchronized (d) { Aturan.batalIzin(d.m, apa, System.currentTimeMillis()); d.simpanM(); } if (z0 != null) z0.setVisibility(View.VISIBLE); }
+  @Override protected void onResume() { super.onResume(); Tampilan.maju(); }
+  @Override protected void onPause() { super.onPause(); Tampilan.mundur(); if (!"catur".equals(jenis) || apa == null) return; Data d = Data.ambil(this); synchronized (d) { Aturan.batalIzin(d.m, apa, System.currentTimeMillis()); d.simpanM(); } if (z0 != null) z0.setVisibility(View.VISIBLE); }
   @SuppressWarnings("deprecation") @Override public void onBackPressed() { pulang(); }
   @Override protected void onDestroy() { h.removeCallbacks(tik); super.onDestroy(); }
 }

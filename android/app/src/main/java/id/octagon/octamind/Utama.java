@@ -61,7 +61,7 @@ public class Utama extends Activity {
     w.addJavascriptInterface(new Jembatan(), "OctaHp"); w.setWebViewClient(new Klien()); w.setWebChromeClient(new Krom()); w.loadUrl(ASAL + "hp.html"); if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::kembali);
   }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String h = hal(i); if (h != null) js("bukaDariHp(" + JSONObject.quote(h) + ")"); else if (i.hasCategory(Intent.CATEGORY_HOME)) js("window.pulangHp&&pulangHp()"); }
-  @Override protected void onResume() { super.onResume(); Tebus.cek(this, 5000); if (pergi > 0 && android.os.SystemClock.elapsedRealtime() - pergi > 60000 && Brankas.ambil(this).kunci()) js("window.kunciHp&&kunciHp()"); Fokus.tutup(this, false); negara(); js("window.kembaliHp&&kembaliHp()"); }
+  @Override protected void onResume() { super.onResume(); Tampilan.maju(); Tebus.cek(this, 5000); if (pergi > 0 && android.os.SystemClock.elapsedRealtime() - pergi > 60000 && Brankas.ambil(this).kunci()) js("window.kunciHp&&kunciHp()"); Fokus.tutup(this, false); negara(); js("window.kembaliHp&&kembaliHp()"); }
   /** Health Connect membuka aplikasi ini untuk menjelaskan pemakaian datanya. Penjelasannya ada di halaman Olahraga. */
   private static String hal(Intent i) { return "android.intent.action.VIEW_PERMISSION_USAGE".equals(i.getAction()) ? "olah" : i.getStringExtra("hal"); }
   // Melonggarkan tantangan catur: tunggu 1 atau 5 menit tanpa meninggalkan aplikasi.
@@ -69,7 +69,7 @@ public class Utama extends Activity {
   private void mulaiLepas(JSONObject b) { Data d = Data.ambil(this); if (b == null) return; synchronized (d) { if (d.m.optJSONObject("sesi") != null) { js("kabar('Selesaikan fokus dulu, lalu ubah aturan ini.')"); return; } if (!Aturan.longgar(Aturan.anak(d.s, "syarat"), b)) { d.syarat(b); return; } } lepas = b; lepasN = android.os.SystemClock.elapsedRealtime(); getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); urusLepas(); }
   private void akhirLepas(String hasil) { if (lepas == null) return; H.removeCallbacks(lepasTik); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); JSONObject b = lepas; lepas = null; if (hasil.equals("selesai")) { Data.ambil(this).syarat(b); js("s.syarat=" + aman(b.toString()) + ";kabar('Aturan catur sudah diubah.')"); } js("lepasMasuk({jalan:false,hasil:'" + hasil + "'})"); }
   private void urusLepas() { if (lepas == null) return; Data d = Data.ambil(this); long penuh; synchronized (d) { penuh = Aturan.tunda(Aturan.anak(d.s, "syarat")) * 60000L; } long sisa = penuh - (android.os.SystemClock.elapsedRealtime() - lepasN); if (sisa <= 0) { akhirLepas("selesai"); return; } js("lepasMasuk({jalan:true,sisa:" + sisa + ",penuh:" + penuh + "})"); H.postDelayed(lepasTik, 500); }
-  private long pergi; @Override protected void onPause() { super.onPause(); pergi = android.os.SystemClock.elapsedRealtime(); akhirLepas("batal"); }
+  private long pergi; @Override protected void onPause() { super.onPause(); Tampilan.mundur(); pergi = android.os.SystemClock.elapsedRealtime(); akhirLepas("batal"); }
   private void kembali() { w.evaluateJavascript("window.mundurHp?mundurHp():false", v -> { if (!"true".equals(v) && !beranda()) moveTaskToBack(true); }); }
   // ---- layar utama HP
   private ComponentName namaBeranda() { return new ComponentName(this, getPackageName() + ".Beranda"); }

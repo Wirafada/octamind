@@ -197,6 +197,7 @@ def utama():
         catat('  daftar:', '\n'.join(q for q in adb('dumpsys window windows').split('\n') if 'Window #' in q or 'OCTAMind' in q)[:1500])
     usap((a[0] + a[2]) // 2, (a[1] + a[3]) // 2, 200, 700)
     b = bingkai('OCTAMind catur')
+    catat(adb('logcat -d -s octa-jaga')[-1800:])
     cek(f'kapsul bisa digeser {a} {b}', a[3] > a[1] and abs((b[1] + b[3]) // 2 - 700) < 80 and b[0] >= 0 and b[0] < a[0])
     usap((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, (a[0] + a[2]) // 2, (a[1] + a[3]) // 2)
     buka()

@@ -19,6 +19,8 @@ import java.util.Locale;
 
 /** Alarm layar penuh dengan bunyi berulang. Berhenti sendiri setelah 3 menit. */
 public class LayarAlarm extends Activity {
+  @Override protected void onResume() { super.onResume(); Tampilan.maju(); }
+  @Override protected void onPause() { super.onPause(); Tampilan.mundur(); }
   private MediaPlayer p; private Vibrator g; private String judul = "", isi = ""; private final Handler h = new Handler(Looper.getMainLooper()); private boolean dijawab;
   @Override protected void onCreate(Bundle b) { super.onCreate(b); getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); susun(); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); susun(); }

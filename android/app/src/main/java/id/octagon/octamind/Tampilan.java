@@ -17,6 +17,12 @@ import android.widget.TextView;
 /** Potongan tampilan hitam putih untuk layar tahan dan alarm. */
 final class Tampilan {
   private Tampilan() {}
+  /** Banyaknya layar OCTAMind yang sedang di depan. */
+  static int tampak;
+  // Aplikasi lain yang terakhir terbuka, menurut penahan. Dikosongkan begitu OCTAMind tampil, supaya tidak dikira masih di sana.
+  static String terbuka = "";
+  static void maju() { tampak++; terbuka = ""; }
+  static void mundur() { tampak = Math.max(0, tampak - 1); }
   static int dp(Context c, float n) { return Math.round(n * c.getResources().getDisplayMetrics().density); }
   static GradientDrawable kotak(Context c, int isi, int garis, float r) { GradientDrawable g = new GradientDrawable(); g.setColor(isi); g.setStroke(dp(c, 1), garis); g.setCornerRadius(dp(c, r)); return g; }
   static TextView teks(Context c, String t, float sp, int warna, boolean tipis) { TextView v = new TextView(c); v.setText(t); v.setTextSize(sp); v.setTextColor(warna); v.setGravity(Gravity.CENTER); v.setTypeface(Typeface.create(tipis ? "sans-serif-light" : "sans-serif", Typeface.NORMAL)); return v; }
