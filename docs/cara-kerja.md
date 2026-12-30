@@ -35,6 +35,15 @@ bash android/susun.sh && ACORN=/letak/node_modules/acorn node alat/bahasa/kembar
 
 `kembar.js` mencari nama fungsi yang dibuat dua kali. Nama yang sama di dua skrip saling menimpa tanpa pesan galat. Kelas CSS juga dipakai bersama, jadi cari dulu sebelum membuat nama baru.
 
+## Manekin Olahraga
+
+`web/raga.js` menggambar, `web/tubuh.js` berisi tubuhnya (dibuat oleh `alat/tubuh`, jangan diubah langsung), `web/olah.js` dan `web/jurus.js` berisi gerakannya.
+
+```bash
+python3 uji/manekin/lihat.py gambar.png "n=4&g=jab:1,squat:1:samping"   # melihat pose
+python3 uji/manekin/lihat.py --ukur kombo4                              # gambar per detik
+```
+
 ## Merilis
 
 1. Kunci bagian **Rilis** di Notion. Hanya satu sesi yang boleh menaikkan nomor versi.
