@@ -1,6 +1,5 @@
-- Baru di Olahraga: 15 peregangan menuju split, dengan tombol untuk menjalankan semuanya berurutan, dan program enam hari.
-- Semua gerakan sekarang digambar sebagai orang utuh, bukan garis. Arah hadap, tekukan sendi, dan posisi tangan terlihat jelas.
-- Setiap gerakan punya gambar posisi 1 dan 2, garis arah gerak, dan tanda otot yang bekerja.
-- Gerakan satu sisi menampilkan sisi kanan dan kiri bergantian, dan gambarnya ikut dibalik.
-- Diperbaiki: tendangan, serangan lutut, shoulder press, dan jumping jack tidak lagi berputar lewat belakang badan.
-- Diperbaiki: susunan kartu di halaman Fokus tidak lagi bolong, dan kotak angkanya sama lebar.
+- Olahraga sekarang memakai manekin tiga dimensi. Geser gambarnya untuk memutar, atau pilih Serong, Depan, Samping, dan Belakang.
+- Sendi berwarna merah muda dan otot yang bekerja berwarna kuning. Tombol Pelankan membuat gerakannya mudah ditiru.
+- 31 gerakan baru: pukulan, tendangan, delapan kombinasi tinju, kelincahan, kuda-kuda, dan peregangan punggung. Nama tiap langkah muncul saat manekin bergerak.
+- Enam sesi siap pakai: Kombinasi tinju, Kelincahan petinju, Daily Hero, Seluruh badan, Dasar bela diri, dan Peregangan punggung. Putaran dan istirahatnya dihitung otomatis.
+- Program baru lima hari: Tinju dan bela diri.
