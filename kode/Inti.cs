@@ -40,7 +40,7 @@ namespace Octa {
       else kena = app.FirstOrDefault(a => string.Equals(Regex.Replace(a.Trim(), @"\.exe$", "", RegexOptions.IgnoreCase), exe, StringComparison.OrdinalIgnoreCase));
       if (kena == null || kini == 0) return kena; return LD(s, "izin").Any(i => T(i, "apa") == kena && N(i, "buka") <= kini && kini < N(i, "tutup")) ? null : kena; }
     // Saat kerja: daftar tahan hanya boleh bertambah, daftar boleh hanya berkurang, jam kerja dan izin tidak berubah dari layar.
-    static readonly string[] Milik = { "sesi", "lewat", "izin", "akhiri", "riwayat", "pakai", "catur", "nonton", "sticky", "stickyHapus", "letak", "jendela" };
+    static readonly string[] Milik = { "sesi", "lewat", "izin", "akhiri", "riwayat", "pakai", "catur", "nonton", "rujuk", "sticky", "stickyHapus", "letak", "jendela" };
     // Alat potret layar sebentar mengambil alih layar. Itu bukan tanda pengguna pindah aplikasi.
     static readonly string[] ALATPOTRET = { "snippingtool", "screenclippinghost", "screensketch", "sharex", "lightshot", "greenshot", "picpick", "flameshot", "snagit32", "snagiteditor", "gyazo", "gyazowin" };
     public static bool Potret(string exe) { return Array.IndexOf(ALATPOTRET, System.IO.Path.GetFileNameWithoutExtension(exe ?? "").ToLowerInvariant()) >= 0; }

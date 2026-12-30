@@ -210,7 +210,7 @@ Lanjutkan fokusnya dulu.	Resume the focus session first.
 Mulai belajar	Start studying
 Belajar bahasa {0} dulu	Study {0} first
 Belajar bahasa {0} dulu.	Study {0} first.
-Sudah {0} dari {1} menit hari ini, boleh dicicil	{0} of {1} minutes today, in any number of sittings
+Sudah {0} dari {1} menit hari ini, boleh dicicil	{0} of {1} minutes done today, in parts is fine
 Sudah {0} dari {1} menit hari ini, boleh dicicil. Jeda atau catur tetap berlaku setelah itu	{0} of {1} minutes today, in any number of sittings. The wait or chess still applies after that
 Gratis. Sisa jatah hari ini {0} menit	Free. {0} minutes left today
 Gratis. Sisa jatah hari ini {0} menit. Setelah itu, belajar bahasa {1} {2} menit lagi	Free. {0} minutes left today. After that, study {1} for {2} more minutes
@@ -231,3 +231,27 @@ Jatah gratis habis. Berikutnya, speaking Inggris {0} menit lagi	Free minutes are
 Jatah gratis habis. Berikutnya, menggambar {0} menit lagi	Free minutes are used up. Next, {0} more minutes of drawing
 Tinggal speaking Inggris {0} menit lagi.	Only {0} more minutes of English speaking to go.
 Tinggal menggambar {0} menit lagi.	Only {0} more minutes of drawing to go.
+Sisa hari ini {0} menit	{0} minutes left today
+Sisa hari ini {0} menit, {1} menit dari catur atau koin	{0} minutes left today, {1} minutes from chess or coins
+Masih ada {0} menit untuk hari ini	{0} minutes still left for today
+Jatah hari ini habis. Berikutnya, belajar bahasa Jepang {0} menit lagi	Today's time is used up. Next, {0} more minutes of Japanese
+Jatah hari ini habis. Berikutnya, speaking Inggris {0} menit lagi	Today's time is used up. Next, {0} more minutes of English speaking
+Jatah hari ini habis. Berikutnya, menggambar {0} menit lagi	Today's time is used up. Next, {0} more minutes of drawing
+Jatah hari ini habis. Berikutnya, belajar 50 menit lagi menambah {0} menit	Today's time is used up. Next, 50 more minutes of study adds {0} minutes
+Jatah hari ini habis.	Today's time is used up.
+Batas {0}% sudah terpakai	The {0}% limit is used up
+Belajar {0} menit hari ini membuka {1} menit. Setiap 50 menit belajar menambah {2} menit	{0} minutes of study today opened {1} minutes. Every 50 minutes of study adds {2} minutes
+Sudah {0} dari {1} menit hari ini, boleh dicicil. Setelah itu terbuka {2} menit	{0} of {1} minutes done today, in parts is fine. After that, {2} minutes open
+Catur 15 menit selesai	15 minutes of chess done
+15 menit hiburan terbuka.	15 minutes of entertainment open.
+Main catur 15 menit	Play chess for 15 minutes
+Untuk kerja	For work
+Menunggu persetujuan untuk kerja	Waiting for work approval
+Pengajuan disetujui	Request approved
+{0} bisa dibuka {1} menit untuk kerja. Waktunya mulai saat dibuka.	{0} can be opened for {1} minutes for work. The time starts when you open it.
+{0}, kerja  {1}	{0}, work  {1}
+Aturan hiburan sudah diubah.	Entertainment rules changed.
+Koin hanya bisa dipakai sekali sehari.	Coins can only be used once a day.
+Batas hiburan sedang mati.	The entertainment limit is off.
+Tulis keperluannya dulu.	Write what it is for first.
+Masih ada pengajuan untuk {0}.	There is still a request for {0}.

@@ -1,2 +1,7 @@
-- Diperbaiki: kapsul waktu tidak lagi menutupi tulisan saat halaman Fokus sedang dibuka. Kapsulnya muncul lagi begitu kamu pindah ke aplikasi lain.
-- Diperbaiki: tulisan menit YouTube di kartu misi sekarang ikut berbahasa Inggris.
+- Baru: batas hiburan 20%. Setelah bonus 30 menit di awal hari, hiburan yang bisa dibuka paling banyak 20% dari menit belajar hari itu, sebanyak apa pun saldo misinya. Belajar 100 menit membuka 20 menit.
+- Batas ini berlaku untuk semua situs dan aplikasi di daftar tahan, dan dihitung bersama dengan HP.
+- Baru: referensi kerja. Tulis keperluan dan berapa menit, tunggu 5 menit, lalu situsnya terbuka. Bisa dipakai saat fokus dan tidak memotong jatah hiburan.
+- Catur sekarang satu banding satu. Main 15 menit membuka 15 menit, di luar batas 20%.
+- Baru: koin. 0,5 poin membuka 15 menit, sekali sehari.
+- Terkunci 1 jam setelah menonton dihapus. Menunggu saja tidak lagi membuka hiburan.
+- Halaman Fokus menampilkan dari mana jatah hiburanmu berasal dan sudah terpakai berapa.
