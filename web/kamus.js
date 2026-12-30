@@ -2949,6 +2949,17 @@ const KAMUS = {
 "Inti": "Core",
 "Pakai tampilan Octa": "Use the Octa view",
 "Gambar di tengah tampilan Octa. Tekan untuk langsung memasangnya.": "The picture in the middle of the Octa view. Tap one to use it right away.",
-"Gambar di tengah tampilan Octa. Pilih bentuknya di sini, lalu pakai tampilan Octa.": "The picture in the middle of the Octa view. Pick its shape here, then use the Octa view."
+"Gambar di tengah tampilan Octa. Pilih bentuknya di sini, lalu pakai tampilan Octa.": "The picture in the middle of the Octa view. Pick its shape here, then use the Octa view.",
+"Geser gambarnya untuk memutar. Kulit yang memerah: otot yang bekerja.": "Drag the figure to rotate it. Flushed skin: working muscles.",
+"Geser gambarnya untuk memutar. Kulit yang memerah: otot yang bekerja. Lakukan juga untuk sisi satunya.": "Drag the figure to rotate it. Flushed skin: working muscles. Repeat on the other side.",
+"Geser gambarnya untuk memutar. Kulit yang memerah: otot yang tertarik.": "Drag the figure to rotate it. Flushed skin: stretched muscles.",
+"Geser gambarnya untuk memutar. Kulit yang memerah: otot yang tertarik. Lakukan juga untuk sisi satunya.": "Drag the figure to rotate it. Flushed skin: stretched muscles. Repeat on the other side.",
+"Geser gambarnya untuk memutar.": "Drag the figure to rotate it.",
+"Geser gambarnya untuk memutar. Lakukan juga untuk sisi satunya.": "Drag the figure to rotate it. Repeat on the other side.",
+"Tanda otot yang bekerja": "Working muscle marker",
+"Halus": "Subtle",
+"Jelas": "Clear",
+"Tanpa tanda": "No marker",
+"Mendarat": "Land"
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;

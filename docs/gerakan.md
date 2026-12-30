@@ -10,6 +10,16 @@ Baca sebelum menambah atau mengubah gerakan. `uji/manekin/periksa.js` memakai an
 4. Masukkan angka acuannya ke `ACUAN` di `periksa.js`, lalu jalankan untuk Melan dan `--okta`.
 5. Lihat gambarnya dari depan, samping, dan belakang.
 
+## Lompatan
+
+Langkah bertanda `lompat` di `web/jurus.js` dihitung oleh `lompatan` di `web/raga.js`, bukan digambar satu per satu:
+
+1. Menolak (0 sampai 24% waktu pindah): bola kaki tetap di tempat, tumit naik, lutut lurus.
+2. Melayang (24 sampai 76%): pinggul mengikuti lintasan benda yang dilempar. Tingginya g t² / 8, dengan t lama melayang. Jadi lompatan yang lebih tinggi harus lebih lama, dan `ms` yang mengaturnya.
+3. Mendarat (76 sampai 100%): bola kaki menyentuh dulu, lalu lutut dan pinggul meredam sampai pose berikutnya.
+
+Satu satuan panjang sekitar 1,23 cm.
+
 ## Poros dan batas tiap sendi
 
 Sudut dalam derajat, dihitung dari berdiri tegak dengan lengan di samping badan.

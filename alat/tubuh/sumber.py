@@ -22,17 +22,30 @@ def bentuk(jenis):
             s=l.split()
             if len(s)==4 and l[0]!='#': V[int(s[0])]+=k*np.array([float(x) for x in s[1:]])
     m='macrodetails/'; sx='male' if jenis=='melan' else 'female'
-    for e in ('african','asian','caucasian'): T(m+e+f'-{sx}-young',1/3)
+    T(m+f'asian-{sx}-young',.62); T(m+f'caucasian-{sx}-young',.3); T(m+f'african-{sx}-young',.08)
     if jenis=='melan':
         T(m+'universal-male-young-maxmuscle-averageweight',.6); T(m+'universal-male-young-maxmuscle-minweight',.4); T(m+'proportions/male-young-maxmuscle-averageweight-idealproportions',.8)
         T('stomach/stomach-tone-incr',1); T('torso/torso-muscle-pectoral-incr',.55); T('torso/torso-muscle-dorsi-incr',.5); T('torso/torso-vshape-incr',.35); k=dict(shoulder=.6,upperarm=.5,lowerleg=.55,upperleg=.45,lowerarm=.5)
     else:
-        T(m+'universal-female-young-maxmuscle-averageweight',.45); T(m+'universal-female-young-averagemuscle-averageweight',.35); T(m+'universal-female-young-averagemuscle-minweight',.2); T(m+'proportions/female-young-averagemuscle-averageweight-idealproportions',.75)
-        T('stomach/stomach-tone-incr',.7); T('torso/torso-muscle-dorsi-incr',.2); k=dict(shoulder=.3,upperarm=.2,lowerleg=.3,upperleg=.35,lowerarm=.15)
+        T(m+'universal-female-young-maxmuscle-averageweight',.12); T(m+'universal-female-young-averagemuscle-averageweight',.68); T(m+'universal-female-young-averagemuscle-minweight',.2); T(m+'proportions/female-young-averagemuscle-averageweight-idealproportions',1)
+        T('stomach/stomach-tone-incr',.35); T('torso/torso-scale-horiz-decr',.2); T('hip/hip-scale-horiz-incr',.1); T('buttocks/buttocks-volume-incr',.1); T('breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness',.22); T('neck/neck-scale-horiz-decr',.45); T('neck/neck-scale-depth-decr',.3); k=dict(shoulder=.04,upperarm=0,lowerleg=.1,upperleg=.12,lowerarm=0)
     for s in 'lr':
         T(f'armslegs/{s}-upperarm-shoulder-muscle-incr',k['shoulder'])
         for b in ('upperarm','lowerleg','upperleg','lowerarm'): T(f'armslegs/{s}-{b}-muscle-incr',k[b])
+    # wajah: dibentuk sendiri dari pilihan bentuk umum, bukan dari foto siapa pun
+    W=dict(okta={'head/head-oval':.6,'head/head-fat-decr':.15,'chin/chin-width-decr':.55,'chin/chin-triangle':.25,'chin/chin-height-decr':.25,'chin/chin-bones-decr':.5,'chin/chin-prominent-decr':.2,'nose/nose-scale-horiz-decr':.45,'nose/nose-volume-decr':.35,'nose/nose-point-width-decr':.45,'nose/nose-flaring-decr':.45,'nose/nose-hump-decr':.35,'nose/nose-point-up':.25,'nose/nose-scale-vert-decr':.15,'mouth/mouth-upperlip-volume-incr':.45,'mouth/mouth-lowerlip-volume-incr':.4,'mouth/mouth-scale-horiz-decr':.15,'mouth/mouth-angles-up':.3,'mouth/mouth-cupidsbow-incr':.3,'eyebrows/eyebrows-trans-up':.3,'eyebrows/eyebrows-trans-backward':.5,'forehead/forehead-nubian-decr':.2,'eyes/*-eye-scale-incr':.55,'eyes/*-eye-height2-incr':.35,'eyes/*-eye-corner2-up':.35,'eyes/*-eye-bag-decr':.6,'cheek/*-cheek-bones-incr':.25,'cheek/*-cheek-volume-incr':.12,'ears/*-ear-scale-decr':.4,'ears/*-ear-wing-decr':.5},
+        melan={'head/head-oval':.25,'chin/chin-width-incr':.12,'chin/chin-prominent-incr':.25,'chin/chin-bones-incr':.25,'nose/nose-flaring-decr':.3,'nose/nose-width1-decr':.2,'nose/nose-point-width-decr':.25,'mouth/mouth-lowerlip-volume-incr':.1,'eyes/*-eye-scale-incr':.25,'eyes/*-eye-bag-decr':.5,'eyes/*-eye-corner2-up':.2,'cheek/*-cheek-bones-incr':.35,'ears/*-ear-wing-decr':.5,'neck/neck-scale-horiz-incr':.1})[jenis]
+    for p,b in W.items():
+        for s in ('lr' if '*' in p else ' '): T(p.replace('*',s),b)
     return V
+def bibir_():   # titik bibir: yang bergerak saat bibir ditebalkan
+    d=np.zeros(len(V0))
+    for p in ('upperlip','lowerlip'):
+        for l in open(R0+f'targets/mouth/mouth-{p}-volume-incr.target'):
+            s=l.split()
+            if len(s)==4 and l[0]!='#': d[int(s[0])]=max(d[int(s[0])],np.linalg.norm([float(x) for x in s[1:]]))
+    return d/d.max()
+BIBIR=bibir_()
 # ---- topologi dan tulang, sama untuk kedua avatar
 Q=F['body']+F['helper-l-eye']+F['helper-r-eye']; Q=np.array([q if len(q)==4 else q+[q[0]] for q in Q]); u,inv=np.unique(Q,return_inverse=True); Q=inv.reshape(Q.shape); N=len(u); idx={v:i for i,v in enumerate(u)}
 MATA=np.zeros(N,bool); MATA[[idx[v] for g in ('helper-l-eye','helper-r-eye') for q in F[g] for v in q]]=1
