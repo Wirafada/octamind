@@ -1,5 +1,7 @@
-- Manekin di Olahraga bergerak jauh lebih lancar dan lebih cepat siap. Bentuk dan warnanya tetap sama.
-- Lebih hemat baterai: pose yang sedang diam atau tidak terlihat di layar tidak digambar ulang.
-- Kaki tumpuan sekarang diam di tempatnya saat memukul dan menendang, dan pinggul bergerak lebih dulu sebelum tangan.
-- Banyak pose dibetulkan: mountain climber, lunge, tendangan depan, glute bridge, bench press, romanian deadlift, raja merpati, lunge dengan balok, peluk lutut, dan handstand kalajengking.
-- Tangan tidak lagi menembus paha dan badan pada sebagian besar gerakan, dan lutut tidak lagi menekuk ke belakang.
+- Tubuh di Olahraga dibuat ulang: garis otot lebih tegas, dan ototnya mengembang saat dipakai.
+- Ada dua avatar: Melan dan Okta. Masing-masing punya tujuh skin: Klasik, Alami, Petinju, Taekwondo, Rashguard, Malam, dan Marmer. Pilihannya ada di halaman Olahraga.
+- Tangan sekarang benar-benar menggenggam palang, dumbel, barbel, dan pergelangan kaki.
+- Semua pukulan dan tendangan dibuat ulang dari sudut sendi yang sebenarnya, lengkap dengan ancang-ancang dan putaran pinggulnya.
+- Celana dan baju punya tebal dan kelim, dan kulit tidak lagi menembus kain.
+- Bentuk Octa di tengah bisa diganti: delapan pilihan, di laptop dan di HP.
+- Di HP, halaman Atur tidak lagi loncat ke atas setiap kali pilihan tampilan ditekan.

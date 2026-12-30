@@ -1,0 +1,54 @@
+# Dasar gerakan manekin
+
+Baca sebelum menambah atau mengubah gerakan. `uji/manekin/periksa.js` memakai angka di sini.
+
+## Langkah menambah gerakan
+
+1. Cari dulu sumber yang mengukur gerakannya: sendi mana yang bergerak, porosnya, dan berapa derajat.
+2. Tulis fasenya: siap, ancang-ancang, bergerak, kena atau tahan, kembali.
+3. Tulis datanya di `web/jurus.js` (tiga dimensi) atau `web/olah.js` (dari samping).
+4. Masukkan angka acuannya ke `ACUAN` di `periksa.js`, lalu jalankan untuk Melan dan `--okta`.
+5. Lihat gambarnya dari depan, samping, dan belakang.
+
+## Poros dan batas tiap sendi
+
+Sudut dalam derajat, dihitung dari berdiri tegak dengan lengan di samping badan.
+
+| Sendi | Poros | Batas orang dewasa | Dipakai pemeriksa |
+|---|---|---|---|
+| Siku | kiri-kanan | tekuk 145 sampai 150 | 0 sampai 151 |
+| Lengan bawah | sepanjang lengan | telapak ke bawah 77 sampai 82, ke atas 85 sampai 91 | arah telapak `gn` dan `gr` |
+| Pergelangan tangan | kiri-kanan, depan-belakang | tekuk 80, tengadah 70, samping 20 | 100, karena bertumpu di lantai |
+| Bahu | tiga poros | angkat 169 sampai 180 | 184 |
+| Pinggul | kiri-kanan | tekuk 130 sampai 134, ke belakang 17 sampai 20 | 136, peregangan 158 |
+| Pinggul | depan-belakang | buka 40 | 48, tendangan dan split 95 |
+| Lutut | kiri-kanan | tekuk 138 sampai 142 | 146, berlutut 160 |
+| Pergelangan kaki | kiri-kanan | tengadah 13 sampai 20, jinjit 50 sampai 62 | 40 saat menahan badan, jinjit 72 |
+| Leher | tiga poros | tekuk 45, putar 60 | 65 |
+
+Saat lengan terangkat, sekitar sepertiga geraknya datang dari belikat dan tulang selangka. Di `raga.js` itu dikerjakan oleh `bahuDi`.
+
+## Angka acuan gerakan
+
+| Gerakan | Yang diperiksa |
+|---|---|
+| Squat | di bawah: pinggul sekitar 128, lutut 113, pergelangan kaki 23 |
+| Lunge | kaki depan: pinggul sekitar 96, lutut 98, pergelangan kaki 8 |
+| Pull up | siku hampir lurus di bawah, tertekuk sekitar 130 sampai 148 di atas |
+| Jab dan cross | siku hampir lurus saat kena, bahu sekitar 90 sampai 105, pergelangan tangan lurus |
+| Hook | siku sekitar 90, lengan atas setinggi bahu |
+| Uppercut | siku sekitar 90, telapak menghadap diri sendiri |
+| Tendangan putar | lutut tertekuk sekitar 99 saat ancang-ancang, 15 sampai 43 saat kena; pinggul terbuka sekitar 50; panggul berputar 90 sampai 120 |
+
+Pukulan berjalan dari bawah ke atas: kaki belakang mendorong, pinggul berputar, bahu menyusul, baru tangan. Di `raga.js` urutannya diatur oleh `RUNTUT`.
+
+Angka hook dan uppercut adalah patokan teknik tinju yang umum, bukan hasil satu penelitian. Untuk uppercut, penelitian tahun 2024 di bawah mengukur bahu sekitar 64 derajat.
+
+## Sumber
+
+- Batas gerak sendi: CDC, Normal Joint Range of Motion Study, usia 20 sampai 44; dan tabel AAOS.
+- Squat dan lunge: Central European Journal of Sport Sciences and Medicine, 2022.
+- Pull up: Prinold dan Bull, 2016 (PMC4916995).
+- Bahu dan belikat: Ludewig dan rekan, 2009 (PMC2657311).
+- Pukulan: Frontiers in Sports and Active Living, 2024 (fspor.2024.1441470); Dinu dan Louis, 2020 (PMC7739747); Gatt dan rekan, 2021.
+- Tendangan putar: PMC5571909, membandingkan Muay Thai, karate, dan taekwondo.

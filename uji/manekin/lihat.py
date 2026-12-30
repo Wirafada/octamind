@@ -13,6 +13,6 @@ ukur = sys.argv[1] == '--ukur'; tanya = 'ukur=' + sys.argv[2] if ukur else (sys.
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     g = b.new_page(viewport={'width': 780, 'height': 640} if ukur else {'width': 1500, 'height': 900}); g.on('pageerror', lambda e: print('GALAT', e)); g.on('console', lambda m: print('CATATAN', m.text) if m.type in ('error', 'warning') and 'ReadPixels' not in m.text and '404' not in m.text else None)
-    g.goto(f'http://127.0.0.1:{srv.server_port}/uji/manekin/lihat.html?{tanya}'); g.wait_for_function('window.OK', timeout=120000); print(json.dumps(g.evaluate('HASIL')))
+    g.goto(f'http://127.0.0.1:{srv.server_port}/uji/manekin/lihat.html?{tanya}'); g.wait_for_function('window.OK', timeout=40000); print(json.dumps(g.evaluate('HASIL')))
     if not ukur: g.wait_for_timeout(600); g.screenshot(path=sys.argv[1], full_page=True)
     b.close()

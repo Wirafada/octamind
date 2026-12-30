@@ -37,15 +37,17 @@ bash android/susun.sh && ACORN=/letak/node_modules/acorn node alat/bahasa/kembar
 
 ## Manekin Olahraga
 
-`web/raga.js` menggambar, `web/tubuh.js` berisi tubuhnya (dibuat oleh `alat/tubuh`, jangan diubah langsung), `web/olah.js` dan `web/jurus.js` berisi gerakannya.
+`web/raga.js` menggambar, `web/tubuh.js` berisi tubuh Melan dan Okta (dibuat oleh `alat/tubuh`, jangan diubah langsung), `web/busana.js` berisi skin dan pakaiannya, `web/olah.js` dan `web/jurus.js` berisi gerakannya. Batas sendi, angka acuan, dan sumbernya ada di [gerakan.md](gerakan.md). Baca itu dulu sebelum menambah gerakan.
 
 ```bash
 python3 uji/manekin/lihat.py gambar.png "n=4&g=jab:1,squat:1:samping"   # melihat pose
+python3 uji/manekin/lihat.py gambar.png "n=2&g=jab:1:serong:okta:petinju" # avatar dan skin tertentu
 python3 uji/manekin/lihat.py --ukur kombo4                              # gambar per detik
-node uji/manekin/periksa.js squat,jab                                   # lantai, pijakan, tangan menembus badan, sentakan
+node uji/manekin/periksa.js squat,jab                                   # lantai, pijakan, tembus, sentakan, batas sendi, genggaman
+node uji/manekin/periksa.js pullup --okta --sudut                       # avatar Okta, dan tampilkan sudut sendinya
 ```
 
-`periksa.js` tanpa nama memeriksa semua gerakan, sekitar satu menit. Sesudah OCT-15 sisanya 30 catatan kecil; angka itu tidak boleh naik.
+`periksa.js` tanpa nama memeriksa semua gerakan, sekitar satu menit. Di versi 0.34.0 sisanya sekitar 13 catatan untuk Melan dan 24 untuk Okta; angka itu tidak boleh naik. Sesudah angkanya lolos, tetap lihat gambarnya dari beberapa arah.
 
 Pose diam tidak digambar ulang. Gerakan cepat digambar sampai 60 kali per detik, yang pelan 30. Di data gerakan, `C` adalah posisi tengah, dan `lewat: true` berarti langkah itu dilalui tanpa berhenti.
 
@@ -64,3 +66,7 @@ Kalau hanya dokumen yang berubah, tambahkan `[skip ci]` di pesan commit.
 
 - `layar mati` di emulator selalu gagal. Alur kerjanya tetap berwarna merah walaupun uji lain lulus.
 - Kalau semua uji penahan gagal bersamaan, emulatornya tidak membaca aplikasi yang terbuka. Ulangi sekali sebelum mencari galat di kode.
+
+## Bentuk Octa
+
+`web/kubus.js` menggambar bentuk di tengah versi Octa, untuk laptop dan HP. Pilihannya tersimpan di `s.kubus`. Menambah bentuk: tulis satu fungsi di `HIAS`, daftarkan di `BENTUK`, lalu tambahkan terjemahan namanya.

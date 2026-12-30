@@ -2929,6 +2929,26 @@ const KAMUS = {
 "3. Hook depan": "3. Lead hook",
 "4. Hook belakang": "4. Rear hook",
 "5. Uppercut depan": "5. Lead uppercut",
-"6. Uppercut belakang": "6. Rear uppercut"
+"6. Uppercut belakang": "6. Rear uppercut",
+"Avatar": "Avatar",
+"Skin": "Skin",
+"Alami": "Natural",
+"Petinju": "Boxer",
+"Taekwondo": "Taekwondo",
+"Rashguard": "Rash guard",
+"Malam": "Night",
+"Marmer": "Marble",
+"Bentuk Octa": "Octa shape",
+"Ganti bentuk": "Change shape",
+"Hiperkubus": "Hypercube",
+"Kristal": "Crystal",
+"Kubus": "Cube",
+"Bola titik": "Dot sphere",
+"Orbit": "Orbit",
+"Gelombang": "Waves",
+"Inti": "Core",
+"Pakai tampilan Octa": "Use the Octa view",
+"Gambar di tengah tampilan Octa. Tekan untuk langsung memasangnya.": "The picture in the middle of the Octa view. Tap one to use it right away.",
+"Gambar di tengah tampilan Octa. Pilih bentuknya di sini, lalu pakai tampilan Octa.": "The picture in the middle of the Octa view. Pick its shape here, then use the Octa view."
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;
