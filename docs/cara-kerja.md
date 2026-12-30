@@ -9,7 +9,7 @@ Petunjuk teknis yang jarang berubah. Status dan antrean kerja ada di Notion.
 | Laptop | `kode` | C# 7.3, WinForms, WebView2. Berkas baru ditambahkan ke daftar di `susun.ps1` |
 | Halaman bersama | `web` | JavaScript biasa. Dipakai laptop, HP, dan web Octa |
 | Android | `android` | Java. `android/susun.sh` menyalin modul dari `web`; daftar modulnya ada di skrip itu |
-| Web Octa | tidak di sini | Artifact pribadi. Berkas khususnya hanya bisa diubah dari akun pemilik artifact |
+| Web Octa | repositori privat `octa-web` | Memakai modul dari `web` di sini. Hanya akun pemilik artifact yang bisa memperbarui yang tayang |
 
 Skrip baru di `web` harus masuk ke `web/index.html`, `android/aset/hp.html`, dan daftar di `android/susun.sh`. Gaya halaman bersama ditulis dua kali di repositori ini: `web/gaya.css` dan `android/aset/ruang.css`.
 
