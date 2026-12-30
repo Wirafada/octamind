@@ -47,7 +47,7 @@ node uji/manekin/periksa.js squat,jab                                   # lantai
 node uji/manekin/periksa.js pullup --okta --sudut                       # avatar Okta, dan tampilkan sudut sendinya
 ```
 
-`periksa.js` tanpa nama memeriksa semua gerakan, sekitar satu menit. Di versi 0.34.0 sisanya sekitar 13 catatan untuk Melan dan 24 untuk Okta; angka itu tidak boleh naik. Sesudah angkanya lolos, tetap lihat gambarnya dari beberapa arah.
+`periksa.js` tanpa nama memeriksa semua gerakan, sekitar satu menit. Di versi 0.34.1 sisanya sekitar 13 catatan untuk Melan dan 24 untuk Okta; angka itu tidak boleh naik. Sesudah angkanya lolos, tetap lihat gambarnya dari beberapa arah.
 
 Pose diam tidak digambar ulang. Gerakan cepat digambar sampai 60 kali per detik, yang pelan 30. Di data gerakan, `C` adalah posisi tengah, dan `lewat: true` berarti langkah itu dilalui tanpa berhenti.
 

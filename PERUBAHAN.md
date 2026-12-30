@@ -1,6 +1,6 @@
 - Tubuh di Olahraga dibuat ulang: garis otot lebih tegas, dan ototnya mengembang saat dipakai.
 - Ada dua avatar: Melan dan Okta. Masing-masing punya tujuh skin: Klasik, Alami, Petinju, Taekwondo, Rashguard, Malam, dan Marmer. Pilihannya ada di halaman Olahraga.
-- Tangan sekarang benar-benar menggenggam palang, dumbel, barbel, dan pergelangan kaki.
+- Tangan sekarang benar-benar menggenggam palang, dumbel, barbel, dan pergelangan kaki. Di puncak pull up, dagu melewati palang.
 - Semua pukulan dan tendangan dibuat ulang dari sudut sendi yang sebenarnya, lengkap dengan ancang-ancang dan putaran pinggulnya.
 - Celana dan baju punya tebal dan kelim, dan kulit tidak lagi menembus kain.
 - Bentuk Octa di tengah bisa diganti: delapan pilihan, di laptop dan di HP.
