@@ -1,5 +1,4 @@
-- Olahraga sekarang memakai manekin tiga dimensi. Geser gambarnya untuk memutar, atau pilih Serong, Depan, Samping, dan Belakang.
-- Sendi berwarna merah muda dan otot yang bekerja berwarna kuning. Tombol Pelankan membuat gerakannya mudah ditiru.
-- 31 gerakan baru: pukulan, tendangan, delapan kombinasi tinju, kelincahan, kuda-kuda, dan peregangan punggung. Nama tiap langkah muncul saat manekin bergerak.
-- Enam sesi siap pakai: Kombinasi tinju, Kelincahan petinju, Daily Hero, Seluruh badan, Dasar bela diri, dan Peregangan punggung. Putaran dan istirahatnya dihitung otomatis.
-- Program baru lima hari: Tinju dan bela diri.
+- Manekin di Olahraga sekarang bertubuh manusia: wajah, jari, bahu, lutut, dan otot mengikuti anatomi, dan kulitnya menyambung saat bergerak.
+- Garis otot perut, dada, punggung, lengan, paha, dan betis terlihat jelas. Otot yang bekerja tetap kuning dan sendi merah muda, sekarang lebih halus.
+- Cahaya dan bayangan baru membuat arah gerak lebih mudah dibaca.
+- Tangan mengepal saat memukul, menggenggam palang dan beban, dan rata di lantai saat push up dan plank.
