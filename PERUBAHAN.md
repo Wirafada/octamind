@@ -1,4 +1,5 @@
-- Manekin di Olahraga sekarang bertubuh manusia: wajah, jari, bahu, lutut, dan otot mengikuti anatomi, dan kulitnya menyambung saat bergerak.
-- Garis otot perut, dada, punggung, lengan, paha, dan betis terlihat jelas. Otot yang bekerja tetap kuning dan sendi merah muda, sekarang lebih halus.
-- Cahaya dan bayangan baru membuat arah gerak lebih mudah dibaca.
-- Tangan mengepal saat memukul, menggenggam palang dan beban, dan rata di lantai saat push up dan plank.
+- Manekin di Olahraga bergerak jauh lebih lancar dan lebih cepat siap. Bentuk dan warnanya tetap sama.
+- Lebih hemat baterai: pose yang sedang diam atau tidak terlihat di layar tidak digambar ulang.
+- Kaki tumpuan sekarang diam di tempatnya saat memukul dan menendang, dan pinggul bergerak lebih dulu sebelum tangan.
+- Banyak pose dibetulkan: mountain climber, lunge, tendangan depan, glute bridge, bench press, romanian deadlift, raja merpati, lunge dengan balok, peluk lutut, dan handstand kalajengking.
+- Tangan tidak lagi menembus paha dan badan pada sebagian besar gerakan, dan lutut tidak lagi menekuk ke belakang.

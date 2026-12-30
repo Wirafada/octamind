@@ -125,5 +125,7 @@ if __name__=='__main__':
     b=lambda a,t:base64.b64encode(np.ascontiguousarray(a).astype(t).tobytes()).decode()
     r3=lambda v:[round(float(x),4) for x in v]
     d=dict(n=N,p=b(np.round(P*sk),'<i2'),q=b(Q,'<u2'),jf=b(nf,'<u2'),f=b(np.round(FI[nf]*sk),'<i2'),bi=b(o,'u1'),bw=b(np.round(w4*255),'u1'),m=b(np.round(M*[1,1,255]),'u1'),sd=b(np.round(sd*255),'u1'),d=b(np.clip(np.round(de*127),-127,127),'i1'),TL=TL,leher=r3(rk['leher']),R={k:r3(v) for k,v in rk['R'].items()},L={k:r3(v) for k,v in rk['L'].items()},celana=[PINGGANG,KAKI])
-    s='// Tubuh manekin. Dibuat oleh alat/tubuh dari model dasar MakeHuman (lisensi CC0), lalu diolah untuk Octa. Jangan diubah langsung.\nconst TUBUH = '+json.dumps(d,separators=(',',':'))+';\nif (typeof module === \'object\') module.exports = TUBUH;\n'
-    open(SINI+'/../../web/tubuh.js','w').write(s); print(len(s))
+    # ringkas.js menghaluskan, meringkas, lalu menulis web/tubuh.js
+    import tempfile
+    with tempfile.TemporaryDirectory() as k:
+        json.dump(d,open(k+'/penuh.json','w')); subprocess.run(['node',SINI+'/ringkas.js',k+'/penuh.json',os.environ.get('KELUAR',SINI+'/../../web/tubuh.js')],check=True)

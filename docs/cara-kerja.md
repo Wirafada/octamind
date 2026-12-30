@@ -42,7 +42,12 @@ bash android/susun.sh && ACORN=/letak/node_modules/acorn node alat/bahasa/kembar
 ```bash
 python3 uji/manekin/lihat.py gambar.png "n=4&g=jab:1,squat:1:samping"   # melihat pose
 python3 uji/manekin/lihat.py --ukur kombo4                              # gambar per detik
+node uji/manekin/periksa.js squat,jab                                   # lantai, pijakan, tangan menembus badan, sentakan
 ```
+
+`periksa.js` tanpa nama memeriksa semua gerakan, sekitar satu menit. Sesudah OCT-15 sisanya 30 catatan kecil; angka itu tidak boleh naik.
+
+Pose diam tidak digambar ulang. Gerakan cepat digambar sampai 60 kali per detik, yang pelan 30. Di data gerakan, `C` adalah posisi tengah, dan `lewat: true` berarti langkah itu dilalui tanpa berhenti.
 
 ## Merilis
 
