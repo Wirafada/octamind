@@ -1,7 +1,6 @@
-- Baru: batas hiburan 20%. Setelah bonus 30 menit di awal hari, hiburan yang bisa dibuka paling banyak 20% dari menit belajar hari itu, sebanyak apa pun saldo misinya. Belajar 100 menit membuka 20 menit.
-- Batas ini berlaku untuk semua situs dan aplikasi di daftar tahan, dan dihitung bersama dengan HP.
-- Baru: referensi kerja. Tulis keperluan dan berapa menit, tunggu 5 menit, lalu situsnya terbuka. Bisa dipakai saat fokus dan tidak memotong jatah hiburan.
-- Catur sekarang satu banding satu. Main 15 menit membuka 15 menit, di luar batas 20%.
-- Baru: koin. 0,5 poin membuka 15 menit, sekali sehari.
-- Terkunci 1 jam setelah menonton dihapus. Menunggu saja tidak lagi membuka hiburan.
-- Halaman Fokus menampilkan dari mana jatah hiburanmu berasal dan sudah terpakai berapa.
+- Baru di Olahraga: 15 peregangan menuju split, dengan tombol untuk menjalankan semuanya berurutan, dan program enam hari.
+- Semua gerakan sekarang digambar sebagai orang utuh, bukan garis. Arah hadap, tekukan sendi, dan posisi tangan terlihat jelas.
+- Setiap gerakan punya gambar posisi 1 dan 2, garis arah gerak, dan tanda otot yang bekerja.
+- Gerakan satu sisi menampilkan sisi kanan dan kiri bergantian, dan gambarnya ikut dibalik.
+- Diperbaiki: tendangan, serangan lutut, shoulder press, dan jumping jack tidak lagi berputar lewat belakang badan.
+- Diperbaiki: susunan kartu di halaman Fokus tidak lagi bolong, dan kotak angkanya sama lebar.
