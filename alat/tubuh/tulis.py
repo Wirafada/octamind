@@ -9,6 +9,11 @@ def empat(W):
     for s in 'RL':
         for syarat,dari,ke in (('NK','S'+s,'hS'+s),('A'+s,'Kl'+s,'hS'+s),('PC','Kl'+s,'C'),('PC','hS'+s,'S'+s),('A'+s,'PC','C'),('H','C','NK'),('H','Kl'+s,'NK')):
             r=c(syarat); W[:,bi[ke]]+=W[:,bi[dari]]*r; W[:,bi[dari]]*=1-r
+    # Ketiak: kulit di sisi rusuk lebih ikut dada, jadi tidak tertarik seperti sayap saat lengan diangkat.
+    r0=M['rk']['R']; X0=np.stack([M['X'][:,0],M['X'][:,1],abs(M['X'][:,2])],1)-r0['b']; ya=nor(r0['e']-r0['b']); sj=X0@ya; bw=np.clip(-(X0-ya*sj[:,None])[:,1]/4,0,1)
+    for s in 'RL':
+        la=sum(W[:,bi[b+s]] for b in ('S','A','hE','F','FT','hW','T')); t=np.clip((la-.12)/.8,0,1); f=np.where(la>1e-6,(1-bw)+bw*t*t*(3-2*t)/np.maximum(la,1e-6),1)
+        for b in ('S','A'): W[:,bi['C']]+=W[:,bi[b+s]]*(1-f); W[:,bi[b+s]]*=f
     o=np.argsort(-W,1); L=W[np.arange(len(W)),o[:,4]]; print('titik berebut lebih dari 4 tulang:',int(sb[0].sum()),'->',int((L>1e-3).sum()),'bobot kelima terbesar',round(float(L.max()),3),[TL[j] for j in o[L.argmax(),:6]])
     for j,nm in enumerate(TL):
         d,s=(nm,'') if nm in KERABAT else (nm[:-1],nm[-1]); ki[j]=[bi[x] if x in bi else bi[x+s] for x in KERABAT.get(d,'').split() if x in bi or x+s in bi]

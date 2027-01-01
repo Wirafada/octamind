@@ -35,7 +35,7 @@ def avatar(jenis):
     tangan0=WT[:,[bi[b+s] for b in ('hE','F','FT','hW','T') for s in 'RL']].sum(1)>.3; A=ab(P); mm=np.clip(celana(P)/8,0,1)**1.5*(~tangan0)*(.7+.3*np.clip(1-np.hypot((A[:,1]+7)/11,A[:,2]/8),0,1)**.5)
     if not LK: A=ab(P); mm=np.maximum(mm,(np.clip((A[:,1]-17)/4,0,1)*np.clip((39-A[:,1])/4,0,1)*np.clip((P[:,0]+1)/3,0,1)*np.clip((15.5-A[:,2])/2,0,1))*(~tangan0))
     P1=P.copy()
-    for _ in range(20 if LK else 14): P1=P1+(mm*.6)[:,None]*(G@P1-P1)
+    for i in range(40 if LK else 32): P1=P1+(mm*(.6 if i%2==0 else -.56))[:,None]*(G@P1-P1)   # bergantian ke dalam dan ke luar, supaya paha dan pinggul tidak menyusut
     if not LK:   # di bawah atasan olahraga, bentuk dada dibuat rata seperti tertekan kain
         z=np.where((P[:,2]>3)&(P[:,2]<13)&(abs(P[:,1]-29)<8)&(~tangan0))[0]; pk=P[z[np.argmax(P[z,0])]]; rr=np.linalg.norm(ab(P)-ab(pk[None]),axis=1); mb=np.clip((11-rr)/4,0,1)*(~tangan0)
         for _ in range(9): P1=P1+(mb*.6)[:,None]*(G@P1-P1)
@@ -43,6 +43,8 @@ def avatar(jenis):
         Pa=ab(P1); pa=np.array([pk[0],pk[1],abs(pk[2])]); nn=nor(np.array([1,-.05,.28])); e1=nor(np.cross([0,1.,0],nn)); e2=np.cross(nn,e1); d=Pa-pa; x,y,h=d@e1,d@e2,d@nn; r2=np.hypot(x,y); ok=(~tangan0)&(h>-9)
         F=lambda x,y:np.stack([np.ones_like(x),x,y,x*x,y*y,x*y],1); z=ok&(r2>3.6)&(r2<7.6); co=np.linalg.lstsq(F(x[z],y[z]),h[z],rcond=None)[0]; print('kubah',co.round(3),h[ok&(r2<1)].max().round(2)); t=np.clip((8-r2)/3.6,0,1); t=t*t*(3-2*t)*ok
         dh=(F(x,y)@co-h)*t; P1=P1+(nn*np.array([1,1,1]))[None]*dh[:,None]*np.stack([np.ones(len(P1)),np.ones(len(P1)),np.where(P1[:,2]<0,-1,1)],1)
+    if not LK:   # pinggang melengkung halus dari rusuk ke pinggul, tanpa undakan di atas celana
+        A=ab(P1); bdn=WT[:,[bi[b+s] for b in ('hS','S','A','hE','F','FT','hW','T') for s in 'RL']].sum(1)<.25; ys=np.array([2,5,8,11,14,17,20,23,26.]); mau=np.array([14.6,13.8,12.9,11.9,11,10.4,10.1,10.2,10.7]); ada=np.array([A[bdn&(abs(A[:,1]-y)<1.4),2].max() for y in ys]); print('pinggang',ada.round(1)); f=np.interp(A[:,1],ys,mau/ada); k=np.clip((A[:,1]-0)/3,0,1)*np.clip((28-A[:,1])/4,0,1); P1[:,2]*=np.where(bdn,1+(f-1)*k,1)
     P1+=normal(P1,Q)*(mm*(.3 if LK else .3))[:,None]; FI+=P1-P; P=P1
     # bagian otot tiap titik
     M=np.zeros((N,3)); gr={'badan':['P','PC','C','NK','H','Kl'],'lenganA':['hS','S','A'],'lenganB':['hE','F','FT','hW'],'paha':['hH','D','L','hK'],'betis':['B','hA'],'T':['T'],'K':['K']}
@@ -101,8 +103,8 @@ def pahat(B):
         for k,(kk,(a,c,LL)) in enumerate({'lenganA':('b','e',25),'lenganB':('e','t',23),'paha':('p','l',35),'betis':('l','m',34)}.items(),1):
             z=(mn==k)&(X[:,2]*sg>0); rr=rk[s]; y=nor(rr[c]-rr[a]); ff=nor(teg(rr['f'] if k<3 else np.array([1.,0,0]),y)); xx=np.cross(y,ff)*sg; v=X[z]-rr[a]; q=1.05 if LK else 1.2; isi(z,tb['BAGIAN'][kk],np.stack([v@xx*q,v@y/np.linalg.norm(rr[c]-rr[a])*LL,v@ff*q],1))
     z=mn==0; isi(z,tb['BADAN'],np.stack([A[z,2]/sz,A[z,1]/sy,A[z,0]-.6],1)); OB[mn>4,0]=1
-    for _ in range(3): OB=.5*OB+.5*(GX@OB); gbw=bagb
-    for _ in range(4): bagb=.5*bagb+.5*(GX@bagb)
+    for _ in range(12): OB=.5*OB+.5*(GX@OB); gbw=bagb
+    for _ in range(16): bagb=.5*bagb+.5*(GX@bagb)
     de=np.minimum(de,-al*(.2 if LK else .09)*(badan|la|lb|pa|be)); de=de+ri*(de>-.12)
     for _ in range(2): de=.55*de+.45*(GX@de)
     muka=np.clip((A[:,1]-(rk['leher'][1]+6))/3,0,1); de*=1-muka
@@ -136,7 +138,7 @@ def pahat(B):
     dm,_=cKDTree(X[mt&(X[:,0]>ey[2]-2.2)]).query(X,distance_upper_bound=1.2); bulu=np.where(np.isfinite(dm),np.exp(-(dm/(.2 if LK else .3))**2),0)*np.clip((H[:,1]+.35)/.5,.25 if LK else .35,1)*kpl*(~mt)*(.7 if LK else 1); kode=np.where(mt,kode,bulu*.11)
     # alis: jalur di permukaan dahi, digambar sebagai helai rambut di busana.js
     EX=[L@e for e in B['EK']]; muka=np.where((X[:,0]>3)&kpl&(~mt)&(NX[:,0]>.15)&(A[:,2]*np.sign(1)>0)&(X[:,2]>0))[0]; pm=cKDTree(X[muka][:,1:]); alis=[]
-    bd=np.where(bb>.5)[0]; ym=X[bd,1].mean(); dl,_=cKDTree(X[bd]).query(X,distance_upper_bound=.9); sela=np.isfinite(dl)&(NX[:,0]<.3)&(abs(X[:,1]-ym)<1)&(A[:,2]<abs(X[bd,2]).max()*1.12)&kpl; kode=np.where(sela,.16,kode)   # sela bibir gelap
+    bd=np.where(bb>.5)[0]; ym=X[bd,1].mean(); dl,_=cKDTree(X[bd]).query(X,distance_upper_bound=.9); sela=np.isfinite(dl)&(NX[:,0]<.3)&(abs(X[:,1]-ym)<1)&(A[:,2]<abs(X[bd,2]).max()*1.12)&kpl; kode=np.where(sela,.16,kode); dekatb=np.isfinite(dl)&(abs(X[:,1]-ym)<.6)&(A[:,2]<abs(X[bd,2]).max()*1.1)&(NX[:,0]<.62)&kpl; db2=dekatb*.85; db2=np.maximum(db2,.5*db2+.5*(GX@db2)); sd=np.maximum(sd,db2); cv=np.where(dekatb&(NX[:,1]>.35)&(NX[:,0]<.8),np.maximum(cv,.3),cv)   # sela bibir gelap, bagian dalam bibir ikut berwarna bibir
     for t in np.linspace(0,1,10):
         z=ey[1]+(-1.6 if LK else -1.45)+(3.9 if LK else 3.75)*t; y=ey[0]+np.interp(t,[0,.62,1],[1.75,2.35,1.75] if LK else [1.95,2.65,2.1]); dd,ii=pm.query([y,z],k=6); w_=1/(dd+.05); w_/=w_.sum(); ii=muka[ii]; alis.append([[float((X[ii,0]*w_).sum()),float(y),float(z)],nor((NX[ii]*w_[:,None]).sum(0)).tolist(),*[(e[ii]*w_[:,None]).sum(0).tolist() for e in EX]])
     C=np.array([p[0] for p in alis]); C=np.concatenate([C[:-1]+(C[1:]-C[:-1])*t for t in np.linspace(0,1,6)]); db,_=cKDTree(C).query(A); kode=np.maximum(kode,np.where(mt|~kpl,0,np.exp(-(db/(.3 if LK else .2))**2)*.07))

@@ -2960,6 +2960,7 @@ const KAMUS = {
 "Halus": "Subtle",
 "Jelas": "Clear",
 "Tanpa tanda": "No marker",
-"Mendarat": "Land"
+"Mendarat": "Land",
+"Baju latihan": "Training wear"
 };
 if (typeof module !== 'undefined') module.exports = KAMUS;

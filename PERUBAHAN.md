@@ -1,7 +1,8 @@
-- Kain lebih nyata: ada lipatan dan tenunan, kelimnya rapi, dan lengan, kaki celana, serta ujung seragam ikut mengayun saat bergerak.
-- Garis leher, tali baju Octa, dan kerah seragam tidak lagi patah atau bergerigi.
-- Lengan dan kepala menjatuhkan bayangan lembut ke badan, jadi bentuknya lebih terasa.
-- Rambut mengilap per helai, ujungnya menipis, dan tidak mencuat di leher.
-- Napas ditiup saat memukul atau mendorong, ada senyum kecil saat peregangan, dan mata melirik sedikit.
-- Gerakan punya bobot: berhenti dengan sedikit kelewatan lalu tenang, mendorong lebih cepat daripada menurunkan, dan badan tidak pernah diam kaku.
-- Perangkat yang lambat otomatis memakai tampilan yang lebih ringan.
+- Tubuh Octa dibentuk ulang: bahu dan lengan lebih ramping, pinggang melengkung halus, wajah lebih lembut.
+- Rambut Melan dan Octa dibuat dari ratusan pita helai tipis, jadi belahan, poni, dan kilaunya terlihat seperti rambut.
+- Otot mengencang dan menonjol saat bekerja, lalu bergetar sebentar saat gerakan berhenti.
+- Gerakan bela diri dibentuk ulang: kuda-kuda lebih rendah, pinggul berputar lebih dulu, tumit ikut berputar, dan badan condong saat menendang.
+- Bahu saat tangan di atas kepala tidak lagi terlihat seperti lepas dari badan.
+- Skin baru: Baju latihan, dengan celana longgar bertali serut.
+- Celana petinju jatuh lebih alami, dan atasan Octa menutup dengan rapi di ketiak.
+- Berdiri santai tidak kaku lagi: lengan menggantung di samping badan.

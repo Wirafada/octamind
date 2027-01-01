@@ -26,6 +26,14 @@ Baca sebelum menambah atau mengubah gerakan. `uji/manekin/periksa.js` memakai an
 - Bayangan di badan dibaca dari peta tinggi 1024 piksel yang juga dipakai bayangan di lantai.
 - Kalau gambar tetap lambat, `el` memakai naskah berakhiran `H`: tanpa bayangan di badan, dengan lipatan dan helai rambut yang lebih sederhana.
 
+## Otot, rambut, dan panjang lengan
+
+- `tegang` menghidupkan tonjolan dari `kembang`: tiap kelompok otot adalah pegas. Ia menonjol lebih saat mendorong dan bergetar saat sendinya berhenti mendadak. Pose diam tidak memakainya.
+- Otot bahu menonjol lebih saat lengan di atas kepala, dan kulit ketiak lebih ikut rusuk (`alat/tubuh/tulis.py`). Tanpa itu bahunya terlihat lepas dari badan.
+- Rambut dibuat dari `pita` yang dikumpulkan ke `jalur` induknya di ujung. Panjang dan belahannya diatur di `UJUNG`, `LAPIS`, dan `belah`.
+- `LENGAN` menyimpan panjang lengan tiap avatar. Lengan Octa sedikit lebih pendek.
+- Pose bela diri disusun dari video acuan pemilik. Pemeriksa menghitung tumit yang berputar di bola kaki sebagai "geser kaki"; kalau bola kakinya diam, itu bukan kesalahan.
+
 ## Lompatan
 
 Langkah bertanda `lompat` di `web/jurus.js` dihitung oleh `lompatan` di `web/raga.js`, bukan digambar satu per satu:
