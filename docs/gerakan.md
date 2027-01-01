@@ -7,8 +7,14 @@ Baca sebelum menambah atau mengubah gerakan. `uji/manekin/periksa.js` memakai an
 1. Cari dulu sumber yang mengukur gerakannya: sendi mana yang bergerak, porosnya, dan berapa derajat.
 2. Tulis fasenya: siap, ancang-ancang, bergerak, kena atau tahan, kembali.
 3. Tulis datanya di `web/jurus.js` (tiga dimensi) atau `web/olah.js` (dari samping).
-4. Masukkan angka acuannya ke `ACUAN` di `periksa.js`, lalu jalankan untuk Melan dan `--okta`.
+4. Masukkan angka acuannya ke `ACUAN` di `periksa.js`, lalu jalankan untuk Melan dan `--octa`.
 5. Lihat gambarnya dari depan, samping, dan belakang.
+
+## Menempel di lantai dan ekspresi
+
+- Gerakan berbaring (`REBAH` di `web/raga.js`) diturunkan sampai kulit punggung, pinggul, atau rambut yang sebenarnya menyentuh lantai. Titik sentuhnya (`kontak`) dibuat oleh `alat/tubuh/tulis.py`.
+- Ekspresi dihitung oleh `wajah`: `usaha` mengikuti beratnya gerakan, `kedip` beberapa detik sekali, dan mata terpejam di pose yang ada di `TENANG`. Gerakan baru otomatis mendapat ekspresi.
+- `uji/busana.test.js` gagal kalau ada kulit yang disembunyikan tanpa kain di atasnya, jadi jari tidak bisa hilang lagi tanpa ketahuan.
 
 ## Lompatan
 

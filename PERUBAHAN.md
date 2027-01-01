@@ -1,7 +1,8 @@
-- Melan dan Okta dibentuk ulang: wajah, rambut, dan kulitnya lebih menyerupai manusia. Okta sekarang bertubuh perempuan dewasa pada umumnya, dengan poni dan kuncir yang berayun.
-- Warna kuning diganti rona kulit yang halus. Kuatnya bisa dipilih di halaman Olahraga: Halus, Jelas, atau Tanpa tanda.
-- Pinggang celana dinaikkan, tepi kainnya rapi, dan paha tidak lagi menembusnya.
-- Seragam taekwondo sekarang lengkap: jaket putih berkerah hitam, sabuk, dan celana putih, untuk kedua avatar.
-- Semua lompatan dibuat ulang: menolak dari ujung kaki, melayang, lalu mendarat dengan lutut yang meredam.
-- Tangan yang bebas lebih rileks, dan badan bernapas saat bergerak.
-- Skin awal sekarang Alami. Klasik tetap bisa dipilih.
+- Avatar perempuan sekarang bernama Octa.
+- Wajah Melan dan Octa dibuat ulang: mata, alis, bulu mata, dan bibir lebih jelas. Octa memakai rambut bob berponi, Melan rambut berlapis.
+- Ada ekspresi: alis turun saat gerakan berat, mata berkedip, dan terpejam tenang saat peregangan.
+- Jari yang hilang saat memakai celana petinju atau seragam taekwondo sudah kembali.
+- Kulit tidak lagi menembus pinggang dan paha celana.
+- Saat berbaring, punggung dan rambut menempel di lantai, dan tangannya tergeletak rileks.
+- Otot punya serat dan urat halus yang menguat saat bekerja.
+- Skin Malam dan Marmer dihapus. Yang memakainya kembali ke Alami.

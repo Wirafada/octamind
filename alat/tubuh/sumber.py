@@ -1,4 +1,4 @@
-# Membaca model dasar MakeHuman (CC0) dan membentuk dua avatar dewasa: Melan (laki-laki) dan Okta (perempuan). Susunan titiknya sama.
+# Membaca model dasar MakeHuman (CC0) dan membentuk dua avatar dewasa: Melan (laki-laki) dan Octa (perempuan). Susunan titiknya sama.
 import numpy as np, json, os, base64, scipy.sparse as sp
 from scipy.spatial import cKDTree
 R0=os.environ.get('MAKEHUMAN','/tmp/mh')+'/makehuman/data/'
@@ -28,23 +28,38 @@ def bentuk(jenis):
         T('stomach/stomach-tone-incr',1); T('torso/torso-muscle-pectoral-incr',.55); T('torso/torso-muscle-dorsi-incr',.5); T('torso/torso-vshape-incr',.35); k=dict(shoulder=.6,upperarm=.5,lowerleg=.55,upperleg=.45,lowerarm=.5)
     else:
         T(m+'universal-female-young-maxmuscle-averageweight',.12); T(m+'universal-female-young-averagemuscle-averageweight',.68); T(m+'universal-female-young-averagemuscle-minweight',.2); T(m+'proportions/female-young-averagemuscle-averageweight-idealproportions',1)
-        T('stomach/stomach-tone-incr',.35); T('torso/torso-scale-horiz-decr',.2); T('hip/hip-scale-horiz-incr',.1); T('buttocks/buttocks-volume-incr',.1); T('breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness',.22); T('neck/neck-scale-horiz-decr',.45); T('neck/neck-scale-depth-decr',.3); k=dict(shoulder=.04,upperarm=0,lowerleg=.1,upperleg=.12,lowerarm=0)
+        T('stomach/stomach-tone-incr',.35); T('torso/torso-scale-horiz-decr',.32); T('hip/hip-scale-horiz-incr',.1); T('buttocks/buttocks-volume-incr',.1); T('breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness',.22); T('neck/neck-scale-horiz-decr',.45); T('neck/neck-scale-depth-decr',.3); k=dict(shoulder=-.5,upperarm=-.25,lowerleg=.06,upperleg=.1,lowerarm=-.1)
     for s in 'lr':
-        T(f'armslegs/{s}-upperarm-shoulder-muscle-incr',k['shoulder'])
-        for b in ('upperarm','lowerleg','upperleg','lowerarm'): T(f'armslegs/{s}-{b}-muscle-incr',k[b])
+        T(f'armslegs/{s}-upperarm-shoulder-muscle-'+('incr' if k['shoulder']>0 else 'decr'),abs(k['shoulder']))
+        for b in ('upperarm','lowerleg','upperleg','lowerarm'): T(f'armslegs/{s}-{b}-muscle-'+('incr' if k[b]>0 else 'decr'),abs(k[b]))
     # wajah: dibentuk sendiri dari pilihan bentuk umum, bukan dari foto siapa pun
-    W=dict(okta={'head/head-oval':.6,'head/head-fat-decr':.15,'chin/chin-width-decr':.55,'chin/chin-triangle':.25,'chin/chin-height-decr':.25,'chin/chin-bones-decr':.5,'chin/chin-prominent-decr':.2,'nose/nose-scale-horiz-decr':.45,'nose/nose-volume-decr':.35,'nose/nose-point-width-decr':.45,'nose/nose-flaring-decr':.45,'nose/nose-hump-decr':.35,'nose/nose-point-up':.25,'nose/nose-scale-vert-decr':.15,'mouth/mouth-upperlip-volume-incr':.45,'mouth/mouth-lowerlip-volume-incr':.4,'mouth/mouth-scale-horiz-decr':.15,'mouth/mouth-angles-up':.3,'mouth/mouth-cupidsbow-incr':.3,'eyebrows/eyebrows-trans-up':.3,'eyebrows/eyebrows-trans-backward':.5,'forehead/forehead-nubian-decr':.2,'eyes/*-eye-scale-incr':.55,'eyes/*-eye-height2-incr':.35,'eyes/*-eye-corner2-up':.35,'eyes/*-eye-bag-decr':.6,'cheek/*-cheek-bones-incr':.25,'cheek/*-cheek-volume-incr':.12,'ears/*-ear-scale-decr':.4,'ears/*-ear-wing-decr':.5},
-        melan={'head/head-oval':.25,'chin/chin-width-incr':.12,'chin/chin-prominent-incr':.25,'chin/chin-bones-incr':.25,'nose/nose-flaring-decr':.3,'nose/nose-width1-decr':.2,'nose/nose-point-width-decr':.25,'mouth/mouth-lowerlip-volume-incr':.1,'eyes/*-eye-scale-incr':.25,'eyes/*-eye-bag-decr':.5,'eyes/*-eye-corner2-up':.2,'cheek/*-cheek-bones-incr':.35,'ears/*-ear-wing-decr':.5,'neck/neck-scale-horiz-incr':.1})[jenis]
+    W=dict(octa={'head/head-oval':.75,'head/head-fat-decr':.35,'head/head-scale-horiz-decr':.3,'cheek/*-cheek-volume-decr':.45,'chin/chin-width-decr':.45,'chin/chin-triangle':.45,'chin/chin-height-decr':.1,'chin/chin-bones-decr':.35,'chin/chin-prominent-incr':.1,'nose/nose-scale-horiz-decr':.6,'nose/nose-volume-decr':.45,'nose/nose-width2-decr':.3,'nose/nose-point-width-decr':.6,'nose/nose-flaring-decr':.6,'nose/nose-hump-decr':.4,'nose/nose-point-up':.3,'nose/nose-scale-vert-decr':.1,'nose/nose-greek-incr':.15,'mouth/mouth-upperlip-volume-incr':.55,'mouth/mouth-lowerlip-volume-incr':.5,'mouth/mouth-scale-horiz-decr':.3,'mouth/mouth-angles-up':.45,'mouth/mouth-cupidsbow-incr':.45,'mouth/mouth-philtrum-volume-incr':.15,'eyebrows/eyebrows-trans-up':.15,'eyebrows/eyebrows-angle-up':.35,'eyebrows/eyebrows-trans-backward':.5,'forehead/forehead-nubian-decr':.2,'eyes/*-eye-scale-incr':.8,'eyes/*-eye-height1-incr':.15,'eyes/*-eye-height2-incr':.35,'eyes/*-eye-height3-incr':.45,'eyes/*-eye-corner2-up':.7,'eyes/*-eye-corner1-down':.15,'eyes/*-eye-bag-decr':.8,'eyes/*-eye-eyefold-up':.3,'cheek/*-cheek-bones-incr':.15,'ears/*-ear-scale-decr':.5,'ears/*-ear-wing-decr':.6},
+        melan={'head/head-oval':.45,'head/head-fat-decr':.5,'head/head-scale-horiz-decr':.18,'chin/chin-triangle':.2,'chin/chin-prominent-incr':.35,'chin/chin-bones-incr':.3,'chin/chin-height-incr':.12,'nose/nose-flaring-decr':.5,'nose/nose-width1-decr':.3,'nose/nose-width2-decr':.3,'nose/nose-volume-decr':.3,'nose/nose-point-width-decr':.45,'nose/nose-greek-incr':.3,'mouth/mouth-lowerlip-volume-incr':.2,'mouth/mouth-scale-horiz-decr':.1,'eyebrows/eyebrows-angle-up':.35,'eyebrows/eyebrows-trans-down':.15,'eyes/*-eye-scale-incr':.55,'eyes/*-eye-height2-incr':.25,'eyes/*-eye-bag-decr':.7,'eyes/*-eye-corner2-up':.45,'cheek/*-cheek-bones-incr':.5,'cheek/*-cheek-inner-decr':.35,'ears/*-ear-wing-decr':.6,'neck/neck-scale-horiz-incr':.12})[jenis]
     for p,b in W.items():
         for s in ('lr' if '*' in p else ' '): T(p.replace('*',s),b)
     return V
+# ---- ekspresi: selisih letak titik. usaha: alis turun, mata menyipit, bibir menahan. kedip: kelopak menutup. Dihitung dari sisi kiri, lalu dicerminkan.
+CERMIN=cKDTree(V0).query(V0*[-1,1,1])[1]
+def ekspresi():
+    def U(nm,k):
+        d=np.zeros_like(V0)
+        for r,b in (('asian',.65),('caucasian',.35)):
+            for l in open(R0+f'targets/expression/units/{r}/{nm}.target'):
+                s=l.split()
+                if len(s)==4 and l[0]!='#': d[int(s[0])]+=k*b*np.array([float(x) for x in s[1:]])
+        return d
+    def simetri(d): kanan=V0[:,0]<-1e-4; d[kanan]=d[CERMIN[kanan]]*[-1,1,1]; return d
+    usaha=U('eyebrows-left-down',.95)+U('eye-left-slit',.42)+U('nose-left-elevation',.45)+U('mouth-retraction',.3)+U('mouth-compression',.45)+U('mouth-depression',.3)
+    return simetri(usaha),simetri(U('eye-left-closure',1))
 def bibir_():   # titik bibir: yang bergerak saat bibir ditebalkan
-    d=np.zeros(len(V0))
+    h=np.zeros(len(V0))
     for p in ('upperlip','lowerlip'):
+        d=np.zeros(len(V0))
         for l in open(R0+f'targets/mouth/mouth-{p}-volume-incr.target'):
             s=l.split()
             if len(s)==4 and l[0]!='#': d[int(s[0])]=max(d[int(s[0])],np.linalg.norm([float(x) for x in s[1:]]))
-    return d/d.max()
+        h=np.maximum(h,d/np.percentile(d[d>0],97))
+    return np.minimum(h,1)
 BIBIR=bibir_()
 # ---- topologi dan tulang, sama untuk kedua avatar
 Q=F['body']+F['helper-l-eye']+F['helper-r-eye']; Q=np.array([q if len(q)==4 else q+[q[0]] for q in Q]); u,inv=np.unique(Q,return_inverse=True); Q=inv.reshape(Q.shape); N=len(u); idx={v:i for i,v in enumerate(u)}

@@ -1,11 +1,24 @@
 # Membuat web/tubuh.js. Pakai: NODE_PATH=/letak/node_modules MAKEHUMAN=/letak/makehuman python3 alat/tubuh/tulis.py
 from avatar import *; import tempfile,sys
-A=[pahat(avatar(j)) for j in ('melan','okta')]; M=A[0]; n=len(M['X']); r3=lambda v:[round(float(x),4) for x in v]
+A=[pahat(avatar(j)) for j in ('melan','octa')]; M=A[0]; n=len(M['X']); r3=lambda v:[round(float(x),4) for x in v]
 o=np.argsort(-M['W'],1)[:,:4]; w4=np.take_along_axis(M['W'],o,1); w4/=w4.sum(1)[:,None]; om=np.argsort(-M['OB'],1)[:,:3]; wm=np.take_along_axis(M['OB'],om,1); wm/=wm.sum(1)[:,None]
+# Titik sentuh: 110 titik kulit badan, kepala, dan pangkal paha, dipakai raga.js untuk menempelkan badan tepat di lantai.
+def kontak(a):
+    X=a['X']; W=a['W']; g=lambda *b:sum(W[:,bi[x]] for x in b); O=[]; kp=g('H')>.9
+    for nm,c,ys,na in ((0,[0,0],np.arange(-11,45,4.),12),(1,[a['rk']['leher'][0]+1.5,0],np.arange(a['ey'][0]-2,a['ey'][0]+9,3.5),8)):
+        s=(g('P','PC','C','NK','hSR','hSL','KlR','KlL','hHR','hHL','DR','DL')>.75) if nm==0 else kp
+        for y in ys:
+            I=np.where(s&(abs(X[:,1]-y)<1.6))[0]
+            if not len(I): continue
+            for t in np.arange(na)*2*np.pi/na+.2: d=np.array([np.cos(t),np.sin(t)]); O.append(I[np.argmax((X[I][:,[0,2]]-c)@d)])
+    r=[]
+    for i in dict.fromkeys(O): o=np.argsort(-W[i])[:3]; w=W[i,o]/W[i,o].sum(); p=X[i]*1. if not kp[i] else X[i]+a['NX'][i]*(.5 if X[i,0]<2 else .1); r.append([*r3(p),*[int(v) for v in o],*[round(float(v),3) for v in w]])
+    return r
 with tempfile.TemporaryDirectory() as k:
     f=lambda nm,a,t:np.ascontiguousarray(a).astype(t).tofile(f'{k}/{nm}')
     f('q',M['Q'],'<u4'); f('b',o,'u1'); f('w',w4,'<f4'); f('m',om,'u1'); f('mw',wm,'<f4'); f('gb',M['gb'],'u1'); f('gw',M['gw'],'<f4')
     for i,a in enumerate(A):
+        f('E'+str(i),np.concatenate(a['EX'],1),'<f4')
         for s in ('X','Y','NX','NY','cv','sd','ram','kode','cel'): f(s+str(i),a[s],'<f4')
-    json.dump(dict(n=n,TL=TL,av=[dict(leher=r3(a['rk']['leher']),R={x:r3(v) for x,v in a['rk']['R'].items()},L={x:r3(v) for x,v in a['rk']['L'].items()},mata=r3(a['ey']),celana=[PINGGANG,KAKI]) for a in A]),open(k+'/info.json','w'))
+    json.dump(dict(n=n,TL=TL,av=[dict(leher=r3(a['rk']['leher']),R={x:r3(v) for x,v in a['rk']['R'].items()},L={x:r3(v) for x,v in a['rk']['L'].items()},mata=r3(a['ey']),alis=[[r3(v) for v in p] for p in a['alis']],bulu={k:[[r3(v) for v in p] for p in L] for k,L in a['bulu'].items()},celana=[PINGGANG,KAKI],kontak=kontak(a)) for a in A]),open(k+'/info.json','w'))
     subprocess.run(['node',SINI+'/ringkas.js',k,os.environ.get('KELUAR',SINI+'/../../web/tubuh.js')],check=True)

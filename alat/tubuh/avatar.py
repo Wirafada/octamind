@@ -3,6 +3,7 @@ from sumber import *; import subprocess
 tb=json.loads(subprocess.run(['node','-p','JSON.stringify(require("'+SINI+'/otot.js"))'],capture_output=True,text=True).stdout)
 SUDUT={1:((25,'y'),(35,'t'),(50,'t')),2:(66,86,46),3:(70,88,48),4:(73,88,48),5:(76,86,46)}
 PINGGANG,KAKI=8.8,.52
+BULU=dict(atas=[14897,14894,14898,14899,14900,14919,14920,14916,14915,14914,14913,14911],atasU=[14933,14932,14931,14934,14941,14942,14940,14939,14938,14937,14936,14935],bawah=[14895,14901,14892,14902,14903,14904,14905,14906,14907,14908,14893,14909],bawahU=[14957,14958,14955,14959,14960,14961,14962,14963,14964,14965,14956,14966])
 def avatar(jenis):
     LK=jenis=='melan'; V=bentuk(jenis); J={k:V[v].mean(0) for k,v in SK['joints'].items()}; hip=(J['upperleg01.L____head']+J['upperleg01.R____head'])/2; kaki=np.linalg.norm(J['foot.R____head']-J['upperleg01.R____head']); S=71.6/kaki
     D=lambda a:np.stack([(np.asarray(a)-hip)[...,2],(np.asarray(a)-hip)[...,1],-(np.asarray(a)-hip)[...,0]],-1)*S; j=lambda n,e='head':D(J[f'{n}____{e}']); P=D(V[u]); P[:,2]=np.where(abs(P[:,2])<.004,0,P[:,2])
@@ -28,7 +29,7 @@ def avatar(jenis):
         k=np.clip((P[:,1]+P[:,0]*.16+2)/6,0,1); k=k*k*(3-2*k)
         for b in ('hH','D','L'):
             for s in 'RL': WT[:,bi['P']]+=WT[:,bi[b+s]]*k; WT[:,bi[b+s]]*=1-k
-    # kain: pinggul (dan dada Okta) dihaluskan seperti tertutup pakaian
+    # kain: pinggul (dan dada Octa) dihaluskan seperti tertutup pakaian
     c0=rk['R']; UT=nor(c0['l']-c0['p']); LT=np.linalg.norm(c0['l']-c0['p']); ab=lambda P:np.stack([P[:,0],P[:,1],abs(P[:,2])],1)
     def celana(P): A=ab(P); return np.minimum(PINGGANG+(0 if LK else 3.6)-A[:,1]-A[:,0]*.16,(KAKI-(A-c0['p'])@UT/LT)*LT)
     tangan0=WT[:,[bi[b+s] for b in ('hE','F','FT','hW','T') for s in 'RL']].sum(1)>.3; A=ab(P); mm=np.clip(celana(P)/8,0,1)**1.5*(~tangan0)*(.7+.3*np.clip(1-np.hypot((A[:,1]+7)/11,A[:,2]/8),0,1)**.5)
@@ -46,7 +47,9 @@ def avatar(jenis):
     # bagian otot tiap titik
     M=np.zeros((N,3)); gr={'badan':['P','PC','C','NK','H','Kl'],'lenganA':['hS','S','A'],'lenganB':['hE','F','FT','hW'],'paha':['hH','D','L','hK'],'betis':['B','hA'],'T':['T'],'K':['K']}
     skor=np.array([sum(WT[:,bi[b]] if b in bi else WT[:,bi[b+'R']]+WT[:,bi[b+'L']] for b in v) for v in gr.values()]); mn=np.argmax(skor,0); nm=list(gr)
-    return dict(pk=None if LK else pk,P=P,FI=FI,rk=rk,mn=mn,nm=nm,celana=celana,S=S,LK=LK,UT=UT,LT=LT)
+    EK=[np.stack([d[:,2],d[:,1],-d[:,0]],1)*S for d in ekspresi()]; VD=D(V)   # ekspresi dan bulu mata, dalam satuan avatar
+    bulu={n:[[VD[i].tolist(),EK[0][i].tolist(),EK[1][i].tolist()] for i in L] for n,L in BULU.items()}
+    return dict(EK=[e[u] for e in EK],bulu=bulu,pk=None if LK else pk,P=P,FI=FI,rk=rk,mn=mn,nm=nm,celana=celana,S=S,LK=LK,UT=UT,LT=LT)
 def dekat(L,X):   # jarak ke dua otot terdekat, dan letak di sepanjang otot
     e=[];tt=[]
     for q in L:
@@ -73,7 +76,7 @@ def pahat(B):
         y=nor(r[c]-r[a]); f=nor(teg(np.array(f,float),y)); x=np.cross(y,f); LL=np.linalg.norm(r[c]-r[a]); I=np.where(sel)[0]; v=A[I]-r[a]; t=v@y/LL; th=np.arctan2(v@x,v@f); O=[]
         for t0,g in rapat(T,np.array([LL,.1])): g=np.radians(g); dg=np.angle(np.exp(1j*(th-g))); O.append(A[I[np.argmin((t-t0)**2*LL**2+(dg*5)**2)]])
         garis(O,wd,d,sel)
-    PB=1 if LK else .25   # garis dada Okta tertutup atasan
+    PB=1 if LK else .25   # garis dada Octa tertutup atasan
     dada([(37,0),(25.5,0)],1.3,.5*PB); dada([(23,0),(12,0),(3,0)],1.1,.6); dada([(21.5,6.3),(16,6.9),(10,6.6),(4,5)],1.2,.62)
     for y in (20.2,15.4,10.8): dada([(y,.4),(y+.4,3.4),(y+.9,6.2)],.95,.5)
     dada([(24.6,1),(23.2,4.5),(23.4,8.5),(26,12.5),(30,15.2)],1.2,.8*PB); dada([(39,9.6),(35.5,12.8),(31.5,15.4)],1.1,.7); dada([(39.2,2),(39.2,7.5),(40,12.5)],1,.45)
@@ -126,9 +129,16 @@ def pahat(B):
     H=X-np.array([0,ey[0],0]); az=np.degrees(np.arctan2(A[:,2],X[:,0]-1.5)); garisR=np.interp(az,[0,35,62,80,100,140,180],[6.6,6.2,4.4,.6,-1.2,-5.4,-6.4] if LK else [6.4,5.9,3.6,-.6,-2,-5.6,-6.6]); ram=np.clip((H[:,1]-garisR)/1.1,0,1)*kpl*(~mt); tl=(H[:,1]>-6.5)&(H[:,1]<(1.4 if LK else 1.1))&(az>74)&(az<126)&(A[:,2]>(6.35 if LK else 6.3)); ram[tl]=0
     for _ in range(2): ram=.5*ram+.5*(GX@ram)
     for sg in (1,-1): bola(np.array([X[kpl,0].max()-4.2,ey[0]-3.6,sg*4.2]),3.4,.3 if LK else .42)
-    bola(np.array([X[kpl,0].max()-.6,ey[0]-4,0]),2,.2); bb=np.clip((L@BIBIR[u])*1.5-.22,0,1)
+    bola(np.array([X[kpl,0].max()-.6,ey[0]-4,0]),2,.2); bb=np.clip((L@BIBIR[u])*1.9-.2,0,1)
     for _ in range(2): bb=.6*bb+.4*(GX@bb)
     sd=np.maximum(sd,bb)
     kode=np.zeros(n); iris=np.hypot(A[:,2]-ey[1],H[:,1]); kode[mt]=np.clip(1-iris[mt]/1.5,0,1)*.5+.5   # di atas .5: mata
-    al2=np.exp(-((H[:,1]-((1.85-abs(A[:,2]-3.4)*.14 if LK else 2.25-abs(A[:,2]-4.1)*.06)-np.clip(A[:,2]-4.6,0,9)*.3))/(.42 if LK else .27))**2)*np.clip((A[:,2]-1.1)/.5,0,1)*np.clip((5.6-A[:,2])/.7,0,1)*(X[:,0]>4)*kpl*(~mt); dm,_=cKDTree(X[mt&(X[:,0]>ey[2]-2.2)]).query(X,distance_upper_bound=1.2); bulu=np.where(np.isfinite(dm),np.exp(-(dm/(.2 if LK else .3))**2),0)*np.clip((H[:,1]+.35)/.5,.25 if LK else .35,1)*kpl*(~mt)*(.7 if LK else 1); al2=np.maximum(al2*(1 if LK else .85),bulu); kode=np.where(mt,kode,al2*.24); print(B['LK'],'titik',n,'mata',ey.round(2),'puncak',round(at,2),'alur',de.min().round(2),de.max().round(2),'bahu',r['b'].round(2),'leher',rk['leher'].round(2),'genggam',r['g'].round(2),'pergelangan',r['t'].round(2))
-    return dict(X=X,Y=Y,NX=NX,NY=NY,cv=cv,sd=sd,ram=ram,kode=kode,W=W,OB=OB,gb=gb,gw=bagb,Q=Q2,cel=B['celana'](X),rk=rk,ey=ey)
+    dm,_=cKDTree(X[mt&(X[:,0]>ey[2]-2.2)]).query(X,distance_upper_bound=1.2); bulu=np.where(np.isfinite(dm),np.exp(-(dm/(.2 if LK else .3))**2),0)*np.clip((H[:,1]+.35)/.5,.25 if LK else .35,1)*kpl*(~mt)*(.7 if LK else 1); kode=np.where(mt,kode,bulu*.11)
+    # alis: jalur di permukaan dahi, digambar sebagai helai rambut di busana.js
+    EX=[L@e for e in B['EK']]; muka=np.where((X[:,0]>3)&kpl&(~mt)&(NX[:,0]>.15)&(A[:,2]*np.sign(1)>0)&(X[:,2]>0))[0]; pm=cKDTree(X[muka][:,1:]); alis=[]
+    bd=np.where(bb>.5)[0]; ym=X[bd,1].mean(); dl,_=cKDTree(X[bd]).query(X,distance_upper_bound=.9); sela=np.isfinite(dl)&(NX[:,0]<.3)&(abs(X[:,1]-ym)<1)&(A[:,2]<abs(X[bd,2]).max()*1.12)&kpl; kode=np.where(sela,.16,kode)   # sela bibir gelap
+    for t in np.linspace(0,1,10):
+        z=ey[1]+(-1.6 if LK else -1.45)+(3.9 if LK else 3.75)*t; y=ey[0]+np.interp(t,[0,.62,1],[1.75,2.35,1.75] if LK else [1.95,2.65,2.1]); dd,ii=pm.query([y,z],k=6); w_=1/(dd+.05); w_/=w_.sum(); ii=muka[ii]; alis.append([[float((X[ii,0]*w_).sum()),float(y),float(z)],nor((NX[ii]*w_[:,None]).sum(0)).tolist(),(EX[0][ii]*w_[:,None]).sum(0).tolist(),(EX[1][ii]*w_[:,None]).sum(0).tolist()])
+    C=np.array([p[0] for p in alis]); C=np.concatenate([C[:-1]+(C[1:]-C[:-1])*t for t in np.linspace(0,1,6)]); db,_=cKDTree(C).query(A); kode=np.maximum(kode,np.where(mt|~kpl,0,np.exp(-(db/(.3 if LK else .2))**2)*.07))
+    print(B['LK'],'titik',n,'mata',ey.round(2),'puncak',round(at,2),'alur',de.min().round(2),de.max().round(2),'bahu',r['b'].round(2),'leher',rk['leher'].round(2),'genggam',r['g'].round(2),'pergelangan',r['t'].round(2))
+    return dict(X=X,Y=Y,NX=NX,NY=NY,cv=cv,sd=sd,ram=ram,kode=kode,W=W,OB=OB,gb=gb,gw=bagb,EX=EX,alis=alis,bulu=B['bulu'],Q=Q2,cel=B['celana'](X),rk=rk,ey=ey)
