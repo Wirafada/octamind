@@ -1,0 +1,169 @@
+Performing Streamed Install
+Success
+  coba lagi: RemoteDisconnected Remote end closed connection without response
+  JS: {"exceptionId": 1, "text": "Uncaught", "lineNumber": 0, "columnNumber": 0, "scriptId": "3", "exception": {"type": "object", "subtype": "error", "className": "ReferenceError", "description": "ReferenceError: halKini is not defined\n    at <anonymous>:1:1", "objectId": "-5081047934725469091.1.2"}}
+  JS: {"exceptionId": 2, "text": "Uncaught", "lineNumber": 0, "columnNumber": 0, "scriptId": "3", "exception": {"type": "object", "subtype": "error", "className": "ReferenceError", "description": "ReferenceError: halKini is not defined\n    at <anonymous>:1:1", "objectId": "-5081047934725469091.3.2"}}
+ok    halaman terbuka
+ok    izin terbaca
+ok    daftar aplikasi
+aplikasi: [{"p":"com.android.camera2","n":"Camera"},{"p":"com.android.chrome","n":"Chrome"},{"p":"com.android.settings","n":"Settings"},{"p":"com.android.stk","n":"TMoble"},{"p":"com.google.android.apps.docs","n":"Drive"},{"p":"com.google.android.apps.maps","n":"Maps"},{"p":"com.google.android.apps.messaging","n":"Messages"},{"p":"com.google.android.apps.photos","n":"Photos"},{"p":"com.google.android.apps.youtube.music","n":"YT Music"},{"p":"com.google.android.calendar","n":"Calendar"},{"p":"com.google.android.contacts","n":"Contacts"},{"p":"com.google.android.deskclock","n":"Clock"},{"p":"com.google.android.dialer","n":"Phone"},{"p":"com.google.android.documentsui","n":"Files"},{"p":"com.google.android.gm","n":"Gmail"},{"p":"com.google.android.googlequicksearchbox","n":"Google"},{"p":"com.google.android.youtube","n":"YouTube"}]
+sasaran: com.google.android.youtube
+ok    keuangan terbuka
+ok    keuangan terkunci
+ok    isi keuangan terenkripsi
+ok    penahan menyala
+ok    catur tidak bisa dimatikan langsung
+ok    penahan menyala lagi
+ok    PIN salah ditolak
+ok    keuangan awet
+ok    pilihan menit tampil
+ok    youtube terbuka
+ok    waktu hiburan berjalan
+ok    bar waktu tampil
+ok    hitung mundur di halaman fokus
+ok    menit yang dipakai tercatat
+ok    batas 20 persen menahan
+ok    kapsul catur tampil
+ok    kapsul bisa digeser (398, 2032, 682, 2148) (158, 1042, 442, 1158)
+ok    kapsul tetap tampil (158, 1042, 442, 1158)
+95  4659  4659 I octa-jaga: aktif=com.google.android.youtube terbuka=com.google.android.youtube sendiri=0
+01-01 11:21:07.985  4659  4659 I octa-jaga: aktif=com.google.android.youtube terbuka= sendiri=1
+01-01 11:21:08.707  4659  4659 I octa-jaga: aktif=id.octagon.octamind terbuka=com.google.android.youtube sendiri=1
+01-01 11:21:14.066  4659  4659 I octa-jaga: aktif=id.octagon.octamind terbuka= sendiri=1
+01-01 11:21:17.243  4659  4659 I octa-jaga: aktif=id.octagon.octamind terbuka= sendiri=0
+01-01 11:21:19.478  4659  4659 I octa-jaga: aktif=com.android.chrome terbuka=com.android.chrome sendiri=0
+01-01 11:21:26.451  4659  4659 I octa-jaga: aktif=com.android.chrome terbuka=com.android.chrome sendiri=0
+01-01 11:21:27.595  4659  4659 I octa-jaga: aktif= terbuka=com.android.chrome sendiri=0
+01-01 11:21:28.126  4659  4659 I octa-jaga: aktif=com.android.chrome terbuka=com.android.chrome sendiri=0
+  pelayanan: Bound services:{Service[label=Penahan OCTAMind, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOW_CONTENT_CHANGED], notificationTimeout=300, requestA11yBtn=false]}
+     Enabled services:{{id.octagon.octamind/id.octagon.octamind.Penjaga}}
+     Binding 
+ok    halaman hitung mundur
+ok    catur selesai
+ok    tombol buka tampil
+ok    rekap catur
+ok    jeda tampil
+ok    jeda batal saat ditinggal
+ok    jeda selesai kalau ditunggu
+ok    catur membuka 15 menit
+ok    15 menit terpakai semua
+ok    layar belajar tampil
+ok    fokus belajar berjalan
+ok    belajar bahasa berhenti langsung
+ok    fokus lain langsung mulai
+ok    fokus diberi keterangan
+ok    fokus dijeda
+ok    waktu berhenti saat jeda
+ok    fokus dilanjutkan
+ok    lembar pengajuan tampil
+ok    pengajuan menunggu
+ok    belum disetujui, tetap ditahan
+ok    disetujui setelah menunggu
+ok    terbuka untuk kerja saat fokus
+ok    bar kerja tampil
+ok    aplikasi ditahan
+depan: id.octagon.octamind/.LayarTahan
+ok    setelan tidak tertahan
+  sehat: --------- beginning of main
+01-01 11:25:29.938  4659  4672 I octa-uji: masuk 2
+ok    lari dari Health Connect masuk
+  sehat: {"daftar":[{"id":"hccbde057e-cb5c-4af2-bb1e-53ac335114b2","m":1798797269675,"menit":31,"n":"Lari uji","j":"Lari","asal":"id.octagon.octamind","km":5.02}],"balas":19}
+ok    situs biasa terbuka
+ok    waktu platform tercatat
+ok    halaman berbahasa Inggris
+ok    situs youtube ditahan
+ok    layar tahan berbahasa Inggris
+ok    kembali ke bahasa Indonesia
+ok    jeda akhiri
+ok    halaman sinkron
+pemutar: {"siap":true,"main":false,"t":0,"judul":"Google I/O 2011: Enterprise Workflow with Apps Script","n":1,"pesan":"YouTube menolak memutar ini di sini. Bisa karena pemiliknya melarang, atau YouTube sedang meminta verifikasi."}
+ok    alarm terpasang
+ok    alarm muncul
+ok    layanan melayang
+ok    catatan digeser dari judul (63, 364, 772, 984) (63, 1064, 772, 1684)
+ok    catatan digeser dari isi (63, 664, 772, 1284)
+ok    catatan tetap di dalam layar (371, 664, 1080, 1284)
+ok    langsung bergerak dari tepi (171, 664, 880, 1284)
+ok    ketuk isi untuk menulis
+ok    catatan ditutup
+ok    tampilan Octa
+ok    gambar aplikasi terbaca
+ok    foto latar disimpan
+  layar utama awal: com.google.android.apps.nexuslauncher depan: com.google.android.permissioncontroller/com.android.permissioncontroller.role.ui.RequestRoleActivity
+  peran: id.octagon.octamind
+ok    tombol Home membuka OCTAMind
+ok    Home membuka halaman depan
+ok    Kembali tidak menutup layar utama
+ok    hanya satu halaman yang hidup 1
+ok    dibuka dari ikon, tetap satu 1
+ok    aplikasi dibuka dari halaman
+ok    layar bawaan kembali
+ok    lagu terbaca
+ok    lagu berjalan
+ok    tetap berbunyi di belakang
+ok    lagu A berjalan
+GAGAL layar mati
+  posisi selama layar mati: [63882, 65707, 67711]
+ok    lagu berikutnya jalan saat layar mati
+ok    halaman menyusul lagunya
+ok    Spotify minta izin dulu
+ok    lagu terbaca lewat sesi
+ok    jeda dari tab Spotify
+ok    putar dari tab Spotify
+ok    musik lanjut setelah aplikasi ditutup Android
+ok    halaman tahu lagunya
+11:30:12 up 11 min,  0 users,  load average: 3.46, 4.76, 3.42PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 9768 u0_i9003     10 -10 231G 152M 106M S  4.0   6.1   0:00.34 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+ 9714 u0_a192      10 -10  29G 188M 131M S  4.0   7.5   0:03.98 id.octagon.octamind
+ 9853 shell        20   0  10G 3.6M 2.9M S  0.0   0.1   0:00.00 tail -10
+ 9852 shell        20   0  10G 4.9M 4.1M R  0.0   0.2   0:00.01 top -b -n 1 -m 9
+ 9850 shell        20   0  10G 3.3M 2.6M S  0.0   0.1   0:00.00 sh -c top -b -n 1 -m 9 | tail -10
+ 9697 root         20   0    0    0    0 I  0.0   0.0   0:00.07 [kworker/1:1-events]
+ 8730 system       20   0  13G 149M 122M S  0.0   6.0   0:02.05 com.android.settings
+ 8435 root          0 -20    0    0    0 I  0.0   0.0   0:00.09 [kworker/1:2H-kverityd]
+ 8433 root          0 -20    0    0    0 I  0.0   0.0   0:00.01 [kworker/1:1H-kverityd]
+ok    halaman tidak macet
+  jawaban halaman 0.0 detik
+ok    dijeda kalau dimatikan
+ok    dibuka 10 kali tanpa berhenti
+ok    data awet
+
+ok    tidak ada galat
+alasan berhenti:
+timestamp=2027-01-01 11:30:55.704 pid=10949 realUid=99013 packageUid=10192 definingUid=10134 user=0
+process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+timestamp=2027-01-01 11:30:55.704 pid=10911 realUid=10192 packageUid=10192 definingUid=10192 user=0
+process=id.octagon.octamind reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop id.octagon.octamind due to from pid 11017 state=empty trace=null
+timestamp=2027-01-01 11:30:51.560 pid=10836 realUid=99012 packageUid=10192 definingUid=10134 user=0
+process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+timestamp=2027-01-01 11:30:51.559 pid=10800 realUid=10192 packageUid=10192 definingUid=10192 user=0
+process=id.octagon.octamind reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop id.octagon.octamind due to from pid 10904 state=empty trace=null
+timestamp=2027-01-01 11:30:48.191 pid=10713 realUid=99011 packageUid=10192 definingUid=10134 user=0
+process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+timestamp=2027-01-01 11:30:48.190 pid=10676 realUid=10192 packageUid=10192 definingUid=10192 user=0
+process=id.octagon.octamind reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop id.octagon.octamind due to from pid 10790 state=empty trace=null
+timestamp=2027-01-01 11:30:42.818 pid=10600 realUid=99010 packageUid=10192 definingUid=10134 user=0
+process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+timestamp=2027-01-01 11:30:42.818 pid=10554 realUid=10192 packageUid=10192 definingUid=10192 user=0
+process=id.octagon.octamind reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop id.octagon.octamind due to from pid 10667 state=empty trace=null
+timestamp=2027-01-01 11:30:38.941 pid=10487 realUid=99009 packageUid=10192 definingUid=10134 user=0
+process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+timestamp=2027-01-01 11:30:38.940 pid=10454 realUid=10192 packageUid=10192 definingUid=10192 user=0
+process=id.octagon.octamind reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop id.octagon.octamind due to from pid 10550 state=empty trace=null
+timestamp=2027-01-01 11:30:35.772 pid=10386 realUid=99008 packageUid=10192 definingUid=10134 user=0
+process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+timestamp=2027-01-01 11:30:35.772 pid=10352 realUid=10192 packageUid=10192 definingUid=10192 user=0
+process=id.octagon.octamind reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop id.
+lulus 91 gagal 1
