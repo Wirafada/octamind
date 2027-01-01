@@ -14,7 +14,17 @@ Baca sebelum menambah atau mengubah gerakan. `uji/manekin/periksa.js` memakai an
 
 - Gerakan berbaring (`REBAH` di `web/raga.js`) diturunkan sampai kulit punggung, pinggul, atau rambut yang sebenarnya menyentuh lantai. Titik sentuhnya (`kontak`) dibuat oleh `alat/tubuh/tulis.py`.
 - Ekspresi dihitung oleh `wajah`: `usaha` mengikuti beratnya gerakan, `kedip` beberapa detik sekali, dan mata terpejam di pose yang ada di `TENANG`. Gerakan baru otomatis mendapat ekspresi.
+- `raut` menambah napas yang ditiup saat mendorong atau memukul dan senyum kecil saat peregangan. `lirik` menggerakkan mata sedikit tiap satu setengah detik.
+- `reda` membuat tangan dan badan sedikit kelewatan saat sampai, lalu tenang. Hanya berlaku saat bergerak, jadi pose diam tetap sama persis.
 - `uji/busana.test.js` gagal kalau ada kulit yang disembunyikan tanpa kain di atasnya, jadi jari tidak bisa hilang lagi tanpa ketahuan.
+
+## Kain, rambut, dan bayangan
+
+- Kain longgar mengayun lewat `goyang`: lima kelompok (dua kaki, dua lengan, rok), masing-masing pegas yang ditarik bumi. Seberapa jauh tiap titik ikut ditulis di `l` pada potongannya di `web/busana.js`.
+- `rapatkan` membelah segitiga di dekat garis pola sebelum kain dipotong. `lentur` meratakan bobot tulang seragam, supaya kainnya tidak terlipat ke lekuk tulang selangka.
+- Satu titik hanya boleh ikut empat tulang. `empat` di `alat/tubuh/tulis.py` memindahkan sisanya ke tulang tetangga sedikit demi sedikit. Kalau langsung dibuang, tepi kain di bahu patah.
+- Bayangan di badan dibaca dari peta tinggi 1024 piksel yang juga dipakai bayangan di lantai.
+- Kalau gambar tetap lambat, `el` memakai naskah berakhiran `H`: tanpa bayangan di badan, dengan lipatan dan helai rambut yang lebih sederhana.
 
 ## Lompatan
 

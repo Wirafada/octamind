@@ -48,7 +48,7 @@ def avatar(jenis):
     M=np.zeros((N,3)); gr={'badan':['P','PC','C','NK','H','Kl'],'lenganA':['hS','S','A'],'lenganB':['hE','F','FT','hW'],'paha':['hH','D','L','hK'],'betis':['B','hA'],'T':['T'],'K':['K']}
     skor=np.array([sum(WT[:,bi[b]] if b in bi else WT[:,bi[b+'R']]+WT[:,bi[b+'L']] for b in v) for v in gr.values()]); mn=np.argmax(skor,0); nm=list(gr)
     EK=[np.stack([d[:,2],d[:,1],-d[:,0]],1)*S for d in ekspresi()]; VD=D(V)   # ekspresi dan bulu mata, dalam satuan avatar
-    bulu={n:[[VD[i].tolist(),EK[0][i].tolist(),EK[1][i].tolist()] for i in L] for n,L in BULU.items()}
+    bulu={n:[[VD[i].tolist()]+[e[i].tolist() for e in EK] for i in L] for n,L in BULU.items()}
     return dict(EK=[e[u] for e in EK],bulu=bulu,pk=None if LK else pk,P=P,FI=FI,rk=rk,mn=mn,nm=nm,celana=celana,S=S,LK=LK,UT=UT,LT=LT)
 def dekat(L,X):   # jarak ke dua otot terdekat, dan letak di sepanjang otot
     e=[];tt=[]
@@ -138,7 +138,7 @@ def pahat(B):
     EX=[L@e for e in B['EK']]; muka=np.where((X[:,0]>3)&kpl&(~mt)&(NX[:,0]>.15)&(A[:,2]*np.sign(1)>0)&(X[:,2]>0))[0]; pm=cKDTree(X[muka][:,1:]); alis=[]
     bd=np.where(bb>.5)[0]; ym=X[bd,1].mean(); dl,_=cKDTree(X[bd]).query(X,distance_upper_bound=.9); sela=np.isfinite(dl)&(NX[:,0]<.3)&(abs(X[:,1]-ym)<1)&(A[:,2]<abs(X[bd,2]).max()*1.12)&kpl; kode=np.where(sela,.16,kode)   # sela bibir gelap
     for t in np.linspace(0,1,10):
-        z=ey[1]+(-1.6 if LK else -1.45)+(3.9 if LK else 3.75)*t; y=ey[0]+np.interp(t,[0,.62,1],[1.75,2.35,1.75] if LK else [1.95,2.65,2.1]); dd,ii=pm.query([y,z],k=6); w_=1/(dd+.05); w_/=w_.sum(); ii=muka[ii]; alis.append([[float((X[ii,0]*w_).sum()),float(y),float(z)],nor((NX[ii]*w_[:,None]).sum(0)).tolist(),(EX[0][ii]*w_[:,None]).sum(0).tolist(),(EX[1][ii]*w_[:,None]).sum(0).tolist()])
+        z=ey[1]+(-1.6 if LK else -1.45)+(3.9 if LK else 3.75)*t; y=ey[0]+np.interp(t,[0,.62,1],[1.75,2.35,1.75] if LK else [1.95,2.65,2.1]); dd,ii=pm.query([y,z],k=6); w_=1/(dd+.05); w_/=w_.sum(); ii=muka[ii]; alis.append([[float((X[ii,0]*w_).sum()),float(y),float(z)],nor((NX[ii]*w_[:,None]).sum(0)).tolist(),*[(e[ii]*w_[:,None]).sum(0).tolist() for e in EX]])
     C=np.array([p[0] for p in alis]); C=np.concatenate([C[:-1]+(C[1:]-C[:-1])*t for t in np.linspace(0,1,6)]); db,_=cKDTree(C).query(A); kode=np.maximum(kode,np.where(mt|~kpl,0,np.exp(-(db/(.3 if LK else .2))**2)*.07))
     print(B['LK'],'titik',n,'mata',ey.round(2),'puncak',round(at,2),'alur',de.min().round(2),de.max().round(2),'bahu',r['b'].round(2),'leher',rk['leher'].round(2),'genggam',r['g'].round(2),'pergelangan',r['t'].round(2))
     return dict(X=X,Y=Y,NX=NX,NY=NY,cv=cv,sd=sd,ram=ram,kode=kode,W=W,OB=OB,gb=gb,gw=bagb,EX=EX,alis=alis,bulu=B['bulu'],Q=Q2,cel=B['celana'](X),rk=rk,ey=ey)

@@ -1,7 +1,25 @@
 # Membuat web/tubuh.js. Pakai: NODE_PATH=/letak/node_modules MAKEHUMAN=/letak/makehuman python3 alat/tubuh/tulis.py
 from avatar import *; import tempfile,sys
 A=[pahat(avatar(j)) for j in ('melan','octa')]; M=A[0]; n=len(M['X']); r3=lambda v:[round(float(x),4) for x in v]
-o=np.argsort(-M['W'],1)[:,:4]; w4=np.take_along_axis(M['W'],o,1); w4/=w4.sum(1)[:,None]; om=np.argsort(-M['OB'],1)[:,:3]; wm=np.take_along_axis(M['OB'],om,1); wm/=wm.sum(1)[:,None]
+# Paling banyak empat tulang per titik. Bobot tulang yang tidak kebagian tempat pindah ke kerabat terdekatnya, supaya pergantian tulang tidak membuat kulit dan tepi kain patah.
+KERABAT=dict(NK='C H',PC='C P',Kl='hS C S',hS='S Kl',S='hS A',A='S hE',hE='A F',F='hE FT',FT='F hW',hH='P D',D='hH L',L='D hK',hK='L B',B='hK hA')
+def empat(W):
+    W=W.copy(); ki={}; c=lambda b:np.clip(W[:,bi[b]]/.05,0,1); sb=[(W>1e-3).sum(1)>4]
+    # Di bahu ada lebih dari empat tulang yang berebut. Yang lemah dilebur sedikit demi sedikit ke tetangganya, jadi batasnya tidak terlihat.
+    for s in 'RL':
+        for syarat,dari,ke in (('NK','S'+s,'hS'+s),('A'+s,'Kl'+s,'hS'+s),('PC','Kl'+s,'C'),('PC','hS'+s,'S'+s),('A'+s,'PC','C'),('H','C','NK'),('H','Kl'+s,'NK')):
+            r=c(syarat); W[:,bi[ke]]+=W[:,bi[dari]]*r; W[:,bi[dari]]*=1-r
+    o=np.argsort(-W,1); L=W[np.arange(len(W)),o[:,4]]; print('titik berebut lebih dari 4 tulang:',int(sb[0].sum()),'->',int((L>1e-3).sum()),'bobot kelima terbesar',round(float(L.max()),3),[TL[j] for j in o[L.argmax(),:6]])
+    for j,nm in enumerate(TL):
+        d,s=(nm,'') if nm in KERABAT else (nm[:-1],nm[-1]); ki[j]=[bi[x] if x in bi else bi[x+s] for x in KERABAT.get(d,'').split() if x in bi or x+s in bi]
+    for i in np.nonzero(W[np.arange(len(W)),o[:,4]]>1e-4)[0]:
+        ada=set(o[i,:4])
+        for j in o[i,4:]:
+            if W[i,j]<=1e-4: break
+            t=next((k for k in ki[j] if k in ada),None)
+            if t is not None: W[i,t]+=W[i,j]
+    o=o[:,:4]; return np.take_along_axis(W,o,1),o
+w4,o=empat(M['W']); w4/=w4.sum(1)[:,None]; om=np.argsort(-M['OB'],1)[:,:3]; wm=np.take_along_axis(M['OB'],om,1); wm/=wm.sum(1)[:,None]
 # Titik sentuh: 110 titik kulit badan, kepala, dan pangkal paha, dipakai raga.js untuk menempelkan badan tepat di lantai.
 def kontak(a):
     X=a['X']; W=a['W']; g=lambda *b:sum(W[:,bi[x]] for x in b); O=[]; kp=g('H')>.9

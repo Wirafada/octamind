@@ -1,8 +1,7 @@
-- Avatar perempuan sekarang bernama Octa.
-- Wajah Melan dan Octa dibuat ulang: mata, alis, bulu mata, dan bibir lebih jelas. Octa memakai rambut bob berponi, Melan rambut berlapis.
-- Ada ekspresi: alis turun saat gerakan berat, mata berkedip, dan terpejam tenang saat peregangan.
-- Jari yang hilang saat memakai celana petinju atau seragam taekwondo sudah kembali.
-- Kulit tidak lagi menembus pinggang dan paha celana.
-- Saat berbaring, punggung dan rambut menempel di lantai, dan tangannya tergeletak rileks.
-- Otot punya serat dan urat halus yang menguat saat bekerja.
-- Skin Malam dan Marmer dihapus. Yang memakainya kembali ke Alami.
+- Kain lebih nyata: ada lipatan dan tenunan, kelimnya rapi, dan lengan, kaki celana, serta ujung seragam ikut mengayun saat bergerak.
+- Garis leher, tali baju Octa, dan kerah seragam tidak lagi patah atau bergerigi.
+- Lengan dan kepala menjatuhkan bayangan lembut ke badan, jadi bentuknya lebih terasa.
+- Rambut mengilap per helai, ujungnya menipis, dan tidak mencuat di leher.
+- Napas ditiup saat memukul atau mendorong, ada senyum kecil saat peregangan, dan mata melirik sedikit.
+- Gerakan punya bobot: berhenti dengan sedikit kelewatan lalu tenang, mendorong lebih cepat daripada menurunkan, dan badan tidak pernah diam kaku.
+- Perangkat yang lambat otomatis memakai tampilan yang lebih ringan.
